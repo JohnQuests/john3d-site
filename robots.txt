@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://john3d.com/sitemap.xml
