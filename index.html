@@ -1,299 +1,635 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>john3D | Ideas you can hold</title>
-<meta name="description" content="Maker studio near Buffalo, NY: ideas from our own AI computers, made real with 3D printers, lasers and metal prints. Wholesale for local shops.">
-<meta name="theme-color" content="#0E1220">
-<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>john3D</title>
+<meta name="description" content="john3D: 3D, AI and motion from a home lab near Buffalo, NY. Meet M-01, a robot you can turn and move, made from one sentence.">
 <link rel="canonical" href="https://john3d.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e1216">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://john3d.com/">
-<meta property="og:title" content="john3D: ideas you can hold">
-<meta property="og:description" content="Made near Buffalo, NY with 3D printers, lasers and metal prints. Small batches for local shops.">
-<meta property="og:image" content="https://john3d.com/assets/og.jpg">
+<meta property="og:title" content="john3D: magician of technology">
+<meta property="og:description" content="3D, AI and motion from a home lab. Meet M-01, a robot you can turn and move.">
+<meta property="og:image" content="https://john3d.com/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"john3D","alternateName":"john3d.com","url":"https://john3d.com/","email":"hello@john3d.com","description":"A small maker studio near Buffalo, NY: 3D printing, laser cutting, lenticular and metal prints, in small batches for local shops.","areaServed":{"@type":"Place","name":"Western New York"},"knowsAbout":["3D printing","Laser cutting","Lenticular printing","UV printing on metal","Embroidery"]}
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+/* Plan: every colour is taken from the robot or his filament rings. Gunmetal ground, armour-white type, chest-core cyan for the one live control.
+   One bold thing: he moves. The film up top, and the same robot under your thumb below it. Everything else stays quiet. */
+:root{color-scheme:dark;--bg:#0e1216;--ink:#eef3f6;--mute:#a3b2bd;--core:#62d2ff;--steel:#152430;--plum:#1c1730;--line:#ffffff24;
+  --orange:#ff7a2f;--pink:#ff3d8b;--teal:#22d6b4;--sun:#ffd23c;--blue:#5b8cff;--pad:clamp(16px,4vw,40px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Saira",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ol,dl,dd{margin:0}
+h1,h2{font-stretch:122%;font-weight:780;line-height:1;letter-spacing:-.012em}
+h2{font-size:clamp(34px,6vw,60px)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.band{padding:clamp(56px,9vw,116px) 0}
+.lede{color:var(--mute);max-width:44ch;margin-top:14px;font-size:clamp(17px,1.5vw,19px)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--core);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <a class="brand" href="#top" aria-label="john3d home">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ht" x1="0" x2="1"><stop offset="0" stop-color="#E8B04B"/><stop offset=".5" stop-color="#7A4FD6"/><stop offset="1" stop-color="#2BB3C0"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="7" fill="#1A2033"/><g stroke="url(#ht)" stroke-width="3" stroke-linecap="round"><path d="M9 8v16M14 8v16M19 8v16M24 8v16"/></g></svg>
-    <span>john3d</span>
-  </a>
-  <nav aria-label="Main">
-    <a href="#make">What we make</a>
-    <a href="#concepts">AI ideas</a>
-    <a href="#shops">For shops</a>
-    <a href="#lab">Lab art</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></symbol>
+  <symbol id="i-tada" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-twist" viewBox="0 0 24 24"><path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M9 17v-13h10v13"/><path d="M9 8h10"/></symbol>
+  <symbol id="i-shrug" viewBox="0 0 24 24"><path d="M14.986 3.51a9 9 0 1 0 1.514 16.284c2.489 -1.437 4.181 -3.978 4.5 -6.794"/><path d="M10 10h.01"/><path d="M14 8h.01"/><path d="M12 15c1 -1.333 2 -2 3 -2"/><path d="M20 9v.01"/><path d="M20 6a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8l-13 -8"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M12 16h4v4"/><path d="M19.458 11.042c.86 -2.366 .722 -4.58 -.6 -5.9c-2.272 -2.274 -7.185 -1.045 -10.973 2.743c-3.788 3.788 -5.017 8.701 -2.744 10.974c2.227 2.226 6.987 1.093 10.74 -2.515"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 17.6l-2 -1.1v-2.5"/><path d="M4 10v-2.5l2 -1.1"/><path d="M10 4.1l2 -1.1l2 1.1"/><path d="M18 6.4l2 1.1v2.5"/><path d="M20 14v2.5l-2 1.12"/><path d="M14 19.9l-2 1.1l-2 -1.1"/><path d="M12 12l2 -1.1"/><path d="M18 8.6l2 -1.1"/><path d="M12 12l0 2.5"/><path d="M12 18.5l0 2.5"/><path d="M12 12l-2 -1.12"/><path d="M6 8.6l-2 -1.1"/></symbol>
+  <symbol id="i-laser" viewBox="0 0 24 24"><path d="M12 3l3 6l6 3l-6 3l-3 6l-3 -6l-6 -3l6 -3l3 -6"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12"/><path d="M9 9h6v6h-6l0 -6"/><path d="M3 10h2"/><path d="M3 14h2"/><path d="M10 3v2"/><path d="M14 3v2"/><path d="M21 10h-2"/><path d="M21 14h-2"/><path d="M14 21v-2"/><path d="M10 21v-2"/></symbol>
+  <symbol id="i-rig" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M12 14l0 7"/><path d="M10 12l-6.75 -2"/><path d="M14 12l6.75 -2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/></symbol>
+</svg>
+
+<style>
+/* The film is never cropped top or bottom. On a screen wider than the film, a blurred copy of it glows out to the edges. */
+.hero{background:#06080b}
+.stage{--H:max(540px,min(100svh,1040px));--W:min(100%,calc(var(--H)*16/9));position:relative;height:var(--H);overflow:hidden;isolation:isolate;container-type:size}
+.stage::before{content:"";position:absolute;inset:-72px;z-index:-1;background:url(hero.jpg) center/cover;filter:blur(56px) brightness(.5) saturate(1.2)}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.box{position:absolute;inset:0;margin:0 auto;width:var(--W)}
+.box img,.box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.box video{opacity:0;transition:opacity 1.2s}
+.box video.on{opacity:1}
+@container (min-aspect-ratio:16/9){
+  .stage:not(.uw) .box img,.stage:not(.uw) .box video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+}
+/* Very wide screens get a 32:9 cut of the film. Its box may grow to 32:9; anything narrower just trims its sides. */
+@media (min-aspect-ratio:2/1){.stage{--H:max(540px,min(100svh,1300px))}}
+.stage.uw{--W:min(100%,calc(var(--H)*32/9))}
+@container (min-aspect-ratio:32/9){
+  .stage.uw .box img,.stage.uw .box video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+}
+.nav{position:absolute;top:14px;right:var(--pad);z-index:3;display:flex;gap:4px}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px;background:#0e121699}
+.nav a:hover{background:#ffffff26}
+.filmbtn{position:absolute;right:var(--pad);bottom:clamp(26px,6vh,68px);z-index:3;display:flex;align-items:center;gap:8px;min-width:48px;height:48px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0e121699;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.filmbtn:hover{background:#ffffff26}
+.filmbtn[hidden]{display:none}
+.filmbtn span:empty{display:none}
+.title{position:absolute;inset:auto 0 0 0;margin:0 auto;width:var(--W);z-index:2;padding:0 var(--pad) clamp(26px,6vh,68px)}
+.title h1{font-size:clamp(56px,min(9.2vw,calc(var(--H)*.1636)),176px);font-stretch:125%;font-weight:800;line-height:.86;letter-spacing:-.025em;margin-left:-.04em}
+.title .tag{font-size:clamp(21px,2.5vw,32px);font-weight:300;font-stretch:108%;margin-top:clamp(10px,1.4vw,18px)}
+.title .sub{color:var(--mute);margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.title h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.title .tag,.title .sub{animation:rise .9s cubic-bezier(.2,.7,.2,1) .4s both}
+@media (max-aspect-ratio:1/1){
+  .stage{height:auto;overflow:visible;container-type:normal}
+  .stage::before,.stage::after{display:none}
+  .box{position:relative;width:100%;aspect-ratio:4/5}
+  .box::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+  .title{position:relative;width:auto;margin-top:-56px;padding-bottom:8px}
+  .title h1{font-size:clamp(56px,15vw,124px)}
+  .nav{display:none}
+  .filmbtn{bottom:auto;top:14px;right:14px}
+}
+</style>
+<header class="hero" id="top">
+  <div class="stage">
+    <div class="box">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="hero-v.jpg">
+        <img src="hero.jpg" alt="M-01, a white and steel-blue robot, waves from inside a portal of glowing filament rings">
+      </picture>
+      <video id="heroVid" muted loop playsinline aria-hidden="true"></video>
+      <button class="filmbtn" id="filmBtn" type="button" hidden><svg class="ic"><use href="#i-pause"/></svg><span></span></button>
+      <nav class="nav" aria-label="Sections"><a href="#m01">M-01</a><a href="#made">How</a><a href="#lab">Lab</a><a href="#crew">Crew</a></nav>
+    </div>
+    <div class="title">
+      <h1>john3D</h1>
+      <p class="tag">Magician of technology.</p>
+      <p class="sub">3D, AI and motion from a home lab.</p>
+    </div>
+  </div>
 </header>
 
-<main id="main">
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <canvas id="lenti" aria-hidden="true"></canvas>
-  <div class="hero-copy">
-    <h1 id="hero-title">Ideas you can hold.</h1>
-    <p class="lede">We're a small studio near Buffalo, NY. We dream things up on our own AI computers, then make them real with printers, lasers and metal.</p>
-    <div class="actions">
-      <a class="btn btn-solid" href="#make">See what we make</a>
-      <a class="btn btn-line" href="#shops">I run a shop</a>
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"viewer intro" "viewer ctl";column-gap:clamp(24px,4vw,64px)}
+.intro{grid-area:intro;align-self:end}
+.ctl{grid-area:ctl;align-self:start}
+.viewer{grid-area:viewer;position:relative;aspect-ratio:4/5;max-height:min(82svh,780px);width:100%;border-radius:28px;background:radial-gradient(62% 52% at 50% 60%,#213a49,#0b1116 74%);overflow:hidden}
+.viewer>img{position:absolute;inset:6% 0 4% 0;width:100%;height:90%;object-fit:contain;transition:opacity .5s}
+.viewer model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
+.hint{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);background:#0b1116cc;padding:7px 13px 7px 10px;border-radius:999px;pointer-events:none}
+.hint .ic{width:18px;height:18px;color:var(--core)}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px;max-width:460px}
+.moves button{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 18px;border-radius:18px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);font:inherit;font-size:18px;font-weight:620;font-stretch:110%;cursor:pointer;transition:background .2s,color .2s,transform .12s}
+.moves button:hover{background:#ffffff1c}
+.moves button:active{transform:scale(.97)}
+.moves button[aria-pressed="true"]{background:var(--core);border-color:var(--core);color:#05212d}
+.note{color:var(--mute);font-size:15px;margin-top:10px;max-width:44ch}
+/* the line under the moves fills as he moves; drag it and he stops where you leave it */
+.scrub{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:460px;height:44px;margin:12px 0 0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;--f:0;--r:12px;--t:4px}
+/* the blue part ends under the middle of the knob, wherever the knob is */
+.scrub::-webkit-slider-runnable-track{height:var(--t);border-radius:99px;background:linear-gradient(90deg,var(--core) calc(var(--r) + var(--f)*(100% - 2*var(--r))),#ffffff2e 0)}
+.scrub::-moz-range-track{height:var(--t);border-radius:99px;background:#ffffff2e}
+.scrub::-moz-range-progress{height:var(--t);border-radius:99px;background:var(--core)}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:calc(2*var(--r));height:calc(2*var(--r));margin-top:calc(var(--t)/2 - var(--r));border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px #62d2ff3d}
+.scrub::-moz-range-thumb{width:calc(2*var(--r));height:calc(2*var(--r));border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px #62d2ff3d}
+@media (pointer:coarse){.scrub{--r:15px;height:48px}}
+.scrub:disabled{opacity:.35;cursor:default}
+.scrub:focus-visible{outline:none}
+.scrub:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--core)}
+.scrub:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--core)}
+.figs{display:flex;flex-wrap:wrap;gap:14px clamp(20px,4vw,44px);margin-top:30px}
+.figs dt{font-size:clamp(30px,4.4vw,46px);font-stretch:84%;font-weight:800;line-height:1;color:var(--core)}
+.figs dd{color:var(--mute);font-size:14px;line-height:1.35;margin-top:6px;max-width:15ch}
+@media (max-width:860px){
+  .duo{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "viewer" "ctl"}
+  .viewer{margin-top:24px;max-height:min(64svh,660px)}
+  .moves,.scrub{max-width:none}
+}
+@media (max-width:860px) and (min-width:520px){.moves{grid-template-columns:repeat(4,minmax(0,1fr))}.moves button{padding:0 12px;justify-content:center}}
+</style>
+<main>
+<section class="band" id="m01">
+  <div class="wrap duo">
+    <div class="intro">
+      <h2>Meet M-01</h2>
+      <p class="lede">A lab helper, built to assist. Drag to walk around him. Pick a move and he does it.</p>
     </div>
-  </div>
-  <div class="hero-foot">
-    <p class="state" id="lenti-state" data-state="idea" aria-live="polite">Idea: a file on our AI computers</p>
-    <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Move, scroll or <button id="tilt-on" class="linkish" type="button">tilt your phone</button> to flip the picture, like a lenticular print.</p>
+    <div class="viewer" id="viewer">
+      <img src="m01-poster.webp" alt="M-01 raising his right hand" id="poster">
+      <p class="hint" id="hint"><svg class="ic"><use href="#i-turn"/></svg><span>Loading M-01…</span></p>
+    </div>
+    <div class="ctl">
+      <div class="moves" role="group" aria-label="Make M-01 move">
+        <button type="button" data-move="Wave" aria-pressed="false"><svg class="ic"><use href="#i-wave"/></svg>Wave</button>
+        <button type="button" data-move="Ta-da" aria-pressed="false"><svg class="ic"><use href="#i-tada"/></svg>Ta-da</button>
+        <button type="button" data-move="Twist" aria-pressed="false"><svg class="ic"><use href="#i-twist"/></svg>Twist</button>
+        <button type="button" data-move="Shrug" aria-pressed="false"><svg class="ic"><use href="#i-shrug"/></svg>Shrug</button>
+      </div>
+      <input class="scrub" id="scrub" type="range" min="0" max="200" step="1" value="0" disabled aria-label="Step through the move by hand">
+      <p class="note">Every move was made by a real person first. Drag the line to stop him mid-move, then walk around him.</p>
+      <dl class="figs">
+        <div><dt>5M</dt><dd>faces in the master model</dd></div>
+        <div><dt>17</dt><dd>joints, like an action figure</dd></div>
+        <div><dt>0</dt><dd>frames animated by hand</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
-<section class="make" id="make" aria-labelledby="make-title">
+<style>
+#made{background:var(--steel)}
+.strip{list-style:none;padding:0 var(--pad) 14px;margin:36px calc(-1*var(--pad)) 0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(204px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);counter-reset:s;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.strip li{counter-increment:s;scroll-snap-align:start}
+.shot{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;isolation:isolate;background:#0b1116;color:inherit;font:inherit}
+button.shot{cursor:pointer}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot video{opacity:0;transition:opacity .3s}
+.shot video.on{opacity:1}
+/* the card whose turn it is shows a line filling along its foot */
+.shot .bar{position:absolute;inset:auto 0 0 0;height:4px;background:var(--core);transform:scaleX(0);transform-origin:0 50%}
+.shot .go{position:absolute;right:10px;bottom:12px;width:40px;height:40px;border-radius:50%;display:none;place-items:center;background:#0e1216cc}
+.shot .go .ic{width:18px;height:18px}
+.strip.manual .go{display:grid}
+.strip.manual .now .go{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.strip figcaption{margin-top:14px}
+.strip b{display:flex;align-items:baseline;gap:10px;font-size:22px;font-stretch:112%;font-weight:700}
+.strip b::before{content:counter(s);color:var(--core);font-stretch:80%;font-size:26px;font-weight:800}
+.strip small{display:block;color:var(--mute);font-size:15px;line-height:1.4;margin-top:4px}
+</style>
+<section class="band" id="made">
   <div class="wrap">
-    <h2 id="make-title">What we make</h2>
-    <p class="intro">Every piece starts as a file and ends as something you can hold. Each tile has one thing to try.</p>
+    <h2>From one sentence to a film</h2>
+    <ol class="strip" tabindex="0" aria-label="How M-01 was made, five steps">
+      <li><figure><div class="shot"><img src="idea-d.jpg" loading="lazy" alt="Concept picture of a white and blue helper robot"><i class="bar"></i></div><figcaption><b>Idea</b><small>One sentence became this picture.</small></figcaption></figure></li>
+      <li data-clip="model.mp4"><figure><button type="button" class="shot"><img src="model.jpg" loading="lazy" alt="The same robot as a plain grey 3D model, arms out, turning on the spot."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Model</b><small>Hi3D grew it into five million faces.</small></figcaption></figure></li>
+      <li data-clip="joints.mp4"><figure><button type="button" class="shot"><img src="joints.jpg" loading="lazy" alt="The robot waving, with each moving part in its own bright colour."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Joints</b><small>17 parts that turn like an action figure.</small></figcaption></figure></li>
+      <li data-clip="motion.mp4"><figure><button type="button" class="shot"><img src="motion.jpg" loading="lazy" alt="A stick figure of a waving person beside the robot, who waves the same way."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Motion</b><small>A real person's wave, played on the robot.</small></figcaption></figure></li>
+      <li data-clip="film"><figure><button type="button" class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="hero-v.jpg"><img src="hero.jpg" loading="lazy" alt="The finished robot waving inside glowing rings."></picture><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Film</b><small>Blender lights every frame on an RTX 4090 at home.</small></figcaption></figure></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
+.tile{grid-column:span 2;border-radius:20px;padding:20px 20px 22px;min-height:164px;display:flex;flex-direction:column;background:#ffffff0a;border-top:3px solid var(--c)}
+.tile:nth-child(n+4){grid-column:span 3}
+.tile .ic{width:34px;height:34px;color:var(--c);stroke-width:1.6}
+.tile b{font-size:22px;font-stretch:112%;line-height:1.1;margin-top:auto;padding-top:22px}
+.tile small{color:var(--mute);font-size:15px;margin-top:6px}
+@media (min-width:1040px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.tile,.tile:nth-child(n+4){grid-column:auto}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile:nth-child(n+4){grid-column:auto}.tile:last-child{grid-column:span 2}.tile{padding:16px 16px 18px;min-height:148px}.tile b{font-size:19px}}
+</style>
+<section class="band" id="lab">
+  <div class="wrap">
+    <h2>The lab</h2>
+    <p class="lede">Three maker rooms, a motion rig and a cluster of AI boxes under one roof.</p>
     <div class="tiles">
-      <article class="tile tile-vase">
-        <canvas id="t-vase" class="tile-art" aria-label="A 3D-printed vase that changes as you move the twist slider"></canvas>
-        <div class="tile-text">
-          <h3>3D prints</h3>
-          <p>Vases, lamps, organizers and gifts in silk, marble and glow filament.</p>
-          <label class="try" for="t-twist">Twist it <input id="t-twist" type="range" min="0" max="200" value="115"> <output id="t-twist-out" for="t-twist">A gentle twist</output></label>
-        </div>
-      </article>
-      <article class="tile tile-wood">
-        <svg id="t-flake" class="tile-art" viewBox="0 0 100 100" role="img" aria-label="A laser-cut wooden snowflake ornament"></svg>
-        <div class="tile-text">
-          <h3>Laser-cut wood</h3>
-          <p>Ornaments, coasters and signs, cut clean in wood and acrylic. No two snowflakes alike.</p>
-          <button class="try btn btn-line" id="t-cut" type="button">Cut a new snowflake</button>
-        </div>
-      </article>
-      <article class="tile tile-lenti">
-        <div class="lenti-card" tabindex="0" role="slider" aria-label="Lenticular print: drag across it, or use the arrow keys, to change summer to winter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Summer">
-          <canvas id="t-lenti" class="tile-art"></canvas>
-        </div>
-        <div class="tile-text">
-          <h3>Lenticular prints</h3>
-          <p>Two pictures in one print. Walk past, and summer turns to winter.</p>
-          <p class="try-note">Drag across the picture to try it.</p>
-        </div>
-      </article>
-      <article class="tile tile-glow">
-        <svg class="tile-art glow-art" viewBox="0 0 100 100" role="img" aria-label="A star map night light that glows in the dark">
-          <circle cx="50" cy="50" r="44" class="disc"/>
-          <g class="g">
-            <path d="M62 28a16 16 0 1 0 10 26 13 13 0 1 1-10-26z"/>
-            <circle cx="30" cy="34" r="2.4"/><circle cx="40" cy="24" r="1.6"/><circle cx="24" cy="54" r="1.8"/><circle cx="36" cy="66" r="2.6"/>
-            <circle cx="52" cy="74" r="1.6"/><circle cx="68" cy="70" r="2.2"/><circle cx="78" cy="46" r="1.4"/><circle cx="46" cy="44" r="1.8"/>
-            <path d="M30 34 40 24M24 54 36 66 52 74 68 70" class="line"/>
-          </g>
-        </svg>
-        <div class="tile-text">
-          <h3>Glow in the dark</h3>
-          <p>Night lights, star maps and tags that keep glowing after the lights go out.</p>
-          <button class="try btn btn-line" id="t-lights" type="button" aria-pressed="false">Lights off</button>
-        </div>
-      </article>
-      <article class="tile tile-metal">
-        <div class="plate tile-art" role="img" aria-label="A full-color print on brushed aluminum that shines as you move">
-          <svg viewBox="0 0 120 80" aria-hidden="true">
-            <g fill="none" stroke-width="2.2" stroke-linecap="round">
-              <path d="M10 60h22l10-12h18l8 8h22" stroke="#2BB3C0"/>
-              <path d="M18 22h26l8 10h20l10-10h20" stroke="#7A4FD6"/>
-              <path d="M60 32v16" stroke="#E8B04B"/>
-            </g>
-            <g fill="#E8B04B"><circle cx="10" cy="60" r="3"/><circle cx="90" cy="56" r="3"/><circle cx="18" cy="22" r="3"/><circle cx="102" cy="22" r="3"/><circle cx="60" cy="40" r="6"/></g>
-          </svg>
-        </div>
-        <div class="tile-text">
-          <h3>Prints on metal</h3>
-          <p>Full-color prints on brushed aluminum, wood and leather. The metal shows through where we leave it bare.</p>
-          <p class="try-note">Move over the plate to see it shine.</p>
-        </div>
-      </article>
-      <article class="tile tile-stitch">
-        <svg id="t-patch" class="tile-art" viewBox="0 0 100 100" role="img" aria-label="An embroidered patch being stitched"></svg>
-        <div class="tile-text">
-          <h3>Embroidery</h3>
-          <p>Patches, hats and jacket backs, up to a full jacket back. Coming soon.</p>
-          <button class="try btn btn-line" id="t-stitch" type="button">Stitch it</button>
-        </div>
-      </article>
+      <div class="tile" style="--c:var(--orange)"><svg class="ic"><use href="#i-print"/></svg><b>3D printing</b><small>Filament, resin and UV colour</small></div>
+      <div class="tile" style="--c:var(--pink)"><svg class="ic"><use href="#i-laser"/></svg><b>Lasers and CNC</b><small>Wood, metal and acrylic</small></div>
+      <div class="tile" style="--c:var(--teal)"><svg class="ic"><use href="#i-ai"/></svg><b>Local AI</b><small>Models running at home</small></div>
+      <div class="tile" style="--c:var(--sun)"><svg class="ic"><use href="#i-rig"/></svg><b>Motion and VR</b><small>A D-BOX rig and Vision Pro</small></div>
+      <div class="tile" style="--c:var(--blue)"><svg class="ic"><use href="#i-film"/></svg><b>Film and animation</b><small>Blender, drones and 3D video</small></div>
     </div>
-    <p class="also">Also from the workshop: small resin pieces, carved wood reliefs, airbrush and metal plating.</p>
   </div>
 </section>
 
-<section class="concepts" id="concepts" aria-labelledby="concepts-title">
+<style>
+#crew{background:var(--plum)}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.crew .box3{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#131022}
+.crew .box3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.crew model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
+.crew figcaption{margin-top:12px}
+.crew b{font-size:22px;font-stretch:112%}
+.crew small{display:block;color:var(--mute);font-size:15px}
+@media (max-width:560px){.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.crew figure:first-child{grid-column:span 2}}
+footer{padding:34px 0 calc(44px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;line-height:1.5}
+footer .wrap{display:grid;gap:6px}
+</style>
+<section class="band" id="crew">
   <div class="wrap">
-    <h2 id="concepts-title">Ideas from our AI</h2>
-    <p class="intro">Concept renders, made on our own AI computers. See one you like? We can make it for real.</p>
-    <div class="concept-grid" id="concept-grid"><figure class="concept"><button type="button" data-full="assets/renders/silk-vases-1024.webp" aria-label="See larger: Silk vases"><img src="assets/renders/silk-vases-640.webp" alt="AI concept render of two 3D printed vases, one twisted gold and one copper, on a walnut shelf" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Silk vases</b> Twisted gold and copper, printed in silk filament.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/workshop-night-1024.webp" aria-label="See larger: The workshop at night"><img src="assets/renders/workshop-night-640.webp" alt="AI art of a cozy home workshop at night with 3D printers, filament spools and a small robot" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>The workshop at night</b> Pure AI art, made on our own computers.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/bison-patch-1024.webp" aria-label="See larger: Bison patch"><img src="assets/renders/bison-patch-640.webp" alt="AI concept render of a round embroidered bison patch on a denim jacket" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Bison patch</b> Embroidered, for jackets and bags. Coming soon.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/snowflake-sign-1024.webp" aria-label="See larger: Glowing snowflake sign"><img src="assets/renders/snowflake-sign-640.webp" alt="AI concept render of a clear acrylic snowflake sign glowing teal on a black base" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Glowing snowflake sign</b> Laser-engraved acrylic on a light base.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/lighthouse-1024.webp" aria-label="See larger: Lighthouse relief"><img src="assets/renders/lighthouse-640.webp" alt="AI concept render of a carved wood relief of a lighthouse, waves and a seagull" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Lighthouse relief</b> Carved in poplar on our CNC.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/moon-light-1024.webp" aria-label="See larger: Moon night light"><img src="assets/renders/moon-light-640.webp" alt="AI concept render of a glowing moon night light on a bedside table" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Moon night light</b> A printed moon that glows softly.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/resin-dragon-1024.webp" aria-label="See larger: Resin dragon"><img src="assets/renders/resin-dragon-640.webp" alt="AI concept render of a small teal and gold resin dragon miniature on a rock" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Resin dragon</b> A tiny printed mini, painted with an airbrush.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/falls-metal-1024.webp" aria-label="See larger: Falls on aluminum"><img src="assets/renders/falls-metal-640.webp" alt="AI concept render of a waterfall printed on a brushed aluminum panel" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Falls on aluminum</b> A full-color print where the metal shines through.</figcaption></figure><figure class="concept"><button type="button" data-full="assets/renders/birch-flakes-1024.webp" aria-label="See larger: Birch snowflakes"><img src="assets/renders/birch-flakes-640.webp" alt="AI concept render of laser-cut birch snowflake ornaments on a Christmas tree" loading="lazy" decoding="async" width="640" height="800"></button><figcaption><b>Birch snowflakes</b> Laser-cut ornaments for the tree.</figcaption></figure></div>
-  </div>
-</section>
-
-<section class="shops" id="shops" aria-labelledby="shops-title">
-  <div class="wrap shops-grid">
-    <div class="shops-text">
-      <h2 id="shops-title">For shops near Buffalo</h2>
-      <p class="intro">Small batches, made in Western New York and delivered by the maker. You deal with one person, and reordering is simple.</p>
-      <ol class="steps">
-        <li><h3>Tell us about your shop</h3><p>One email: what you sell and who shops with you.</p></li>
-        <li><h3>Get the catalog and samples</h3><p>Wholesale pricing comes with the catalog, by email.</p></li>
-        <li><h3>Pick your mix</h3><p>We can add your town's name, or your own art.</p></li>
-        <li><h3>We deliver</h3><p>John drives it over, anywhere within about two hours of Buffalo.</p></li>
-        <li><h3>Reorder any time</h3><p>Or set a schedule, and we restock before each season.</p></li>
-      </ol>
+    <h2>The crew is growing</h2>
+    <p class="lede">M-02 is out of the machine. Two more are waiting.</p>
+    <div class="crew">
+      <figure><div class="box3" id="viewer2"><img src="m02.jpg" loading="lazy" alt="M-02, a robot bust with a pale alien face under a glass helmet"></div><figcaption><b>M-02</b><small>In 3D now. Drag to turn him.</small></figcaption></figure>
+      <figure><div class="box3"><img src="crew3-d.jpg" loading="lazy" alt="Concept of a slim chrome robot with a ribbed chest"></div><figcaption><b>M-03</b><small>Next in line.</small></figcaption></figure>
+      <figure><div class="box3"><img src="crew4-d.jpg" loading="lazy" alt="Concept of a heavy armoured chrome robot"></div><figcaption><b>M-04</b><small>After that.</small></figcaption></figure>
     </div>
-    <figure class="ring">
-      <svg viewBox="0 0 400 400" role="img" aria-labelledby="map-t"><title id="map-t">Map of the area we deliver to: rings at about 30 minutes, 1 hour and 2 hours from Buffalo, with Lake Erie, Lake Ontario and nearby towns</title>
-<defs><radialGradient id="fadeg"><stop offset="0.78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="fade"><rect width="400" height="400" fill="url(#fadeg)"/></mask><radialGradient id="rg"><stop offset="0" stop-color="#E8B04B" stop-opacity=".35"/><stop offset="1" stop-color="#E8B04B" stop-opacity="0"/></radialGradient></defs>
-<g mask="url(#fade)"><path d="M196.8 197.8 L190.3 201.9 L183.3 203.1 L167.7 201.3 L150.3 203.1 L137.3 203.7 L119.9 207.8 L102.5 210.8 L85.2 211.9 L73.9 223.2 L63.4 231.5 L37.4 229.1 L-19.1 226.7 L-19.1 328.4 L33.0 316.6 L54.8 308.3 L89.5 293.0 L94.7 285.9 L103.4 287.0 L117.3 275.2 L137.3 264.6 L160.7 246.8 L174.6 239.7 L180.7 232.6 L185.1 223.2 L201.6 211.4 L198.5 201.3 Z" fill="#16264a" stroke="#2a3f6e" stroke-width="1"/><path d="M183.9 155.5 L204.2 149.9 L213.7 146.3 L241.5 142.8 L259.8 142.2 L280.6 143.9 L302.3 151.0 L310.1 156.4 L328.4 154.6 L363.1 153.4 L397.9 147.5 L423.9 132.1 L423.9 80.1 L397.9 83.6 L350.1 83.6 L328.4 70.6 L293.6 73.0 L261.5 74.2 L232.8 80.1 L202.4 83.6 L185.1 89.5 L167.7 103.7 L155.5 112.0 L139.0 120.3 L131.2 134.5 L119.9 148.7 L122.5 154.6 L139.0 161.7 L164.2 164.0 L182.9 156.4 Z" fill="#16264a" stroke="#2a3f6e" stroke-width="1"/><path d="M197.7 200.1 L196.4 191.2 L190.3 183.0 L184.2 177.6 L185.5 168.8 L183.9 155.5" fill="none" stroke="#2a3f6e" stroke-width="2"/></g>
-<text x="98" y="252" fill="#8FA8DA" font-size="12" font-style="italic" text-anchor="middle">Lake Erie</text>
-<text x="255" y="113" fill="#8FA8DA" font-size="12" font-style="italic" text-anchor="middle">Lake Ontario</text>
-<circle cx="200" cy="200" r="180.0" fill="none" stroke="#3F6FE0" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="3 5"/>
-<text x="331.6" y="68.4" text-anchor="start" fill="#7FA2F0" font-size="12" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">2 hours</text>
-<circle cx="200" cy="200" r="85.7" fill="none" stroke="#7A4FD6" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="3 5"/>
-<text x="263.7" y="136.3" text-anchor="start" fill="#A98BEA" font-size="12" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">1 hour</text>
-<circle cx="200" cy="200" r="37.7" fill="none" stroke="#E8B04B" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="3 5"/>
-<text x="169.9" y="238.1" text-anchor="end" fill="#E8B04B" font-size="12" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">30 min</text>
-<circle cx="184.5" cy="175.4" r="3.6" fill="#2BB3C0"/>
-<text x="177.5" y="179.4" text-anchor="end" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Niagara Falls</text>
-<circle cx="216.3" cy="166.4" r="3.6" fill="#2BB3C0"/>
-<text x="223.3" y="170.4" text-anchor="start" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Lockport</text>
-<circle cx="223.0" cy="214.0" r="3.6" fill="#2BB3C0"/>
-<text x="223.0" y="231.0" text-anchor="middle" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">East Aurora</text>
-<circle cx="259.9" cy="186.8" r="3.6" fill="#2BB3C0"/>
-<text x="266.9" y="190.8" text-anchor="start" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Batavia</text>
-<circle cx="309.6" cy="167.9" r="3.6" fill="#2BB3C0"/>
-<text x="316.6" y="171.9" text-anchor="start" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Rochester</text>
-<circle cx="292.2" cy="210.6" r="3.6" fill="#2BB3C0"/>
-<text x="299.2" y="214.6" text-anchor="start" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Geneseo</text>
-<circle cx="217.9" cy="272.3" r="3.6" fill="#2BB3C0"/>
-<text x="224.9" y="276.3" text-anchor="start" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Ellicottville</text>
-<circle cx="160.6" cy="252.7" r="3.6" fill="#2BB3C0"/>
-<text x="167.6" y="256.7" text-anchor="start" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Fredonia</text>
-<circle cx="169.0" cy="293.3" r="3.6" fill="#2BB3C0"/>
-<text x="169.0" y="310.3" text-anchor="middle" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Jamestown</text>
-<circle cx="238.9" cy="295.7" r="3.6" fill="#2BB3C0"/>
-<text x="245.9" y="299.7" text-anchor="start" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Olean</text>
-<circle cx="95.2" cy="289.5" r="3.6" fill="#2BB3C0"/>
-<text x="88.2" y="293.5" text-anchor="end" fill="#C2CAD6" font-size="13" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Erie, PA</text>
-<circle cx="200" cy="200" r="30" fill="url(#rg)"/><circle cx="200" cy="200" r="6" fill="#E8B04B"/><text x="190" y="205" text-anchor="end" fill="#F4F7FA" font-size="15" font-weight="700" paint-order="stroke" stroke="#0E1220" stroke-width="4" stroke-linejoin="round">Buffalo</text>
-</svg>
-      <figcaption>Drive times from Buffalo, roughly. Farther out? Ask us.</figcaption>
-    </figure>
-  </div>
-  <div class="wrap">
-    <form class="composer" id="composer" onsubmit="return false" aria-labelledby="composer-title">
-      <h3 id="composer-title">Start your catalog email</h3>
-      <p>Pick what could fit your shelves. Your email app opens with a short note, and nothing is sent until you press send.</p>
-      <div class="chips" role="group" aria-label="Products">
-        <button type="button" data-chip="ornaments" aria-pressed="false">Ornaments</button>
-        <button type="button" data-chip="coasters" aria-pressed="false">Coasters</button>
-        <button type="button" data-chip="signs" aria-pressed="false">Signs</button>
-        <button type="button" data-chip="lenticular prints" aria-pressed="false">Lenticular prints</button>
-        <button type="button" data-chip="glow pieces" aria-pressed="false">Glow pieces</button>
-        <button type="button" data-chip="metal prints" aria-pressed="false">Metal prints</button>
-        <button type="button" data-chip="3D-printed gifts" aria-pressed="false">3D-printed gifts</button>
-        <button type="button" data-chip="embroidered items" aria-pressed="false">Embroidered items</button>
-      </div>
-      <div class="fields">
-        <label>Shop name <input id="c-shop" type="text" autocomplete="organization"></label>
-        <label>Town <input id="c-town" type="text" autocomplete="address-level2"></label>
-      </div>
-      <pre class="preview" id="composer-preview" aria-live="polite"></pre>
-      <div class="actions">
-        <a class="btn btn-solid" id="composer-send" href="mailto:hello@john3d.com">Open my email</a>
-        <button class="btn btn-line" id="composer-copy" type="button">Copy the note</button>
-      </div>
-      <p class="soft" id="composer-status" aria-live="polite">Or paste it into any email to hello@john3d.com.</p>
-    </form>
-  </div>
-</section>
-
-<section class="lab" id="lab" aria-labelledby="lab-title">
-  <div class="wrap">
-    <h2 id="lab-title">Lab art</h2>
-    <p class="intro">Our bigger ideas: art for every sense, made to help people see life from someone else's side.</p>
-    <div class="lab-grid">
-      <figure class="lab-film">
-        <video controls muted preload="none" playsinline poster="assets/media/aging-portraits.jpg" width="1080" height="1920" aria-label="Aging portraits, a short silent sketch film">
-          <source src="assets/media/aging-portraits.mp4" type="video/mp4">
-        </video>
-      </figure>
-      <div class="lab-side">
-      <article class="lab-card">
-        <h3>Aging portraits</h3>
-        <p>Walk past a portrait and watch a life go by: young as you arrive, old as you leave. You can touch the years too, on a strip that gets deeper with age.</p>
-        <p class="soft">The film is a quick sketch, with no sound yet.</p>
-      </article>
-      <article class="lab-card">
-        <svg viewBox="0 0 120 120" aria-hidden="true" class="scent icon"><rect x="24" y="44" width="72" height="54" rx="8"/><path d="M36 44V34h48v10"/><circle cx="46" cy="70" r="7"/><circle cx="74" cy="70" r="7"/><path d="M46 30c-6-8 6-10 0-18M60 30c-6-8 6-10 0-18M74 30c-6-8 6-10 0-18" class="waft"/></svg>
-        <h3>Scent from home</h3>
-        <p>A tiny printed box that opens little cups of orange, lemon or vinegar at the right moment in a story. You print it yourself, add a few cheap parts, and join in from anywhere in the world.</p>
-        <p class="soft">Still in the lab. Want to help test it? Say hello.</p>
-      </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about" aria-labelledby="about-title">
-  <div class="wrap about-grid">
-    <div>
-      <h2 id="about-title">Hi, I'm John.</h2>
-      <ul class="tools" aria-label="In the workshop">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M12 8v3M10.5 11h3M8 19h8l-1-4H9z"/></svg>3D printers</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M12 2c2 2.6 3 4 3 5.2a3 3 0 0 1-6 0C9 6 10 4.6 12 2z"/></svg>Resin printers</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v9M7 21l5-4 5 4M5 16h2M17 16h2"/></svg>Lasers</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v5H9zM10 7v5l2 10 2-10V7M10 12l4-2M10 15l4-2"/></svg>CNC carving</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15" width="18" height="5" rx="1"/><rect x="8" y="4" width="8" height="5" rx="1"/><path d="M10 9v3M14 9v3"/></svg>UV printing</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h8l3-3h3v6h-3l-3-3M19 12h2.5M19 8.5l2-1.5M19 15.5l2 1.5"/></svg>Airbrush and plating</li>
-        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3 8 15M18.5 2.5l3 3"/><path d="M8 15c-3 .5-5 3-3.5 4.5S9 20 8 16.5"/></svg>Embroidery, soon</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></svg>AI computers</li>
-      </ul>
-    </div>
-    <div>
-      <p>I've spent more than twenty years making things in 3D on screens. Now I make them real, in a home workshop near Buffalo full of printers, lasers and cutters.</p>
-      <p>I care about art that brings people closer, and about making things you can touch, not just look at.</p>
-      <p>A friend once called me a magician of technology. The real trick is patience, good tools, and a lot of test prints.</p>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <h2 id="contact-title">Say hello</h2>
-    <a class="mail" href="mailto:hello@john3d.com">hello@john3d.com</a>
-    <p>Our studio assistant, an AI, reads every email first. John checks each reply before it goes out.</p>
-    <p class="soft">Email works best for us. We usually reply within a day or two.</p>
   </div>
 </section>
 </main>
+<footer><div class="wrap">
+  <span>© 2026 john3D. Made at home with Hi3D, Blender and Claude.</span>
+  <span>Motion capture data from mocap.cs.cmu.edu. That database was created with funding from NSF EIA-0196217.</span>
+  <span>Contact coming soon.</span>
+</div></footer>
 
-<dialog id="viewer" aria-label="Concept render">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <figure><img src="" alt=""><figcaption></figcaption></figure>
-</dialog>
+<style id="big">
+/* Big desks (a 49-inch screen, a 4K monitor): everything steps up a size so the page is not an island. Loaded last so it wins. */
+@media (min-width:1900px){
+  body{font-size:21px}
+  .wrap{max-width:1660px}
+  h2{font-size:78px}
+  .lede{font-size:23px}
+  .nav a{font-size:18px;padding:12px 18px}
+  .title .tag{font-size:40px}.title .sub{font-size:22px}
+  .viewer{max-height:min(84svh,1000px);border-radius:36px}
+  .hint{font-size:17px;padding:9px 16px 9px 12px}
+  .moves{max-width:600px;gap:14px;margin-top:32px}
+  .moves button{min-height:78px;font-size:23px;border-radius:22px;padding:0 24px}
+  .moves .ic{width:30px;height:30px}
+  .note{font-size:18px;margin-top:12px}
+  .scrub{max-width:600px;height:52px;margin-top:16px;--r:15px;--t:5px}
+  .figs{margin-top:38px}.figs dt{font-size:60px}.figs dd{font-size:17px}
+  .strip{gap:22px;margin-top:46px}
+  .shot{border-radius:24px}
+  .shot .bar{height:5px}
+  .strip b{font-size:28px}.strip b::before{font-size:32px}.strip small{font-size:18px}
+  .tiles{gap:18px;margin-top:44px}
+  .tile{min-height:214px;padding:28px 28px 30px;border-radius:26px}
+  .tile .ic{width:44px;height:44px}.tile b{font-size:28px}.tile small{font-size:18px}
+  .crew{gap:24px;margin-top:44px}
+  .crew .box3{border-radius:26px}.crew b{font-size:28px}.crew small{font-size:18px}
+  footer{font-size:16px}
+}
+</style>
+<script>
+{
+  const SRC = { wide: 'hero.mp4', tall: 'hero-v.mp4', ultra: 'hero-uw.mp4', m01: 'm01-anim90k.glb', m02: 'm02-web.glb' };
+  const MV = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<footer class="foot">
-  <div class="wrap">
-    <p>© 2026 john3D. Made in Western New York.</p>
-    <p class="soft">This site, its pictures and the little toys on it were made with our own AI tools and Claude.</p>
-  </div>
-</footer>
+  // hero film: three cuts of the same ten seconds (16:9, 4:5 for upright screens, 32:9 for very wide ones).
+  // Each is fetched whole and played from memory. Every cut begins on the frame its still picture shows, so the swap is invisible.
+  const stage = document.querySelector('.stage'), still = stage.querySelector('img'), vid = document.getElementById('heroVid');
+  const filmBtn = document.getElementById('filmBtn');
+  const tall = matchMedia('(max-aspect-ratio: 1/1)'), ultra = matchMedia('(min-aspect-ratio: 2/1)');
+  const got = {};
+  let filmCard = () => {};   // set further down: keeps the last card of the making-of strip on the same cut as this film
+  const fetched = async (url) => {
+    if (got[url] === undefined) {
+      try {
+        const r = await fetch(url);
+        const b = r.ok ? await r.blob() : null;
+        got[url] = b && b.size > 20000 ? URL.createObjectURL(b) : null;
+      } catch (e) { got[url] = null; }
+    }
+    return got[url];
+  };
+  const onTap = (fn) => {   // runs fn once, on the next tap, click or key press anywhere
+    const kinds = ['touchend', 'click', 'keydown'];
+    const go = () => { kinds.forEach(k => removeEventListener(k, go)); fn(); };
+    kinds.forEach(k => addEventListener(k, go));
+  };
+  let showing = '', busy = false, again = false, wanted = !calm;   // with reduced motion on, the film waits for its button
+  vid.addEventListener('playing', () => vid.classList.add('on'));   // shown the moment it really plays, whoever started it
+  const dress = () => {
+    const paused = vid.paused || !showing;
+    filmBtn.hidden = false;
+    filmBtn.setAttribute('aria-label', paused ? 'Play the film' : 'Pause the film');
+    filmBtn.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+    filmBtn.querySelector('span').textContent = paused && !showing ? 'Play film' : '';
+  };
+  const film = async () => {
+    if (!wanted) return dress();
+    if (busy) { again = true; return; }
+    busy = true;
+    try {
+      for (const url of (tall.matches ? [SRC.tall, SRC.wide] : ultra.matches ? [SRC.ultra, SRC.wide] : [SRC.wide, SRC.tall])) {
+        const blob = await fetched(url);
+        if (!blob) continue;
+        if (showing !== url) {
+          const wide32 = url === SRC.ultra;
+          if (wide32) await new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'hero-uw.jpg'; });
+          vid.classList.remove('on');
+          if (wide32 !== stage.classList.contains('uw')) { still.src = wide32 ? 'hero-uw.jpg' : 'hero.jpg'; stage.classList.toggle('uw', wide32); }
+          vid.src = blob;
+          showing = url;
+          filmCard();
+        }
+        try { await vid.play(); }
+        catch (e) { if (e && e.name === 'NotAllowedError') onTap(film); }   // autoplay held back: it starts on the first tap
+        break;
+      }
+    } finally {
+      busy = false;
+      dress();
+      if (again) { again = false; film(); }
+    }
+  };
+  filmBtn.addEventListener('click', () => {
+    if (vid.paused || !showing) { wanted = true; film(); } else { wanted = false; vid.pause(); dress(); }
+  });
+  film();
+  tall.addEventListener('change', film);
+  ultra.addEventListener('change', film);
+  // the film rests while it is scrolled out of sight
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      if (!es[es.length - 1].isIntersecting) vid.pause();
+      else if (wanted && showing && vid.paused) vid.play().catch(() => {});
+    }).observe(stage);
+  }
 
-<script type="module" src="assets/hero.js"></script>
-<script type="module" src="assets/tiles.js"></script>
-<script type="module" src="assets/shops.js"></script>
+  // the 3D library is only fetched when a 3D view is about to scroll into sight
+  const viewer = document.getElementById('viewer'), hint = document.querySelector('#hint span');
+  const noGL = (() => { try { const c = document.createElement('canvas'); return !(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return true; } })();
+  const sorry = () => { hint.textContent = 'The 3D view could not load here'; };
+  let libAsked = false;
+  const lib = () => {
+    if (libAsked) return;
+    libAsked = true;
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = MV;
+    s.onerror = sorry;
+    document.head.appendChild(s);
+  };
+  const near = (el, fn) => {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '500px' });
+    io.observe(el);
+  };
+  const make = (attrs) => {
+    const mv = document.createElement('model-viewer');
+    for (const [k, v] of Object.entries(attrs)) mv.setAttribute(k, v);
+    return mv;
+  };
+
+  // M-01: the robot you can move
+  const buttons = [...document.querySelectorAll('.moves button')], scrub = document.getElementById('scrub');
+  let m01 = null, ready = false, playing = null, queued = null, seen = false, greeted = false;
+  let held = false, pick = 'Wave', turning = false;   // held: stopped by hand on the line. pick: the move the line steps through
+  const cutShort = new Set();   // moves left part-way through; they must be rewound before they play again
+  const press = (name) => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.move === name)));
+  const line = (f) => {
+    scrub.value = Math.round(f * 200);
+    scrub.style.setProperty('--f', f.toFixed(4));
+    scrub.setAttribute('aria-valuetext', pick + ', ' + Math.round(f * 100) + ' percent');
+  };
+  let following = false;
+  const follow = () => {   // while a move plays, the line fills with it
+    if (following) return;
+    following = true;
+    const step = () => {
+      if (!playing || held) { following = false; return; }
+      if (m01.duration) line(Math.min(1, m01.currentTime / m01.duration));
+      requestAnimationFrame(step);
+    };
+    step();
+  };
+  const start = async (name) => {
+    if (playing === name && !held) return;
+    if (held) {   // he was stopped by hand, so he is paused: the same move starts over, another one is switched to below
+      held = false;
+      cutShort.clear();
+      if (playing === name) { m01.currentTime = 0; m01.play({ repetitions: 1 }); follow(); return; }
+      playing = null;
+    }
+    if (playing) {
+      cutShort.add(playing);
+      // a paused switch makes model-viewer rewind every clip, at the cost of one hard cut
+      if (cutShort.has(name)) { m01.pause(); cutShort.clear(); }
+    }
+    playing = name; pick = name; press(name);
+    m01.animationName = name;
+    await m01.updateComplete;                             // the clip change lands here, looping
+    if (playing === name && !held) { m01.play({ repetitions: 1 }); follow(); }   // so the single pass is asked for after it
+  };
+  const rest = async () => {
+    playing = null; held = false; press(null); cutShort.clear(); line(0);
+    m01.animationName = 'Idle';                           // paused here, so every clip rewinds
+    await m01.updateComplete;
+    if (!calm && !playing) m01.play();
+  };
+  const hold = async () => {   // the line is being dragged: he stops on the picked move, at that point in it
+    if (!ready) return;
+    greeted = true;
+    const f = scrub.value / 200;
+    scrub.style.setProperty('--f', f.toFixed(4));
+    scrub.setAttribute('aria-valuetext', pick + ', ' + Math.round(f * 100) + ' percent');
+    if (turning) return;   // a clip change is under way; it reads the line again when it lands
+    if (!held) {
+      // Stopping must leave only this one clip in play, with nothing still fading in or out beside it.
+      // A clip change made while paused does that, so the clip is changed away and back before the next picture is drawn.
+      held = true; turning = true;
+      m01.pause();
+      cutShort.clear();
+      if (m01.animationName === pick) { m01.animationName = 'Idle'; await m01.updateComplete; }
+      playing = pick; press(pick);
+      m01.animationName = pick;
+      await m01.updateComplete;
+      turning = false;
+      if (!held || playing !== pick) return;   // a move button was pressed meanwhile
+      m01.pause();
+    }
+    m01.currentTime = (scrub.value / 200) * m01.duration;
+  };
+  scrub.addEventListener('input', hold);
+  const move = (name) => {
+    greeted = true;
+    if (!ready) { queued = name; press(name); return; }
+    start(name);
+  };
+  const greet = () => {   // the first time he is properly in view, he waves
+    if (greeted || !ready || !seen || calm || playing) return;
+    greeted = true;
+    start('Wave');
+  };
+  buttons.forEach(b => b.addEventListener('click', () => move(b.dataset.move)));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { seen = es.some(e => e.intersectionRatio >= 0.6); greet(); }, { threshold: 0.6 }).observe(viewer);
+  }
+  near(viewer, () => {
+    if (noGL) return sorry();
+    lib();
+    m01 = make({ src: SRC.m01, alt: 'M-01 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
+      'interaction-prompt': 'none', 'shadow-intensity': '1.1', 'shadow-softness': '0.9', exposure: '1.1', 'environment-image': 'neutral',
+      'camera-target': '0m 1.12m 0m', 'camera-orbit': '-20deg 82deg 5.8m', 'min-camera-orbit': 'auto 55deg auto',
+      'max-camera-orbit': 'auto 100deg auto', 'field-of-view': '30deg', 'animation-name': 'Idle', 'animation-crossfade-duration': '350' });
+    m01.addEventListener('progress', e => {
+      const p = Math.round((e.detail.totalProgress || 0) * 100);
+      if (!ready) hint.textContent = p < 100 ? 'Loading M-01… ' + p + '%' : 'Drag to turn him';
+    });
+    m01.addEventListener('load', async () => {
+      // frame him as he stands, arms down; the file's own rest pose is arms out, which would leave him small
+      try { if (m01.updateFraming) await m01.updateFraming(); m01.jumpCameraToGoal(); } catch (e) {}
+      ready = true;
+      scrub.disabled = false;
+      document.getElementById('poster').style.opacity = 0;
+      hint.textContent = 'Drag to turn him';
+      if (queued) { const q = queued; queued = null; start(q); return; }
+      if (!calm) m01.play();
+      greet();
+    });
+    m01.addEventListener('finished', () => {
+      // a move that was cut short can run out while it fades; that must not stop the one on screen
+      if (playing && m01.duration - m01.currentTime > 0.05) { m01.play({ repetitions: 1 }); return; }
+      rest();
+    });
+    m01.addEventListener('error', sorry);
+    viewer.appendChild(m01);
+  });
+
+  // M-02: a slow turntable
+  const v2 = document.getElementById('viewer2');
+  near(v2, () => {
+    if (noGL) return;
+    lib();
+    const mv = make({ src: SRC.m02, alt: 'M-02 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
+      'interaction-prompt': 'none', 'shadow-intensity': '0.8', exposure: '1.15', 'environment-image': 'neutral',
+      'camera-orbit': '25deg 78deg auto', 'rotation-per-second': '16deg' });
+    if (!calm) mv.setAttribute('auto-rotate', '');
+    mv.addEventListener('load', () => { v2.querySelector('img').style.opacity = 0; });
+    v2.appendChild(mv);
+  });
+
+  // the making-of strip: its cards move one at a time, in step order, while they are in view. A tap plays one straight away.
+  const strip = document.querySelector('.strip');
+  const STILL = { [SRC.wide]: 'hero.jpg', [SRC.tall]: 'hero-v.jpg', [SRC.ultra]: 'hero-uw.jpg' };
+  const BEAT = 1800;   // how long a card with no clip holds its turn
+  const cards = [...strip.children].map((li, i) => ({ li, i, shot: li.querySelector('.shot'), v: li.querySelector('video'),
+    bar: li.querySelector('.bar'), img: li.querySelector('img'), clip: li.dataset.clip || '', dead: false }));
+  const vis = new Set();
+  let cur = null, last = -1, auto = !calm, run = 0, raf = 0, timer = 0, t0 = 0;
+  if (!auto) strip.classList.add('manual');
+  const paint = () => {
+    if (!cur) return;
+    const v = cur.v, f = v ? (v.duration ? v.currentTime / v.duration : 0) : (performance.now() - t0) / BEAT;
+    cur.bar.style.transform = 'scaleX(' + Math.min(1, f).toFixed(4) + ')';
+    raf = requestAnimationFrame(paint);
+  };
+  const halt = () => {   // whatever is playing stops and goes back to its first frame, which is its still picture
+    run++;
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    const c = cur;
+    cur = null;
+    if (!c) return;
+    c.li.classList.remove('now');
+    c.bar.style.transform = '';
+    if (c.v) { c.v.pause(); try { c.v.currentTime = 0; } catch (e) {} }
+  };
+  const next = () => {
+    if (cur || !auto || document.hidden) return;
+    for (let k = 1; k <= cards.length; k++) {
+      const c = cards[(last + k) % cards.length];
+      if (vis.has(c) && !c.dead) return show(c);
+    }
+  };
+  const dress5 = (c, url) => {   // the film card shows the same cut, and the same still, as the film at the top
+    if (c.img.getAttribute('src') === STILL[url] && !c.li.querySelector('source')) return;
+    c.li.querySelectorAll('source').forEach(el => el.remove());
+    c.img.src = STILL[url];
+  };
+  const source = async (c) => {
+    if (c.clip !== 'film') return fetched(c.clip);
+    let url = showing || (tall.matches ? SRC.tall : SRC.wide);
+    if (!(await fetched(url))) url = SRC.wide;
+    const blob = await fetched(url);
+    if (blob) dress5(c, url);
+    return blob;
+  };
+  const show = async (c) => {
+    halt();
+    const my = run;
+    cur = c; last = c.i; t0 = performance.now();
+    c.li.classList.add('now');
+    if (!c.v) { paint(); timer = setTimeout(() => { if (my === run) { halt(); next(); } }, BEAT); return; }
+    const src = await source(c);
+    if (my !== run) return;
+    if (!src) { c.dead = true; halt(); return next(); }
+    if (c.v.dataset.from !== src) {
+      c.v.dataset.from = src;
+      c.v.classList.remove('on');
+      c.v.src = src;
+    }
+    try { await c.v.play(); }
+    catch (e) {
+      if (my !== run) return;
+      halt();
+      if (e && e.name === 'NotAllowedError') { auto = false; strip.classList.add('manual'); }   // autoplay held back: the cards wait for a tap
+      else { c.dead = true; next(); }
+      return;
+    }
+    if (my !== run) return;
+    paint();
+    timer = setTimeout(() => { if (my === run) { halt(); next(); } }, ((c.v.duration || 10) + 2) * 1000);   // in case the end is never announced
+  };
+  filmCard = () => {
+    const c = cards.find(k => k.clip === 'film');
+    if (c && showing && cur !== c) { dress5(c, showing); if (c.v.dataset.from && c.v.dataset.from !== got[showing]) c.v.classList.remove('on'); }
+  };
+  cards.forEach(c => {
+    if (!c.v) return;
+    c.v.addEventListener('playing', () => c.v.classList.add('on'));
+    c.v.addEventListener('ended', () => { if (cur === c) { halt(); next(); } });
+    c.shot.addEventListener('click', () => show(c));
+    c.shot.addEventListener('pointerenter', e => { if (auto && e.pointerType === 'mouse' && cur !== c) show(c); });
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      for (const e of es) {
+        const c = cards.find(k => k.shot === e.target);
+        if (e.intersectionRatio >= 0.6) vis.add(c); else vis.delete(c);
+      }
+      if (cur && !vis.has(cur)) halt();
+      next();
+    }, { threshold: [0.6] });
+    cards.forEach(c => io.observe(c.shot));
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else next(); });
+  near(strip, () => cards.forEach(c => { if (c.v && c.clip !== 'film') fetched(c.clip); }));
+}
+</script>
 </body>
 </html>
