@@ -258,17 +258,42 @@ button.shot{cursor:pointer}
 #amd .chips2{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 #amd .chips2 span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
 </style>
-<section class="band" id="stitch">
+<style>
+#color3d .c3{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-top:30px}
+#color3d .stand{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 85%,#2b2440 0,#121018 70%)}
+#color3d .stand::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:9%;border-radius:50%;background:linear-gradient(#3a3550,#191624);box-shadow:0 18px 40px #000a}
+#color3d model-viewer{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
+#color3d ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+#color3d li b{display:block;font-size:20px}#color3d li small{color:var(--mute);font-size:15px}
+@media (max-width:860px){#color3d .c3{grid-template-columns:1fr}}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<section class="band" id="color3d">
   <div class="wrap">
-    <h2>Your logo, stitched</h2>
-    <p class="lede">A 15-needle embroidery machine just joined the lab. Local businesses: uniforms, hats and merch, made near Buffalo.</p>
+    <h2>Full colour, straight off the printer</h2>
+    <p class="lede">A photo becomes a 3D model, and our CJ270 prints it in full colour. No hand painting. Drag to spin.</p>
+    <div class="c3">
+      <div class="stand"><model-viewer id="c3mv" src="m01-anim90k.glb" alt="M-01 robot as a full-colour 3D model on a display stand" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1.1" camera-orbit="30deg 80deg auto"></model-viewer></div>
+      <ul>
+        <li><b>📸 Photo to model</b><small>Any picture or logo becomes a printable 3D shape</small></li>
+        <li><b>🎨 Painted by the printer</b><small>Millions of colours, printed in one go</small></li>
+        <li><b>🏆 Figures, trophies, displays</b><small>Mascots, awards and counter pieces</small></li>
+        <li><b>🏠 Made in a home lab</b><small>Studio-level colour without a factory</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="band" id="stitch" hidden>
+  <div class="wrap">
+    <h2>Print first, then stitch</h2>
+    <p class="lede">Our signature look: a full-colour print, then raised embroidery on top for depth. Tasteful, never overdone.</p>
     <div class="st">
       <img src="stitch.jpg" loading="lazy" alt="A 15-needle embroidery machine stitching a bright green logo onto a black cap">
       <ul>
-        <li><b>Embroidery</b><small>Staff polos, hats, hoodies and patches, all colours in one run</small></li>
-        <li><b>Signs and displays</b><small>Carved wood, UV-printed acrylic and 3D-printed counter pieces</small></li>
-        <li><b>Engraved gifts</b><small>Tumblers, tags and coasters by laser</small></li>
-        <li><b>Video and web</b><small>Sizzle reels, menu loops and websites, made in-house</small></li>
+        <li><b>Laser-cut screens</b><small>Templates cut on our CO2 and diode lasers</small></li>
+        <li><b>Colour print</b><small>Screen print, set on the heat press</small></li>
+        <li><b>Stitch on top</b><small>15-needle embroidery for raised detail</small></li>
+        <li><b>Anything wearable</b><small>Tees, hoodies, hats, denim and leather jackets</small></li>
       </ul>
     </div>
     <div class="bot1"><img src="m01-poster.webp" alt="">M-01 looks after the front desk. Real people do the making.</div>
@@ -675,6 +700,14 @@ footer .wrap{display:grid;gap:6px}
   document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else next(); });
   near(strip, () => cards.forEach(c => { if (c.v && c.clip !== 'film') fetched(c.clip); }));
 }
+</script>
+<button id="ownerSw" type="button" hidden style="position:fixed;left:14px;bottom:14px;z-index:50;font:600 13px Saira,system-ui;color:#eef3f6;background:#152430;border:1px solid #ffffff30;border-radius:999px;padding:8px 14px;cursor:pointer">🧵 Stitch line: off</button>
+<script>
+(function(){const LIVE=false,sec=document.getElementById("stitch"),b=document.getElementById("ownerSw");
+let on=LIVE;try{if(localStorage.getItem("stitchOn")==="1")on=true}catch(e){}
+function set(v){on=v;sec.hidden=!v;b.textContent="🧵 Stitch line: "+(v?"on":"off");try{localStorage.setItem("stitchOn",v?"1":"0")}catch(e){}}
+if(/[?&]owner/.test(location.search)||(()=>{try{return localStorage.getItem("owner")==="1"}catch(e){return false}})()){try{localStorage.setItem("owner","1")}catch(e){}b.hidden=false}
+sec.hidden=!on;b.textContent="🧵 Stitch line: "+(on?"on":"off");b.addEventListener("click",()=>set(!on));})();
 </script>
 </body>
 </html>
