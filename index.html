@@ -243,6 +243,51 @@ button.shot{cursor:pointer}
 </section>
 
 <style>
+#stitch{background:#0f1a14}
+.st{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin-top:30px}
+.st img{width:100%;border-radius:22px;display:block;aspect-ratio:16/9;object-fit:cover}
+.st ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.st li{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.st li b{display:block;font-size:19px;color:#8dd435}
+.st li small{color:var(--mute);font-size:15px}
+.bot1{display:flex;gap:12px;align-items:center;margin-top:18px;color:var(--mute);font-size:15px}
+.bot1 img{width:46px;height:46px;border-radius:12px;object-fit:cover;aspect-ratio:auto}
+@media (max-width:860px){.st{grid-template-columns:1fr}}
+#amd .why{max-width:720px;font-size:18px;line-height:1.6;color:var(--ink)}
+#amd .why p{margin:0 0 14px}
+#amd .chips2{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#amd .chips2 span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="stitch">
+  <div class="wrap">
+    <h2>Your logo, stitched</h2>
+    <p class="lede">A 15-needle embroidery machine just joined the lab. Local businesses: uniforms, hats and merch, made near Buffalo.</p>
+    <div class="st">
+      <img src="stitch.jpg" loading="lazy" alt="A 15-needle embroidery machine stitching a bright green logo onto a black cap">
+      <ul>
+        <li><b>Embroidery</b><small>Staff polos, hats, hoodies and patches, all colours in one run</small></li>
+        <li><b>Signs and displays</b><small>Carved wood, UV-printed acrylic and 3D-printed counter pieces</small></li>
+        <li><b>Engraved gifts</b><small>Tumblers, tags and coasters by laser</small></li>
+        <li><b>Video and web</b><small>Sizzle reels, menu loops and websites, made in-house</small></li>
+      </ul>
+    </div>
+    <div class="bot1"><img src="m01-poster.webp" alt="">M-01 looks after the front desk. Real people do the making.</div>
+  </div>
+</section>
+
+<section class="band" id="amd">
+  <div class="wrap">
+    <h2>Why our AI runs on AMD</h2>
+    <div class="why">
+      <p>The AI side of the lab is six AMD computers. We picked them on purpose: we like having a real choice, and we want to buy from companies whose leadership we can stand behind.</p>
+      <p>There's one NVIDIA card in the house, and it's for games, not the business. As the shop earns, the plan is to swap it for AMD as well.</p>
+      <p>The same idea runs through everything here: upgraded tools go to youth maker spaces in Buffalo, and we'd rather say no than support companies that do harm.</p>
+    </div>
+    <div class="chips2"><span>6 AMD AI computers</span><span>Gaming card kept off the AI rack</span><span>Old tools go to Buffalo kids</span></div>
+  </div>
+</section>
+
+<style>
 #crew{background:var(--plum)}
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
 .crew .box3{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#131022}
