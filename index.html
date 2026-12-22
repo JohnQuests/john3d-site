@@ -53,6 +53,7 @@ img{display:block;max-width:100%}
   <symbol id="i-rig" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M12 14l0 7"/><path d="M10 12l-6.75 -2"/><path d="M14 12l6.75 -2"/></symbol>
   <symbol id="i-stitch" viewBox="0 0 24 24"><path d="M4 20l12.5 -12.5"/><path d="M16.5 7.5l3.5 -3.5"/><path d="M17.2 5.4l1.4 1.4"/><path d="M4 20c-1 -5 3 -6 5 -4s4 3 6 1s0 -5 5 -4"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
 </svg>
 
 <style>
@@ -81,6 +82,12 @@ img{display:block;max-width:100%}
 .filmbtn:hover{background:#ffffff26}
 .filmbtn[hidden]{display:none}
 .filmbtn span:empty{display:none}
+/* On a wide screen the film fills the window, so say plainly that the page goes on below. It leaves once you scroll. */
+.cue{position:absolute;left:50%;bottom:clamp(14px,3.4vh,34px);z-index:3;translate:-50% 0;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px 0 18px;border-radius:999px;border:1px solid var(--line);background:#0e121699;font-size:15px;font-weight:500;text-decoration:none;transition:opacity .4s}
+.cue:hover{background:#ffffff26}
+.cue.gone{opacity:0;pointer-events:none}
+.cue .ic{width:20px;height:20px;color:var(--core);animation:nudge 2.4s ease-in-out 2s infinite}
+@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateY(5px)}}
 .title{position:absolute;inset:auto 0 0 0;margin:0 auto;width:var(--W);z-index:2;padding:0 var(--pad) clamp(26px,6vh,68px)}
 .title h1{font-size:clamp(56px,min(9.2vw,calc(var(--H)*.1636)),176px);font-stretch:125%;font-weight:800;line-height:.86;letter-spacing:-.025em;margin-left:-.04em}
 .title .tag{font-size:clamp(21px,2.5vw,32px);font-weight:300;font-stretch:108%;margin-top:clamp(10px,1.4vw,18px)}
@@ -97,6 +104,7 @@ img{display:block;max-width:100%}
   .title h1{font-size:clamp(56px,15vw,124px)}
   .nav{display:none}
   .filmbtn{bottom:auto;top:14px;right:14px}
+  .cue{display:none}
 }
 </style>
 <header class="hero" id="top">
@@ -115,6 +123,7 @@ img{display:block;max-width:100%}
       <p class="tag">Magician of technology.</p>
       <p class="sub">3D, AI and motion from a home lab.</p>
     </div>
+    <a class="cue" id="cue" href="#m01"><span>Scroll down</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
   </div>
 </header>
 
@@ -372,6 +381,7 @@ footer .buf b{font-weight:600}
   h2{font-size:78px}
   .lede{font-size:23px}
   .nav a{font-size:18px;padding:12px 18px}
+  .cue{height:56px;font-size:18px;padding:0 18px 0 24px}.cue .ic{width:24px;height:24px}
   .title .tag{font-size:40px}.title .sub{font-size:22px}
   .viewer{max-height:min(84svh,1000px);border-radius:36px}
   .hint{font-size:17px;padding:9px 16px 9px 12px}
@@ -392,12 +402,17 @@ footer .buf b{font-weight:600}
   .crew .box3{border-radius:26px}.crew b{font-size:28px}.crew small{font-size:18px}
   footer{font-size:16px}
 }
+@media(min-width:2800px){
+  .cue{height:68px;font-size:22px;padding:0 22px 0 30px}.cue .ic{width:28px;height:28px}
+}
 </style>
 <script>
 {
   const SRC = { wide: 'hero.mp4', tall: 'hero-v.mp4', ultra: 'hero-uw.mp4', m01: 'm01-anim90k.glb', m02: 'm02-web.glb' };
   const MV = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cue = document.getElementById('cue'), cueOff = () => cue.classList.toggle('gone', scrollY > 60);
+  addEventListener('scroll', cueOff, { passive: true }); cueOff();
 
   // hero film: three cuts of the same ten seconds (16:9, 4:5 for upright screens, 32:9 for very wide ones).
   // Each is fetched whole and played from memory. Every cut begins on the frame its still picture shows, so the swap is invisible.
