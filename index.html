@@ -243,9 +243,9 @@ button.shot{cursor:pointer}
     </div>
     <div class="labv" id="machines">
       <h3>Our machines, to scale</h3>
-      <div class="chips" role="group" aria-label="Pick a group of machines"><button type="button" data-m="printers" aria-pressed="true">3D printers</button><button type="button" data-m="lasers" aria-pressed="false">Lasers</button><button type="button" data-m="cnc" aria-pressed="false">CNC</button><button type="button" data-m="eox" aria-pressed="false">Embroidery</button></div>
-      <div class="eox wide"><model-viewer id="labmv" src="printers-web.glb" alt="3D models of our machines, side by side at true scale" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="-24deg 76deg auto" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn</span></div>
-      <p class="labcap"><b id="labname" aria-live="polite">Bambu H3C, P1S with three AMS units, A1 Combo and the tall FLSun S1 Pro</b><br><span id="labscale">The grey figure is 1.75 m tall. The striped bar is 1 m long.</span></p>
+      <div class="mtiles" role="group" aria-label="Pick a group of machines"><button type="button" data-m="printers" aria-pressed="true"><img src="lab-printers.webp" alt="" width="320" height="180" loading="lazy"><b>3D filament printing</b></button><button type="button" data-m="resin" aria-pressed="false"><img src="lab-resin.webp" alt="" width="320" height="180" loading="lazy"><b>3D resin printing</b></button><button type="button" data-m="lasers" aria-pressed="false"><img src="lab-lasers.webp" alt="" width="320" height="180" loading="lazy"><b>Lasers</b></button><button type="button" data-m="cnc" aria-pressed="false"><img src="lab-cnc.webp" alt="" width="320" height="180" loading="lazy"><b>CNC</b></button><button type="button" data-m="eox" aria-pressed="false"><img src="lab-eox.webp" alt="" width="320" height="180" loading="lazy"><b>Embroidery</b></button></div>
+      <div class="eox wide"><model-viewer id="labmv" src="printers-web.glb" alt="3D models of our machines, side by side at true scale" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="-24deg 76deg auto" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn</span><i id="labauto" hidden>Showing each group in turn</i></div>
+      <p class="labcap"><b id="labname" aria-live="polite">Bambu H3C, P1S with three AMS units, A1 Combo and the tall FLSun S1 Pro</b><br><span id="labscale">The apple is 8 cm wide. The striped bar is 1 m long.</span></p>
     </div>
   </div>
 </section>
@@ -261,6 +261,7 @@ button.shot{cursor:pointer}
 .st li{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .st li b{display:block;font-size:19px;color:#8dd435}
 .st li:has(.pick){padding:0}.pick{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 16px;border-radius:16px;cursor:pointer}.pick i{display:block;font-style:normal;font-size:14px;color:#8dd435;margin-top:6px}.pick:hover,.pick[aria-pressed=true]{background:#8dd43514}.pick:focus-visible,.chips button:focus-visible{outline:3px solid #8dd435;outline-offset:2px}
+.mtiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}.mtiles button{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#0b130e;display:flex;flex-direction:column}.mtiles img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#16261c}.mtiles b{display:block;padding:8px 10px;font-size:15px;line-height:1.2}.mtiles button[aria-pressed=true]{border-color:#8dd435}.mtiles button[aria-pressed=true] b{color:#8dd435}.mtiles button:focus-visible{outline:3px solid #8dd435;outline-offset:2px}.eox i{position:absolute;right:16px;bottom:14px;font-style:normal;font-size:14px;color:var(--mute);pointer-events:none}@media(max-width:700px){.mtiles{grid-template-columns:repeat(6,1fr);gap:8px}.mtiles button{grid-column:span 2}.mtiles button:nth-child(4){grid-column:2/span 2}.mtiles b{font-size:13px;padding:6px 8px}}
 .labv{margin-top:44px}.labv h3{font-size:26px;margin:0 0 14px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.chips button{font:inherit;font-size:16px;font-weight:700;color:inherit;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}.chips button[aria-pressed=true]{background:#8dd435;color:#0b130e;border-color:#8dd435}
 .eox.wide{aspect-ratio:16/9;max-height:min(80svh,720px)}.labcap{color:var(--mute);font-size:16px;margin:12px 0 0}.labcap b{color:inherit;color:#fff}
 @media(max-width:700px){.eox.wide{aspect-ratio:4/5}}
@@ -722,9 +723,16 @@ footer .buf b{font-weight:600}
 }
 </script>
 <script>
-(()=>{const S={printers:['printers-web.glb','Bambu H3C, P1S with three AMS units, A1 Combo and the tall FLSun S1 Pro',1],lasers:['lasers-web.glb','xTool P2S CO2 laser on its riser with the auto feeder, F1 Ultra with its conveyor, and M1 Ultra on its riser',1],cnc:['cnc-web.glb','Makera Carvera desktop CNC and the Shapeoko 5 Pro on its table',1],eox:['eox-web.glb','PooLin EOX 15-needle embroidery machine, 1.59 m tall on its stand',0]};
-const mv=document.getElementById('labmv'),nm=document.getElementById('labname'),sc=document.getElementById('labscale'),cb=[...document.querySelectorAll('.chips button')];
-cb.forEach(b=>b.onclick=()=>{const m=S[b.dataset.m];mv.src=m[0];nm.textContent=m[1];sc.hidden=!m[2];cb.forEach(x=>x.setAttribute('aria-pressed',x==b))});
+(()=>{const S={printers:['printers-web.glb','Bambu H3C, P1S with three AMS units, A1 Combo and the tall FLSun S1 Pro',1],resin:['resin-web.glb','Elegoo Saturn 2 resin printer',1],lasers:['lasers-web.glb','xTool P2S CO2 laser on its riser with the auto feeder, F1 Ultra with its conveyor, and M1 Ultra on its riser',1],cnc:['cnc-web.glb','Makera Carvera desktop CNC and the Shapeoko 5 Pro on its table',1],eox:['eox-web.glb','PooLin EOX 15-needle embroidery machine, 1.59 m tall on its stand',0]};
+const mv=document.getElementById('labmv'),nm=document.getElementById('labname'),sc=document.getElementById('labscale'),au=document.getElementById('labauto'),box=document.getElementById('machines'),cb=[...document.querySelectorAll('.mtiles button')];
+const cn=navigator.connection||{};let i=0,t=0,seen=false,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches||!!cn.saveData||/2g|3g/.test(cn.effectiveType||'');
+const show=n=>{i=n;const b=cb[n],m=S[b.dataset.m];mv.src=m[0];mv.alt='3D model: '+m[1];nm.textContent=m[1];sc.hidden=!m[2];cb.forEach(x=>x.setAttribute('aria-pressed',x==b))};
+const stop=()=>{stopped=true;clearTimeout(t);au.hidden=true};
+const next=()=>{clearTimeout(t);if(stopped||!seen)return;au.hidden=false;const n=(i+1)%cb.length;try{fetch(S[cb[n].dataset.m][0]).catch(()=>{})}catch(e){}t=setTimeout(()=>show(n),3000)};
+mv.addEventListener('load',next);mv.addEventListener('error',next);
+cb.forEach((b,n)=>b.onclick=()=>{stop();show(n)});
+['pointerdown','keydown'].forEach(e=>box.addEventListener(e,stop,{passive:true}));mv.addEventListener('wheel',stop,{passive:true});
+new IntersectionObserver(r=>{seen=r[0].isIntersecting;seen?next():clearTimeout(t)},{threshold:.35}).observe(box);
 const ev=document.getElementById('eoxmv'),pk=[...document.querySelectorAll('.pick')];
 pk.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s=='eox');b.onclick=()=>{ev.src=S[b.dataset.s][0];ev.alt=S[b.dataset.s][1];pk.forEach(x=>x.setAttribute('aria-pressed',x==b))}})})();
 </script>
