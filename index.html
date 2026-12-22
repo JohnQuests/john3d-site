@@ -241,6 +241,12 @@ button.shot{cursor:pointer}
       <div class="tile" style="--c:var(--blue)"><svg class="ic"><use href="#i-film"/></svg><b>Film and animation</b><small>Blender, drones and 3D video</small></div>
       <div class="tile" style="--c:#8dd435"><svg class="ic"><use href="#i-stitch"/></svg><b>Embroidery</b><small>15 needles, on hats, tees and jackets</small></div>
     </div>
+    <div class="labv" id="machines">
+      <h3>Our machines, to scale</h3>
+      <div class="chips" role="group" aria-label="Pick a group of machines"><button type="button" data-m="printers" aria-pressed="true">3D printers</button><button type="button" data-m="lasers" aria-pressed="false">Lasers</button><button type="button" data-m="cnc" aria-pressed="false">CNC</button><button type="button" data-m="eox" aria-pressed="false">Embroidery</button></div>
+      <div class="eox wide"><model-viewer id="labmv" src="printers-web.glb" alt="3D models of our machines, side by side at true scale" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="-24deg 76deg auto" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn</span></div>
+      <p class="labcap"><b id="labname" aria-live="polite">Bambu H3C, P1S with three AMS units, and A1 Combo</b><br><span id="labscale">The grey figure is 1.75 m tall. The striped bar is 1 m long.</span></p>
+    </div>
   </div>
 </section>
 
@@ -254,6 +260,10 @@ button.shot{cursor:pointer}
 .st ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .st li{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .st li b{display:block;font-size:19px;color:#8dd435}
+.st li:has(.pick){padding:0}.pick{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 16px;border-radius:16px;cursor:pointer}.pick i{display:block;font-style:normal;font-size:14px;color:#8dd435;margin-top:6px}.pick:hover,.pick[aria-pressed=true]{background:#8dd43514}.pick:focus-visible,.chips button:focus-visible{outline:3px solid #8dd435;outline-offset:2px}
+.labv{margin-top:44px}.labv h3{font-size:26px;margin:0 0 14px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.chips button{font:inherit;font-size:16px;font-weight:700;color:inherit;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}.chips button[aria-pressed=true]{background:#8dd435;color:#0b130e;border-color:#8dd435}
+.eox.wide{aspect-ratio:16/9;max-height:min(80svh,720px)}.labcap{color:var(--mute);font-size:16px;margin:12px 0 0}.labcap b{color:inherit;color:#fff}
+@media(max-width:700px){.eox.wide{aspect-ratio:4/5}}
 .st li small{color:var(--mute);font-size:15px}
 .bot1{display:flex;gap:12px;align-items:center;margin-top:18px;color:var(--mute);font-size:15px}
 .bot1 img{flex:none;width:46px;height:46px;border-radius:12px;object-fit:contain;aspect-ratio:auto}
@@ -296,9 +306,9 @@ button.shot{cursor:pointer}
     <div class="st">
       <div class="eox"><model-viewer id="eoxmv" src="eox-web.glb" poster="eox-poster.webp" alt="Our PooLin EOX 15-needle embroidery machine as a 3D model, with a blue cap on the cap frame" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="-26deg 78deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn it</span></div>
             <ul>
-        <li><b>Laser-cut screens</b><small>Templates cut on our CO2 and diode lasers</small></li>
+        <li><button type="button" class="pick" data-s="lasers"><b>Laser-cut screens</b><small>Templates cut on our CO2 and diode lasers</small><i>See the lasers in 3D</i></button></li>
         <li><b>Colour print</b><small>Screen print, set on the heat press</small></li>
-        <li><b>Stitch on top</b><small>15-needle embroidery for raised detail</small></li>
+        <li><button type="button" class="pick" data-s="eox"><b>Stitch on top</b><small>15-needle embroidery for raised detail</small><i>See the machine in 3D</i></button></li>
         <li><b>Anything wearable</b><small>Tees, hoodies, hats, denim and leather jackets</small></li>
       </ul>
     </div>
@@ -710,6 +720,13 @@ footer .buf b{font-weight:600}
   document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else next(); });
   near(strip, () => cards.forEach(c => { if (c.v && c.clip !== 'film') fetched(c.clip); }));
 }
+</script>
+<script>
+(()=>{const S={printers:['printers-web.glb','Bambu H3C, P1S with three AMS units, and A1 Combo',1],lasers:['lasers-web.glb','xTool P2S CO2 laser (the big one) and xTool F1 Ultra fibre laser',1],cnc:['cnc-web.glb','Makera Carvera desktop CNC. Our large Shapeoko 5 Pro is being modelled next',1],eox:['eox-web.glb','PooLin EOX 15-needle embroidery machine, 1.59 m tall on its stand',0]};
+const mv=document.getElementById('labmv'),nm=document.getElementById('labname'),sc=document.getElementById('labscale'),cb=[...document.querySelectorAll('.chips button')];
+cb.forEach(b=>b.onclick=()=>{const m=S[b.dataset.m];mv.src=m[0];nm.textContent=m[1];sc.hidden=!m[2];cb.forEach(x=>x.setAttribute('aria-pressed',x==b))});
+const ev=document.getElementById('eoxmv'),pk=[...document.querySelectorAll('.pick')];
+pk.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s=='eox');b.onclick=()=>{ev.src=S[b.dataset.s][0];ev.alt=S[b.dataset.s][1];pk.forEach(x=>x.setAttribute('aria-pressed',x==b))}})})();
 </script>
 </body>
 </html>
