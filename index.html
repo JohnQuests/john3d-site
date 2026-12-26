@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
 <style>
-/* Plan: every colour is taken from the robot or his filament rings. Gunmetal ground, armour-white type, chest-core cyan for the one live control.
+/* Plan: every color is taken from the robot or his filament rings. Gunmetal ground, armour-white type, chest-core cyan for the one live control.
    One bold thing: he moves. The film up top, and the same robot under your thumb below it. Everything else stays quiet. */
 :root{color-scheme:dark;--bg:#0e1216;--ink:#eef3f6;--mute:#a3b2bd;--core:#62d2ff;--steel:#152430;--plum:#1c1730;--line:#ffffff24;
   --orange:#ff7a2f;--pink:#ff3d8b;--teal:#22d6b4;--sun:#ffd23c;--blue:#5b8cff;--pad:clamp(16px,4vw,40px)}
@@ -198,6 +198,12 @@ img{display:block;max-width:100%}
 #made{background:var(--steel)}
 .strip{list-style:none;padding:0 var(--pad) 14px;margin:36px calc(-1*var(--pad)) 0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(204px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);counter-reset:s;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
 .strip li{counter-increment:s;scroll-snap-align:start}
+.stripw{position:relative}
+.more{position:absolute;right:calc(10px - var(--pad));top:120px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff3d;background:#0b1116d9;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2;box-shadow:0 6px 18px #0008;-webkit-tap-highlight-color:transparent}
+.more[hidden]{display:none}
+.more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.more svg{animation:nudge 1.5s ease-in-out infinite}}
+@keyframes nudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
 .shot{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;isolation:isolate;background:#0b1116;color:inherit;font:inherit}
 button.shot{cursor:pointer}
 .shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -218,15 +224,19 @@ button.shot{cursor:pointer}
 <section class="band" id="made">
   <div class="wrap">
     <h2>From one sentence to a film</h2>
-    <ol class="strip" tabindex="0" aria-label="How M-01 was made, five steps">
+    <div class="stripw"><ol class="strip" tabindex="0" aria-label="How M-01 was made, five steps">
       <li><figure><div class="shot"><img src="idea-d.jpg" loading="lazy" alt="Concept picture of a white and blue helper robot"><i class="bar"></i></div><figcaption><b>Idea</b><small>One sentence became this picture.</small></figcaption></figure></li>
-      <li data-clip="model.mp4"><figure><button type="button" class="shot"><img src="model.jpg" loading="lazy" alt="The same robot as a plain grey 3D model, arms out, turning on the spot."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Model</b><small>Hi3D grew it into five million faces.</small></figcaption></figure></li>
-      <li data-clip="joints.mp4"><figure><button type="button" class="shot"><img src="joints.jpg" loading="lazy" alt="The robot waving, with each moving part in its own bright colour."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Joints</b><small>17 parts that turn like an action figure.</small></figcaption></figure></li>
+      <li data-clip="model.mp4"><figure><button type="button" class="shot"><img src="model.jpg" loading="lazy" alt="The same robot as a plain gray 3D model, arms out, turning on the spot."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Model</b><small>Hi3D grew it into five million faces.</small></figcaption></figure></li>
+      <li data-clip="joints.mp4"><figure><button type="button" class="shot"><img src="joints.jpg" loading="lazy" alt="The robot waving, with each moving part in its own bright color."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Joints</b><small>17 parts that turn like an action figure.</small></figcaption></figure></li>
       <li data-clip="motion.mp4"><figure><button type="button" class="shot"><img src="motion.jpg" loading="lazy" alt="A stick figure of a waving person beside the robot, who waves the same way."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Motion</b><small>A real person's wave, played on the robot.</small></figcaption></figure></li>
       <li data-clip="film"><figure><button type="button" class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="hero-v.jpg"><img src="hero.jpg" loading="lazy" alt="The finished robot waving inside glowing rings."></picture><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Film</b><small>Blender lights every frame on an RTX 4090 at home.</small></figcaption></figure></li>
-    </ol>
+    </ol><button type="button" class="more" aria-label="Show the next step" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
+<script>(function(){var st=document.querySelector('#made .strip'),b=document.querySelector('#made .more');if(!st||!b)return;
+function upd(){var s=st.querySelector('.shot');if(s)b.style.top=(st.offsetTop+s.offsetHeight/2-22)+'px';b.hidden=st.scrollWidth-st.clientWidth-st.scrollLeft<24;}
+st.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);
+b.addEventListener('click',function(){var li=st.querySelector('li');st.scrollBy({left:li?li.offsetWidth+16:220,behavior:'smooth'});});upd();})();</script>
 
 <style>
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
@@ -243,7 +253,7 @@ button.shot{cursor:pointer}
     <h2>The lab</h2>
     <p class="lede">Three maker rooms, a motion rig and a cluster of AI boxes under one roof.</p>
     <div class="tiles">
-      <div class="tile" style="--c:var(--orange)"><svg class="ic"><use href="#i-print"/></svg><b>3D printing</b><small>Filament, resin and UV colour</small></div>
+      <div class="tile" style="--c:var(--orange)"><svg class="ic"><use href="#i-print"/></svg><b>3D printing</b><small>Filament, resin and UV color</small></div>
       <div class="tile" style="--c:var(--pink)"><svg class="ic"><use href="#i-laser"/></svg><b>Lasers and CNC</b><small>Wood, metal and acrylic</small></div>
       <div class="tile" style="--c:var(--teal)"><svg class="ic"><use href="#i-ai"/></svg><b>Local AI</b><small>Models running at home</small></div>
       <div class="tile" style="--c:var(--sun)"><svg class="ic"><use href="#i-rig"/></svg><b>Motion and VR</b><small>A D-BOX rig and Vision Pro</small></div>
@@ -253,7 +263,7 @@ button.shot{cursor:pointer}
     <div class="labv" id="machines">
       <h3>Our machines, to scale</h3>
       <div class="mtiles" role="group" aria-label="Pick a group of machines"><button type="button" data-m="printers" aria-pressed="true"><img src="lab-printers.webp" alt="" width="320" height="180" loading="lazy"><b>3D filament printing</b></button><button type="button" data-m="resin" aria-pressed="false"><img src="lab-resin.webp" alt="" width="320" height="180" loading="lazy"><b>3D resin and UV printing</b></button><button type="button" data-m="lasers" aria-pressed="false"><img src="lab-lasers.webp" alt="" width="320" height="180" loading="lazy"><b>Lasers</b></button><button type="button" data-m="cnc" aria-pressed="false"><img src="lab-cnc.webp" alt="" width="320" height="180" loading="lazy"><b>CNC</b></button><button type="button" data-m="eox" aria-pressed="false"><img src="lab-eox.webp" alt="" width="320" height="180" loading="lazy"><b>Embroidery</b></button></div>
-      <div class="eox wide"><model-viewer id="labmv" src="printers-web.glb" alt="3D models of our machines, side by side at true scale" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="-24deg 66deg auto" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn</span><i id="labauto" hidden>Showing each group in turn</i></div>
+      <div class="eox wide"><model-viewer id="labmv" src="printers-web.glb" alt="3D models of our machines, side by side at true scale" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-24deg 66deg auto" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn</span><i id="labauto" hidden>Showing each group in turn</i></div>
       <p class="labcap"><b id="labname" aria-live="polite">Bambu H3C on its Bambu stand with its air purifier and three AMS 2 Pro units beside it, P1S with three AMS units beside it, A1 Combo and the tall FLSun S1 Pro</b><br><span id="labscale">The banana is 19 cm long and the apple 8 cm wide. The striped bar is 1 m long.</span></p>
       <nav class="labmk" id="labmk" aria-label="Makers' pages for the machines shown, left to right"></nav>
     </div>
@@ -276,6 +286,7 @@ button.shot{cursor:pointer}
 .eox.wide{aspect-ratio:16/9;max-height:min(80svh,720px)}.labcap{color:var(--mute);font-size:16px;margin:12px 0 0}.labcap b{color:inherit;color:#fff}.labmk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--mute)}.labmk div{display:contents}.labmk a{color:#e6efe8;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;line-height:1.2;white-space:nowrap}.labmk a:hover{border-color:#8dd435;color:#fff}.labmk a:focus-visible{outline:2px solid #8dd435;outline-offset:2px}@media(max-width:640px){.labmk{display:block}.labmk span{display:block;margin-bottom:8px}.labmk div{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}.labmk a{flex:none}}
 @media(max-width:700px){.eox.wide{aspect-ratio:4/5}}
 .st li small{color:var(--mute);font-size:15px}
+.st .wear{color:var(--mute);font-size:15px;margin:12px 4px 0}
 .bot1{display:flex;gap:12px;align-items:center;margin-top:18px;color:var(--mute);font-size:15px}
 .bot1 img{flex:none;width:46px;height:46px;border-radius:12px;object-fit:contain;aspect-ratio:auto}
 @media (max-width:860px){.st{grid-template-columns:1fr}}
@@ -294,18 +305,38 @@ button.shot{cursor:pointer}
 #color3d li b{display:block;font-size:20px}#color3d li small{color:var(--mute);font-size:15px}
 @media (max-width:860px){#color3d .c3{grid-template-columns:1fr}}
 </style>
+<script>
+/* 3D views show the color picture only, as light of its own: no lamps, no surface shading. The same from every side. (Dec 25 2026) */
+(function(){
+  function flat(mv){
+    try{
+      var ms=(mv.model&&mv.model.materials)||[];
+      for(var i=0;i<ms.length;i++){var m=ms[i];if(m.__flat)continue;
+        var p=m.pbrMetallicRoughness,c=p.baseColorFactor||[1,1,1,1],t=p.baseColorTexture&&p.baseColorTexture.texture;
+        if(t)m.emissiveTexture.setTexture(t);
+        m.setEmissiveFactor([c[0],c[1],c[2]]);
+        p.setBaseColorFactor([0,0,0,c[3]]);p.setMetallicFactor(0);p.setRoughnessFactor(1);
+        if(p.metallicRoughnessTexture)p.metallicRoughnessTexture.setTexture(null);
+        if(m.normalTexture)m.normalTexture.setTexture(null);
+        if(m.occlusionTexture)m.occlusionTexture.setTexture(null);
+        m.__flat=1;}
+    }catch(e){}
+  }
+  document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='MODEL-VIEWER')flat(t);},true);
+})();
+</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <section class="band" id="color3d">
   <div class="wrap">
-    <h2>Full colour, straight off the printer</h2>
-    <p class="lede">A photo becomes a 3D model, and our CJ270 prints it in full colour. No hand painting. Drag to spin.</p>
+    <h2>Full color, straight off the printer</h2>
+    <p class="lede">A photo becomes a 3D model, and our CJ270 prints it in full color. No hand painting. Drag to spin.</p>
     <div class="c3">
-      <div class="stand"><model-viewer id="c3mv" src="m01-anim90k.glb" alt="M-01 robot as a full-colour 3D model on a display stand" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1.1" camera-orbit="30deg 80deg auto"></model-viewer></div>
+      <div class="stand"><model-viewer id="c3mv" src="m01-anim90k.glb" alt="M-01 robot as a full-color 3D model on a display stand" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="30deg 80deg auto"></model-viewer></div>
       <ul>
         <li><b>📸 Photo to model</b><small>Any picture or logo becomes a printable 3D shape</small></li>
-        <li><b>🎨 Painted by the printer</b><small>Millions of colours, printed in one go</small></li>
+        <li><b>🎨 Painted by the printer</b><small>Millions of colors, printed in one go</small></li>
         <li><b>🏆 Figures, trophies, displays</b><small>Mascots, awards and counter pieces</small></li>
-        <li><b>🏠 Made in a home lab</b><small>Studio-level colour without a factory</small></li>
+        <li><b>🏠 Made in a home lab</b><small>Studio-level color without a factory</small></li>
       </ul>
     </div>
   </div>
@@ -313,15 +344,14 @@ button.shot{cursor:pointer}
 <section class="band" id="stitch">
   <div class="wrap">
     <h2>Print first, then stitch</h2>
-    <p class="lede">The look we are building: a full-colour print, then raised embroidery on top for depth. Tasteful, never overdone.</p>
+    <p class="lede">The look we are building: a full-color print, then raised embroidery on top for depth. Tasteful, never overdone.</p>
     <div class="st">
-      <div class="eox"><model-viewer id="eoxmv" src="eox-web.glb" poster="eox-poster.webp" alt="Our PooLin EOX 15-needle embroidery machine as a 3D model, with a blue cap on the cap frame" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="-26deg 78deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn it</span></div>
-            <ul>
+      <div class="eox"><model-viewer id="eoxmv" src="eox-web.glb" poster="eox-poster.webp" alt="Our PooLin EOX 15-needle embroidery machine as a 3D model, with a blue cap on the cap frame" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-26deg 78deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 95deg auto"></model-viewer><span>Drag to turn it</span></div>
+            <div class="stl"><ul>
         <li><button type="button" class="pick" data-s="lasers"><b>Laser-cut screens</b><small>Templates cut on our CO2 and diode lasers</small><i>See the lasers in 3D</i></button></li>
-        <li><b>Colour print</b><small>Screen print, set on the heat press</small></li>
+        <li><button type="button" class="pick" data-s="resin"><b>Color print</b><small>Screen print, set on the heat press</small><i>See the color printers in 3D</i></button></li>
         <li><button type="button" class="pick" data-s="eox"><b>Stitch on top</b><small>15-needle embroidery for raised detail</small><i>See the machine in 3D</i></button></li>
-        <li><b>Anything wearable</b><small>Tees, hoodies, hats, denim and leather jackets</small></li>
-      </ul>
+      </ul><p class="wear">On anything wearable: tees, hoodies, hats, denim and leather jackets.</p></div>
     </div>
     <div class="bot1"><img src="m01-poster.webp" alt="">M-01 looks after the front desk. Real people do the making. The PooLin EOX has arrived and is next to be set up. This is a 3D model of it.</div>
   </div>
@@ -600,7 +630,7 @@ footer .buf b{font-weight:600}
     if (noGL) return sorry();
     lib();
     m01 = make({ src: SRC.m01, alt: 'M-01 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
-      'interaction-prompt': 'none', 'shadow-intensity': '1.1', 'shadow-softness': '0.9', exposure: '1.1', 'environment-image': 'neutral',
+      'interaction-prompt': 'none', 'shadow-intensity': '1.1', 'shadow-softness': '0.9', exposure: '1', 'environment-image': 'assets/black.png', 'tone-mapping': 'commerce',
       'camera-target': '0m 1.12m 0m', 'camera-orbit': '-20deg 82deg 5.8m', 'min-camera-orbit': 'auto 55deg auto',
       'max-camera-orbit': 'auto 100deg auto', 'field-of-view': '30deg', 'animation-name': 'Idle', 'animation-crossfade-duration': '350' });
     m01.addEventListener('progress', e => {
@@ -633,7 +663,7 @@ footer .buf b{font-weight:600}
     if (noGL) return;
     lib();
     const mv = make({ src: SRC.m02, alt: 'M-02 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
-      'interaction-prompt': 'none', 'shadow-intensity': '0.8', exposure: '1.15', 'environment-image': 'neutral',
+      'interaction-prompt': 'none', 'shadow-intensity': '0.8', exposure: '1', 'environment-image': 'assets/black.png', 'tone-mapping': 'commerce',
       'camera-orbit': '25deg 78deg auto', 'rotation-per-second': '16deg' });
     if (!calm) mv.setAttribute('auto-rotate', '');
     mv.addEventListener('load', () => { v2.querySelector('img').style.opacity = 0; });
