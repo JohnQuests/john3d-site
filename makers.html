@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>john3D · Makers</title>
+<meta name="description" content="john3D: 3D, AI and motion from a home lab near Buffalo, NY. Meet M-01, a robot you can turn and move, made from one sentence.">
+<link rel="canonical" href="https://john3d.com/makers.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e1216">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john3d.com/">
+<meta property="og:title" content="john3D: magician of technology">
+<meta property="og:description" content="3D, AI and motion from a home lab. Meet M-01, a robot you can turn and move.">
+<meta property="og:image" content="https://john3d.com/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+/* Plan: every color is taken from the robot or his filament rings. Gunmetal ground, armor-white type, chest-core cyan for the one live control.
+   One bold thing: he moves. The film up top, and the same robot under your thumb below it. Everything else stays quiet. */
+:root{color-scheme:dark;--bg:#0e1216;--ink:#eef3f6;--mute:#a3b2bd;--core:#62d2ff;--steel:#152430;--plum:#1c1730;--line:#ffffff24;
+  --orange:#ff7a2f;--pink:#ff3d8b;--teal:#22d6b4;--sun:#ffd23c;--blue:#5b8cff;--pad:clamp(16px,4vw,40px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Saira",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ol,dl,dd{margin:0}
+h1,h2{font-stretch:122%;font-weight:780;line-height:1;letter-spacing:-.012em}
+h2{font-size:clamp(34px,6vw,60px)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.band{padding:clamp(56px,9vw,116px) 0}
+.lede{color:var(--mute);max-width:44ch;margin-top:14px;font-size:clamp(17px,1.5vw,19px)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--core);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></symbol>
+  <symbol id="i-tada" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-twist" viewBox="0 0 24 24"><path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M9 17v-13h10v13"/><path d="M9 8h10"/></symbol>
+  <symbol id="i-shrug" viewBox="0 0 24 24"><path d="M14.986 3.51a9 9 0 1 0 1.514 16.284c2.489 -1.437 4.181 -3.978 4.5 -6.794"/><path d="M10 10h.01"/><path d="M14 8h.01"/><path d="M12 15c1 -1.333 2 -2 3 -2"/><path d="M20 9v.01"/><path d="M20 6a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8l-13 -8"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M12 16h4v4"/><path d="M19.458 11.042c.86 -2.366 .722 -4.58 -.6 -5.9c-2.272 -2.274 -7.185 -1.045 -10.973 2.743c-3.788 3.788 -5.017 8.701 -2.744 10.974c2.227 2.226 6.987 1.093 10.74 -2.515"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 17.6l-2 -1.1v-2.5"/><path d="M4 10v-2.5l2 -1.1"/><path d="M10 4.1l2 -1.1l2 1.1"/><path d="M18 6.4l2 1.1v2.5"/><path d="M20 14v2.5l-2 1.12"/><path d="M14 19.9l-2 1.1l-2 -1.1"/><path d="M12 12l2 -1.1"/><path d="M18 8.6l2 -1.1"/><path d="M12 12l0 2.5"/><path d="M12 18.5l0 2.5"/><path d="M12 12l-2 -1.12"/><path d="M6 8.6l-2 -1.1"/></symbol>
+  <symbol id="i-cnc" viewBox="0 0 24 24"><path d="M4 6h16M4 6v12M20 6v12M10 6v6h4v-6M12 12v4M3 20h18"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><path d="M12 3l3 6l6 3l-6 3l-3 6l-3 -6l-6 -3l6 -3l3 -6"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12"/><path d="M9 9h6v6h-6l0 -6"/><path d="M3 10h2"/><path d="M3 14h2"/><path d="M10 3v2"/><path d="M14 3v2"/><path d="M21 10h-2"/><path d="M21 14h-2"/><path d="M14 21v-2"/><path d="M10 21v-2"/></symbol>
+  <symbol id="i-rig" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M12 14l0 7"/><path d="M10 12l-6.75 -2"/><path d="M14 12l6.75 -2"/></symbol>
+  <symbol id="i-stitch" viewBox="0 0 24 24"><path d="M4 20l12.5 -12.5"/><path d="M16.5 7.5l3.5 -3.5"/><path d="M17.2 5.4l1.4 1.4"/><path d="M4 20c-1 -5 3 -6 5 -4s4 3 6 1s0 -5 5 -4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
+</svg>
+
+<style>
+/* The film is never cropped top or bottom. On a screen wider than the film, a blurred copy of it glows out to the edges. */
+.hero{background:#06080b}
+.stage{--H:max(540px,min(100svh,1040px));--W:min(100%,calc(var(--H)*16/9));position:relative;height:var(--H);overflow:hidden;isolation:isolate;container-type:size}
+.stage::before{content:"";position:absolute;inset:-72px;z-index:-1;background:url(hero.jpg) center/cover;filter:blur(56px) brightness(.5) saturate(1.2)}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.box{position:absolute;inset:0;margin:0 auto;width:var(--W)}
+.box img,.box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.box video{opacity:0;transition:opacity 1.2s}
+.box video.on{opacity:1}
+@container (min-aspect-ratio:16/9){
+  .stage:not(.uw) .box img,.stage:not(.uw) .box video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+}
+/* Very wide screens get a 32:9 cut of the film. Its box may grow to 32:9; anything narrower just trims its sides. */
+@media (min-aspect-ratio:2/1){.stage{--H:max(540px,min(100svh,1300px))}}
+.stage.uw{--W:min(100%,calc(var(--H)*32/9))}
+@container (min-aspect-ratio:32/9){
+  .stage.uw .box img,.stage.uw .box video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+}
+.nav{position:absolute;top:14px;right:var(--pad);z-index:3;display:flex;gap:4px}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px;background:#0e121699}
+.nav a:hover{background:#ffffff26}
+.filmbtn{position:absolute;right:var(--pad);bottom:clamp(26px,6vh,68px);z-index:3;display:flex;align-items:center;gap:8px;min-width:48px;height:48px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0e121699;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.filmbtn:hover{background:#ffffff26}
+.filmbtn[hidden]{display:none}
+.filmbtn span:empty{display:none}
+/* On a wide screen the film fills the window, so say plainly that the page goes on below. It leaves once you scroll. */
+.cue{position:absolute;left:50%;bottom:clamp(14px,3.4vh,34px);z-index:3;translate:-50% 0;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px 0 18px;border-radius:999px;border:1px solid var(--line);background:#0e121699;font-size:15px;font-weight:500;text-decoration:none;transition:opacity .4s}
+.cue:hover{background:#ffffff26}
+.cue.gone{opacity:0;pointer-events:none}
+.cue .ic{width:20px;height:20px;color:var(--core);animation:nudge 2.4s ease-in-out 2s infinite}
+@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateY(5px)}}
+.title{position:absolute;inset:auto 0 0 0;margin:0 auto;width:var(--W);z-index:2;padding:0 var(--pad) clamp(26px,6vh,68px)}
+.title h1{font-size:clamp(56px,min(9.2vw,calc(var(--H)*.1636)),176px);font-stretch:125%;font-weight:800;line-height:.86;letter-spacing:-.025em;margin-left:-.04em}
+.title .tag{font-size:clamp(21px,2.5vw,32px);font-weight:300;font-stretch:108%;margin-top:clamp(10px,1.4vw,18px)}
+.title .sub{color:var(--mute);margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.title h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.title .tag,.title .sub{animation:rise .9s cubic-bezier(.2,.7,.2,1) .4s both}
+@media (max-aspect-ratio:1/1){
+  .stage{height:auto;overflow:visible;container-type:normal}
+  .stage::before,.stage::after{display:none}
+  .box{position:relative;width:100%;aspect-ratio:4/5}
+  .box::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+  .title{position:relative;width:auto;margin-top:-56px;padding-bottom:8px}
+  .title h1{font-size:clamp(56px,15vw,124px)}
+  .nav{display:none}
+  .filmbtn{bottom:auto;top:14px;right:14px}
+  .cue{display:none}
+}
+</style>
+<style>.hero{display:none}.topbar{display:flex;align-items:center;gap:14px;padding:14px var(--pad);position:sticky;top:0;z-index:20;background:#0e1216e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.topbar a{color:var(--ink);text-decoration:none;font-weight:700;font-stretch:118%;font-size:20px}.topbar span{color:var(--mute);font-size:15px}.topbar nav{margin-left:auto;display:flex;gap:6px}.topbar nav a{font-size:15px;font-weight:600;font-stretch:100%;padding:7px 12px;border-radius:999px;background:#ffffff12}@media(max-width:560px){.topbar nav a{padding:6px 9px;font-size:14px}.topbar span{display:none}}</style>
+<div class="topbar"><a href="./" aria-label="Back to the john3D home page">‹ john3D</a><span>Makers</span><nav aria-label="Sections"><a href="#lab">Lab</a><a href="#m01">M-01</a><a href="#made">How</a><a href="#crew">Crew</a></nav></div>
+<header class="hero" id="top">
+  <div class="stage">
+    <div class="box">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="hero-v.jpg">
+        <img src="hero.jpg" alt="M-01, a white and steel-blue robot, waves from inside a portal of glowing filament rings">
+      </picture>
+      <video id="heroVid" muted loop playsinline aria-hidden="true"></video>
+      <button class="filmbtn" id="filmBtn" type="button" hidden><svg class="ic"><use href="#i-pause"/></svg><span></span></button>
+      <nav class="nav" aria-label="Sections"><a href="#m01">M-01</a><a href="#made">How</a><a href="#lab">Lab</a><a href="#crew">Crew</a></nav>
+    </div>
+    <div class="title">
+      <h1>john3D</h1>
+      <p class="tag">Magician of technology.</p>
+      <p class="sub">3D, AI and motion from a home lab.</p>
+    </div>
+    <a class="cue" id="cue" href="#m01"><span>Scroll down</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div>
+</header>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"viewer intro" "viewer ctl";column-gap:clamp(24px,4vw,64px)}
+.intro{grid-area:intro;align-self:end}
+.ctl{grid-area:ctl;align-self:start}
+.viewer{grid-area:viewer;position:relative;aspect-ratio:4/5;max-height:min(82svh,780px);width:100%;border-radius:28px;background:radial-gradient(62% 52% at 50% 60%,#213a49,#0b1116 74%);overflow:hidden}
+.viewer>img{position:absolute;inset:6% 0 4% 0;width:100%;height:90%;object-fit:contain;transition:opacity .5s}
+.viewer model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
+.hint{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);background:#0b1116cc;padding:7px 13px 7px 10px;border-radius:999px;pointer-events:none}
+.hint .ic{width:18px;height:18px;color:var(--core)}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px;max-width:460px}
+.moves button{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 18px;border-radius:18px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);font:inherit;font-size:18px;font-weight:620;font-stretch:110%;cursor:pointer;transition:background .2s,color .2s,transform .12s}
+.moves button:hover{background:#ffffff1c}
+.moves button:active{transform:scale(.97)}
+.moves button[aria-pressed="true"]{background:var(--core);border-color:var(--core);color:#05212d}
+.note{color:var(--mute);font-size:15px;margin-top:10px;max-width:44ch}
+/* the line under the moves fills as he moves; drag it and he stops where you leave it */
+.scrub{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:460px;height:44px;margin:12px 0 0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;--f:0;--r:12px;--t:4px}
+/* the blue part ends under the middle of the knob, wherever the knob is */
+.scrub::-webkit-slider-runnable-track{height:var(--t);border-radius:99px;background:linear-gradient(90deg,var(--core) calc(var(--r) + var(--f)*(100% - 2*var(--r))),#ffffff2e 0)}
+.scrub::-moz-range-track{height:var(--t);border-radius:99px;background:#ffffff2e}
+.scrub::-moz-range-progress{height:var(--t);border-radius:99px;background:var(--core)}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:calc(2*var(--r));height:calc(2*var(--r));margin-top:calc(var(--t)/2 - var(--r));border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px #62d2ff3d}
+.scrub::-moz-range-thumb{width:calc(2*var(--r));height:calc(2*var(--r));border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px #62d2ff3d}
+@media (pointer:coarse){.scrub{--r:15px;height:48px}}
+.scrub:disabled{opacity:.35;cursor:default}
+.scrub:focus-visible{outline:none}
+.scrub:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--core)}
+.scrub:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--core)}
+.figs{display:flex;flex-wrap:wrap;gap:14px clamp(20px,4vw,44px);margin-top:30px}
+.figs dt{font-size:clamp(30px,4.4vw,46px);font-stretch:84%;font-weight:800;line-height:1;color:var(--core)}
+.figs dd{color:var(--mute);font-size:14px;line-height:1.35;margin-top:6px;max-width:15ch}
+@media (max-width:860px){
+  .duo{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "viewer" "ctl"}
+  .viewer{margin-top:24px;max-height:min(64svh,660px)}
+  .moves,.scrub{max-width:none}
+}
+@media (max-width:860px) and (min-width:520px){.moves{grid-template-columns:repeat(4,minmax(0,1fr))}.moves button{padding:0 12px;justify-content:center}}
+</style>
+<main>
+<section class="band" id="m01">
+  <div class="wrap duo">
+    <div class="intro">
+      <h2>Meet M-01</h2>
+      <p class="lede">A lab helper, built to assist. Drag to walk around him. Pick a move and he does it.</p>
+    </div>
+    <div class="viewer" id="viewer">
+      <img src="m01-poster.webp" alt="M-01 raising his right hand" id="poster">
+      <p class="hint" id="hint"><svg class="ic"><use href="#i-turn"/></svg><span>Loading M-01…</span></p>
+    </div>
+    <div class="ctl">
+      <div class="moves" role="group" aria-label="Make M-01 move">
+        <button type="button" data-move="Wave" aria-pressed="false"><svg class="ic"><use href="#i-wave"/></svg>Wave</button>
+        <button type="button" data-move="Ta-da" aria-pressed="false"><svg class="ic"><use href="#i-tada"/></svg>Ta-da</button>
+        <button type="button" data-move="Twist" aria-pressed="false"><svg class="ic"><use href="#i-twist"/></svg>Twist</button>
+        <button type="button" data-move="Shrug" aria-pressed="false"><svg class="ic"><use href="#i-shrug"/></svg>Shrug</button>
+      </div>
+      <input class="scrub" id="scrub" type="range" min="0" max="200" step="1" value="0" disabled aria-label="Step through the move by hand">
+      <p class="note">Every move was made by a real person first. Drag the line to stop him mid-move, then walk around him.</p>
+      <dl class="figs">
+        <div><dt>5M</dt><dd>faces in the master model</dd></div>
+        <div><dt>17</dt><dd>joints, like an action figure</dd></div>
+        <div><dt>0</dt><dd>frames animated by hand</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+#made{background:var(--steel)}
+.strip{list-style:none;padding:0 var(--pad) 14px;margin:36px calc(-1*var(--pad)) 0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(204px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);counter-reset:s;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.strip li{counter-increment:s;scroll-snap-align:start}
+.stripw{position:relative}
+.more{position:absolute;right:calc(10px - var(--pad));top:120px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff3d;background:#0b1116d9;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2;box-shadow:0 6px 18px #0008;-webkit-tap-highlight-color:transparent}
+.more[hidden]{display:none}
+.more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.more svg{animation:nudge 1.5s ease-in-out infinite}}
+@keyframes nudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+.shot{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;isolation:isolate;background:#0b1116;color:inherit;font:inherit}
+button.shot{cursor:pointer}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot video{opacity:0;transition:opacity .3s}
+.shot video.on{opacity:1}
+/* the card whose turn it is shows a line filling along its foot */
+.shot .bar{position:absolute;inset:auto 0 0 0;height:4px;background:var(--core);transform:scaleX(0);transform-origin:0 50%}
+.shot .go{position:absolute;right:10px;bottom:12px;width:40px;height:40px;border-radius:50%;display:none;place-items:center;background:#0e1216cc}
+.shot .go .ic{width:18px;height:18px}
+.strip.manual .go{display:grid}
+.strip.manual .now .go{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.strip figcaption{margin-top:14px}
+.strip b{display:flex;align-items:baseline;gap:10px;font-size:22px;font-stretch:112%;font-weight:700}
+.strip b::before{content:counter(s);color:var(--core);font-stretch:80%;font-size:26px;font-weight:800}
+.strip small{display:block;color:var(--mute);font-size:15px;line-height:1.4;margin-top:4px}
+</style>
+<section class="band" id="made">
+  <div class="wrap">
+    <h2>From one sentence to a film</h2>
+    <div class="stripw"><ol class="strip" tabindex="0" aria-label="How M-01 was made, five steps">
+      <li><figure><div class="shot"><img src="idea-d.jpg" loading="lazy" alt="Concept picture of a white and blue helper robot"><i class="bar"></i></div><figcaption><b>Idea</b><small>One sentence became this picture.</small></figcaption></figure></li>
+      <li data-clip="model.mp4"><figure><button type="button" class="shot"><img src="model.jpg" loading="lazy" alt="The same robot as a plain gray 3D model, arms out, turning on the spot."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Model</b><small>Hi3D grew it into five million faces.</small></figcaption></figure></li>
+      <li data-clip="joints.mp4"><figure><button type="button" class="shot"><img src="joints.jpg" loading="lazy" alt="The robot waving, with each moving part in its own bright color."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Joints</b><small>17 parts that turn like an action figure.</small></figcaption></figure></li>
+      <li data-clip="motion.mp4"><figure><button type="button" class="shot"><img src="motion.jpg" loading="lazy" alt="A stick figure of a waving person beside the robot, who waves the same way."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Motion</b><small>A real person's wave, played on the robot.</small></figcaption></figure></li>
+      <li data-clip="film"><figure><button type="button" class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="hero-v.jpg"><img src="hero.jpg" loading="lazy" alt="The finished robot waving inside glowing rings."></picture><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Film</b><small>Blender lights every frame on an RTX 4090 at home.</small></figcaption></figure></li>
+    </ol><button type="button" class="more" aria-label="Show the next step" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+</section>
+<script>(function(){var st=document.querySelector('#made .strip'),b=document.querySelector('#made .more');if(!st||!b)return;
+function upd(){var s=st.querySelector('.shot');if(s)b.style.top=(st.offsetTop+s.offsetHeight/2-22)+'px';b.hidden=st.scrollWidth-st.clientWidth-st.scrollLeft<24;}
+st.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);
+b.addEventListener('click',function(){var li=st.querySelector('li');st.scrollBy({left:li?li.offsetWidth+16:220,behavior:'smooth'});});upd();})();</script>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
+.tile{grid-column:span 2;border-radius:20px;padding:20px 20px 22px;min-height:164px;display:flex;flex-direction:column;background:#ffffff0a;border-top:3px solid var(--c)}
+.tile:nth-child(n+4){grid-column:span 3}
+.tile .ic{width:34px;height:34px;color:var(--c);stroke-width:1.6}
+.tile b{font-size:22px;font-stretch:112%;line-height:1.1;margin-top:auto;padding-top:22px}
+.tile small{color:var(--mute);font-size:15px;margin-top:6px}
+.tile,.tile:nth-child(n+4){grid-column:span 2}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile:nth-child(n+4){grid-column:auto}.tile{padding:16px 16px 18px;min-height:148px}.tile b{font-size:19px}}
+</style>
+<section class="band" id="lab">
+  <div class="wrap">
+    <h2>The lab</h2>
+    <p class="lede">Three maker rooms, a motion rig and a cluster of AI boxes under one roof.</p>
+    <div class="tiles">
+      <button type="button" class="tile" data-go="printers" aria-pressed="false" style="--c:var(--orange)"><svg class="ic"><use href="#i-print"/></svg><b>3D printing</b><small>Filament, resin and UV color</small><i>See it in 3D</i></button>
+      <button type="button" class="tile" data-go="lasers" aria-pressed="false" style="--c:var(--pink)"><svg class="ic"><use href="#i-laser"/></svg><b>Lasers</b><small>Fiber, diode and CO2</small><i>See it in 3D</i></button>
+      <button type="button" class="tile" data-go="cnc" aria-pressed="false" style="--c:#e0a05a"><svg class="ic"><use href="#i-cnc"/></svg><b>CNC</b><small>Wood, aluminum and circuit boards</small><i>See it in 3D</i></button>
+      <a class="tile" href="#amd" style="--c:var(--teal)"><svg class="ic"><use href="#i-ai"/></svg><b>Local AI</b><small>Models running at home</small><i>Why it runs on AMD</i></a>
+      <div class="tile soon" style="--c:var(--sun)"><svg class="ic"><use href="#i-rig"/></svg><b>Motion, VR and AR</b><small>Building AR since 2009 and VR since the DK1. A D-BOX rig and many headsets</small><i>In 3D soon</i></div>
+      <a class="tile" href="#m01" style="--c:var(--blue)"><svg class="ic"><use href="#i-film"/></svg><b>Film and animation</b><small>Blender, drones and 3D video</small><i>Meet M-01 in 3D</i></a>
+      <button type="button" class="tile" data-go="eox" aria-pressed="false" style="--c:#8dd435"><svg class="ic"><use href="#i-stitch"/></svg><b>Embroidery</b><small>15 needles, on hats, tees and jackets</small><i>See it in 3D</i></button>
+    </div>
+    <div class="labv" id="machines">
+      <h3>Our machines, to scale</h3>
+      <div class="mtiles" role="group" aria-label="Pick a group of machines"><button type="button" data-m="printers" aria-pressed="true"><img src="lab-printers.webp" alt="" width="320" height="180" loading="lazy"><b><span class="l">3D filament printing</span><span class="s">Filament</span></b></button><button type="button" data-m="resin" aria-pressed="false"><img src="lab-resin.webp" alt="" width="320" height="180" loading="lazy"><b><span class="l">3D resin printing</span><span class="s">Resin</span></b></button><button type="button" data-m="uv" aria-pressed="false"><img src="lab-uv.webp" alt="" width="320" height="180" loading="lazy"><b><span class="l">UV color printing</span><span class="s">UV color</span></b></button><button type="button" data-m="lasers" aria-pressed="false"><img src="lab-lasers.webp" alt="" width="320" height="180" loading="lazy"><b><span class="l">Lasers</span><span class="s">Lasers</span></b></button><button type="button" data-m="cnc" aria-pressed="false"><img src="lab-cnc.webp" alt="" width="320" height="180" loading="lazy"><b><span class="l">CNC</span><span class="s">CNC</span></b></button><button type="button" data-m="eox" aria-pressed="false"><img src="lab-eox.webp" alt="" width="320" height="180" loading="lazy"><b><span class="l">Embroidery</span><span class="s">Stitch</span></b></button></div>
+      <div class="eox wide"><model-viewer id="labmv" src="printers-web.glb" alt="3D models of our machines, side by side at true scale" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-24deg 66deg auto" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 95deg auto"><div slot="hotspot-p2s" class="lz" data-position="-1.96m 0.003m 0.64m" data-normal="0m 1m 0m"><b>CO2 laser · 55 W</b>Best for cutting thick wood and clear acrylic</div><div slot="hotspot-f1" class="lz" data-position="0.07m 0.003m 0.42m" data-normal="0m 1m 0m"><b>Fiber + diode · 20 W each</b>Best for deep engraving in metal</div><div slot="hotspot-carvera" class="lz lzc" data-position="-1.097m 0.003m 0.60m" data-normal="0m 1m 0m"><b>Auto tool changer</b><span class="lzi"><svg viewBox="0 0 24 24" aria-hidden="true"><title>Tool changer</title><circle cx="12" cy="12" r="8"/><circle cx="12" cy="6.500" r="1.200"/><circle cx="17" cy="14.500" r="1.200"/><circle cx="7" cy="14.500" r="1.200"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Milling</title><path d="M12 3v9l-2 4h4l-2-4"/><path d="M5 20h14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Circuit boards</title><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h4v4h4M8 15h2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Laser</title><path d="M12 2v11"/><path d="M5 20l3-3M19 20l-3-3M12 22v-4M4 15h3M17 15h3"/></svg></span>Precision milling and circuit boards<em>Laser built in</em></div><div slot="hotspot-shapeoko" class="lz lzc" data-position="0.40m 0.003m 0.44m" data-normal="0m 1m 0m"><b>4 ft wide, any length</b>Cuts 2 ft, slide the board, cut again<em>Up to 4 in deep</em></div><div slot="hotspot-elegoo" class="lz lzr lzu" data-position="-1.51m 0.74m -0.15m" data-normal="0m 1m 0m"><b>Single-color resin</b>The newer one tilts to peel each layer<em>Clear, opaque, colored and engineering resins</em></div><div slot="hotspot-cj270" class="lz lzr lzw" data-position="-0.627m 0.003m 0.36m" data-normal="0m 1m 0m"><b>Full color</b>Jets colored resin, drop by drop<em>10 million+ colors</em></div><div slot="hotspot-e1" class="lz lzr lzv lzu" data-position="0.16m 0.56m -0.12m" data-normal="0m 1m 0m"><b>UV color with texture</b>1440 dpi · raised up to 5 mm<em>Up to A3</em></div><div slot="hotspot-r2f" class="lz lzr lzv" data-position="1.144m 0.003m 0.20m" data-normal="0m 1m 0m">Sticker film on a roll<em>12 in × 33 ft</em></div><div slot="hotspot-a3" class="lz lzr lzv" data-position="1.645m 0.003m 0.46m" data-normal="0m 1m 0m"><b>E1 big bed</b>Prints up to 13 × 16.5 in</div><div slot="hotspot-lam" class="lz lzr lzv" data-position="2.10m 0.003m 0.20m" data-normal="0m 1m 0m">Finishes stickers</div><div slot="hotspot-flsun" class="lz lzp" data-position="2.25m 1.12m -0.17m" data-normal="0m 1m 0m"><b>Delta · our fastest</b>1200 mm/s · 40,000 mm/s² acceleration<em>Prints 12.6 in wide, 17 in tall · HEPA and carbon filter built in</em></div><div slot="hotspot-h3c" class="lz lzp" data-position="-2.05m 1.62m -0.31m" data-normal="0m 1m 0m"><b>9 tool heads, one print</b><span class="lzi"><svg viewBox="0 0 24 24" aria-hidden="true"><title>3D print</title><path d="M7 3h10v6l-3 4h-4l-3-4z"/><path d="M12 13v3"/><path d="M5 20h14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Pen</title><path d="M4 20l4-1L20 7l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Blade</title><path d="M7 3h10v7l-5 11-5-11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Foil</title><path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.200l1.6-6.400-5-4.300 6.500-.5z"/></svg></span>Hard, soft and full color together<em>Swaps tools in 3.4 s · also draws, cuts and foils</em></div><div slot="hotspot-m1" class="lz" data-position="1.46m 0.003m 0.42m" data-normal="0m 1m 0m"><b>Craft all-rounder</b><span class="lzi"><svg viewBox="0 0 24 24" aria-hidden="true"><title>Laser</title><path d="M12 2v11"/><path d="M5 20l3-3M19 20l-3-3M12 22v-4M4 15h3M17 15h3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Blade</title><path d="M7 3h10v7l-5 11-5-11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Pen</title><path d="M4 20l4-1L20 7l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Inkjet</title><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>Foil</title><path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.200l1.6-6.400-5-4.300 6.500-.5z"/></svg></span>Cuts, draws in color, prints, foils and embosses<em>20 W diode · 12 in bed</em></div></model-viewer></div>
+      <p class="labcap"><b id="labname" aria-live="polite">Filament printers</b><span id="labpts"></span><span id="labscale">The banana is 19 cm long and the apple 8 cm wide. The striped bar is 1 m long.</span></p>
+      <nav class="labmk" id="labmk" aria-label="Makers' pages for the machines shown, left to right"></nav>
+    </div>
+  </div>
+</section>
+
+<style>
+#stitch{background:#0f1a14}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:30px}
+.eox{position:relative;aspect-ratio:4/5;max-height:min(86svh,760px);width:100%;border-radius:22px;overflow:hidden;background:radial-gradient(60% 50% at 50% 55%,#24402f,#0b130e 78%)}
+.eox model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#8dd435}
+.st img{width:100%;border-radius:22px;display:block;aspect-ratio:16/9;object-fit:cover}
+.st ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.st li{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.st li b{display:block;font-size:19px;color:#8dd435}
+.st li:has(.pick){padding:0}.pick{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 16px;border-radius:16px;cursor:pointer}.pick i{display:block;font-style:normal;font-size:14px;color:#8dd435;margin-top:6px}.pick:hover,.pick[aria-pressed=true]{background:#8dd43514}.pick:focus-visible,.chips button:focus-visible{outline:3px solid #8dd435;outline-offset:2px}
+.mtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}.mtiles button{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#0b130e;display:flex;flex-direction:column}.mtiles img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#16261c}.mtiles b{display:block;padding:8px 10px;font-size:15px;line-height:1.2}.mtiles button[aria-pressed=true]{border-color:#8dd435}.mtiles button[aria-pressed=true] b{color:#8dd435}.mtiles button:focus-visible{outline:3px solid #8dd435;outline-offset:2px}
+.labv{margin-top:44px}.labv h3{font-size:26px;margin:0 0 14px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.chips button{font:inherit;font-size:16px;font-weight:700;color:inherit;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}.chips button[aria-pressed=true]{background:#8dd435;color:#0b130e;border-color:#8dd435}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,22px);margin:clamp(18px,3vw,34px) 0 0}.cmp figure{margin:0;border-radius:18px;overflow:hidden;background:#0f1a14}.cmp img{display:block;width:100%;height:auto}.cmp figcaption{padding:10px 12px 12px;display:grid;gap:6px}.cmp figcaption b{color:#8dd435;font-size:clamp(15px,1.7vw,20px)}.cmp figcaption small{color:#b9c7bd;font-size:clamp(12px,1.2vw,14px);line-height:1.3}.cmp .chips{display:flex;flex-wrap:wrap;gap:3px}.cmp .chips i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff22}.cmp .cmpn{grid-column:1/-1;margin:0;color:#dfe9e2;font-size:clamp(13px,1.3vw,16px)}.cmp .cmpn b{color:#fff}.cmp .cmpn em{color:#8fa096}
+.eox.wide{aspect-ratio:16/9;max-height:min(80svh,720px)}@media(max-width:600px){#labmv .lzr{display:none!important}}.lz.lzr.lzu{transform:translateY(-70%);width:clamp(90px,15vw,180px)}.lz.lzr.lzw{width:clamp(80px,13vw,160px)}.lz.lzr{width:clamp(64px,9vw,118px);font-size:clamp(9px,1.05vw,13px)}.lz.lzp{transform:translateY(-55%);width:clamp(100px,20vw,250px)}.lz{display:none;pointer-events:none;width:clamp(84px,13vw,170px);text-align:center;font-size:clamp(10px,1.25vw,15px);line-height:1.25;color:#dfe9e2;text-shadow:0 1px 3px #000,0 0 8px #000;transform:translateY(50%)}.lz b{display:block;color:#8dd435;font-size:1.15em;margin-bottom:2px}.lz .lzi{display:flex;justify-content:center;gap:.35em;margin:1px 0 3px}.lz .lzi svg{width:1.25em;height:1.25em;fill:none;stroke:#8dd435;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000)}.lz em{display:block;margin-top:2px;font-size:.86em;color:#9fb1a5}#labmv[data-k=lasers] .lz:not(.lzc):not(.lzp):not(.lzr),#labmv[data-k=cnc] .lzc,#labmv[data-k=printers] .lzp,#labmv[data-k=resin] .lzr:not(.lzv),#labmv[data-k=uv] .lzv{display:block}.labcap{color:var(--mute);font-size:16px;margin:12px 0 0}.labcap b{color:inherit;color:#fff}#labname{display:block;font-size:21px;line-height:1.2;margin-bottom:8px}.pt{display:block;font-size:15px;line-height:1.5}.pt b{font-weight:600;margin-right:2px}#labscale{display:block;margin-top:8px;font-size:13px}.labmk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--mute)}.labmk div{display:contents}.labmk a{color:#e6efe8;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;line-height:1.2;white-space:nowrap}.labmk a:hover{border-color:#8dd435;color:#fff}.labmk a:focus-visible{outline:2px solid #8dd435;outline-offset:2px}@media(max-width:640px){.labmk{display:block}.labmk span{display:block;margin-bottom:8px}.labmk div{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}.labmk a{flex:none}}
+@media(max-width:700px){.eox.wide{aspect-ratio:1/1}}
+/* Dec 25 2026: scene buttons sit right at the 3D view on phones, a line fills on the one whose turn it is, and a moving hand says drag to rotate */
+.mtiles .s{display:none}
+.mtiles button,.pick{position:relative}
+.mtiles button.run::after,.pick.run::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#8dd435;transform-origin:0 50%;animation:turnfill 5.2s linear both}
+@keyframes turnfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.st .pick img{display:none}.stcap{display:none}
+.dragtip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:94%;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 10px;border-radius:999px;background:#0b1116e0;border:1px solid #ffffff33;color:#fff;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;pointer-events:none;transition:opacity .6s;box-shadow:0 6px 18px #0008}
+.dragtip.off{opacity:0}.dragtip.mini{padding:7px 10px}.dragtip.mini span{display:none}
+.dragtip svg{display:block;flex:none;width:52px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.dragtip .ch{stroke:#8dd435;stroke-width:2.4}
+@media(prefers-reduced-motion:no-preference){.dragtip .hd{animation:dragswipe 2.8s ease-in-out infinite}.dragtip .cl{animation:dragl 2.8s ease-in-out infinite}.dragtip .cr{animation:dragr 2.8s ease-in-out infinite}}
+@keyframes dragswipe{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+@keyframes dragl{0%,100%{opacity:1}50%{opacity:.25}}@keyframes dragr{0%,100%{opacity:.25}50%{opacity:1}}
+.hint[hidden]{display:none}
+button.tile,a.tile{font:inherit;color:inherit;text-align:left;text-decoration:none;border:0;border-top:3px solid var(--c);cursor:pointer;box-sizing:border-box;width:100%;margin:0;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
+.tile i{font-style:normal;font-size:14px;font-weight:600;color:var(--c);margin-top:10px}
+.tile.soon i{color:var(--mute);font-weight:400}
+button.tile:hover,a.tile:hover{background:#ffffff14}
+button.tile[aria-pressed=true]{background:#ffffff1c;box-shadow:inset 0 0 0 2px var(--c)}
+button.tile:focus-visible,a.tile:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:700px){
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.tile,.tile:nth-child(n+4){grid-column:auto}
+.tile{min-height:0;padding:12px 10px 12px;border-radius:14px}
+.tile .ic{width:24px;height:24px}
+.tile b{font-size:14px;font-stretch:100%;padding-top:10px;line-height:1.15}
+.tile small{display:none}
+.tile i{font-size:12px;margin-top:6px;line-height:1.2}
+.labv{display:flex;flex-direction:column;margin-top:26px}
+.labv h3{font-size:22px;margin-bottom:10px}
+.labv .eox{order:1}
+.labv .mtiles{order:2;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 0}
+.labv .mtiles button{border-radius:12px}
+.labv .mtiles b{font-size:11px;font-stretch:86%;letter-spacing:-.1px;padding:5px 2px 8px;text-align:center}
+.mtiles .l{display:none}.mtiles .s{display:inline}
+.labv .labcap{order:3;font-size:15px}.labv .labmk{order:4}
+.dragtip{font-size:14px;bottom:10px}
+}
+@media(max-width:860px){
+#stitch .eox{aspect-ratio:1/1}
+.st{gap:8px}
+.st ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st li{border-radius:12px;overflow:hidden;border-width:2px}
+.st li:has(.pick[aria-pressed=true]){border-color:#8dd435}
+.st .pick{padding:0;border-radius:0;height:100%}
+.st .pick img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0}
+.st .pick b{font-size:13px;line-height:1.2;padding:6px 8px 9px;color:inherit}
+.st .pick[aria-pressed=true] b{color:#8dd435}
+.st .pick small,.st .pick i{display:none}
+.stcap{display:block;color:var(--mute);font-size:15px;line-height:1.4;margin:10px 2px 0}
+}
+.st li small{color:var(--mute);font-size:15px}
+.st .wear{color:var(--mute);font-size:15px;margin:12px 4px 0}
+.bot1{display:flex;gap:12px;align-items:center;margin-top:18px;color:var(--mute);font-size:15px}
+.bot1 img{flex:none;width:46px;height:46px;border-radius:12px;object-fit:contain;aspect-ratio:auto}
+@media (max-width:860px){.st{grid-template-columns:1fr}}
+#amd h2{margin-bottom:18px}
+#amd .why{max-width:720px;font-size:18px;line-height:1.6;color:var(--ink)}
+#amd .why p{margin:0 0 14px}
+#amd .chips2{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#amd .chips2 span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+</style>
+<style>
+#color3d .c3{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-top:30px}
+#color3d .stand{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 85%,#2b2440 0,#121018 70%)}
+#color3d .stand::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:9%;border-radius:50%;background:linear-gradient(#3a3550,#191624);box-shadow:0 18px 40px #000a}
+#color3d model-viewer{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
+#color3d ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+#color3d li b{display:block;font-size:20px}#color3d li small{color:var(--mute);font-size:15px}
+@media (max-width:860px){#color3d .c3{grid-template-columns:1fr}}
+</style>
+<script>
+/* 3D views show the color picture only, as light of its own: no lamps, no surface shading. The same from every side. (Dec 25 2026) */
+(function(){
+  function flat(mv){
+    try{
+      var ms=(mv.model&&mv.model.materials)||[];
+      for(var i=0;i<ms.length;i++){try{var m=ms[i];if(m.__flat)continue;if(/^tag_/.test(m.name||'')){m.__flat=1;continue}
+        var p=m.pbrMetallicRoughness,c=p.baseColorFactor||[1,1,1,1],t=p.baseColorTexture&&p.baseColorTexture.texture;
+        if(t)m.emissiveTexture.setTexture(t);
+        m.setEmissiveFactor([c[0],c[1],c[2]]);
+        p.setBaseColorFactor([0,0,0,c[3]]);p.setMetallicFactor(0);p.setRoughnessFactor(1);
+        if(p.metallicRoughnessTexture)p.metallicRoughnessTexture.setTexture(null);
+        if(m.normalTexture)m.normalTexture.setTexture(null);
+        if(m.occlusionTexture)m.occlusionTexture.setTexture(null);
+        m.__flat=1;}catch(e){}}
+    }catch(e){}
+  }
+  /* Every 3D view gets a small moving hand that says drag to rotate. It goes away for good once the visitor has turned any model. */
+  var learned=false,TIPSVG='<svg viewBox="0 0 60 30" aria-hidden="true"><path class="ch cl" d="M10 9l-6 6 6 6"/><path class="ch cr" d="M50 9l6 6-6 6"/><g class="hd"><path d="M27.5 16V7a2 2 0 0 1 4 0v6"/><path d="M31.5 12.6a2 2 0 0 1 4 0V15"/><path d="M35.5 14.2a2 2 0 0 1 4 0V20c0 4.6-3 8-7.6 8h-1.1c-2.6 0-4.4-1-5.9-3l-4.2-5.7a1.9 1.9 0 0 1 3-2.4l2.3 2.6"/></g></svg><span>Drag to rotate</span>';
+  function tip(mv){
+    if(mv.__tip||learned)return;
+    var d=document.createElement('div');d.className='dragtip'+(mv.clientWidth<260?' mini':'');d.setAttribute('aria-hidden','true');d.innerHTML=TIPSVG;mv.appendChild(d);mv.__tip=d;
+    mv.addEventListener('camera-change',function(e){
+      if(learned||!e.detail||e.detail.source!=='user-interaction')return;
+      learned=true;var a=document.querySelectorAll('.dragtip');for(var i=0;i<a.length;i++)a[i].classList.add('off');
+    });
+  }
+  if(window.customElements&&customElements.whenDefined)customElements.whenDefined('model-viewer').then(function(){try{customElements.get('model-viewer').modelCacheSize=innerWidth<=700?2:4}catch(e){}});
+  document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='MODEL-VIEWER'){flat(t);tip(t)}},true);
+})();
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<section class="band" id="color3d">
+  <div class="wrap">
+    <h2>Full color, straight off the printer</h2>
+    <p class="lede">A photo becomes a 3D model, and our CJ270 prints it in full color. No hand painting. Drag to spin.</p>
+    <div class="c3">
+      <div class="stand"><model-viewer id="c3mv" src="m01-anim90k.glb" alt="M-01 robot as a full-color 3D model on a display stand" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="30deg 80deg auto"></model-viewer></div>
+      <ul>
+        <li><b>📸 Photo to model</b><small>Any picture or logo becomes a printable 3D shape</small></li>
+        <li><b>🎨 Painted by the printer</b><small>Millions of colors, printed in one go</small></li>
+        <li><b>🏆 Figures, trophies, displays</b><small>Mascots, awards and counter pieces</small></li>
+        <li><b>🏠 Made in a home lab</b><small>Studio-level color without a factory</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="band" id="stitch">
+  <div class="wrap">
+    <h2>Print first, then stitch</h2>
+    <p class="lede">The look we are building: a full-color print, then raised embroidery on top for depth. Tasteful, never overdone.</p>
+    <div class="st">
+      <div class="eox"><model-viewer id="eoxmv" src="eox-web.glb" poster="eox-poster.webp" alt="Our PooLin EOX 15-needle embroidery machine as a 3D model, with a blue cap on the cap frame" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-26deg 78deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 95deg auto"></model-viewer></div>
+            <div class="stl"><ul>
+        <li><button type="button" class="pick" data-s="lasers"><img src="lab-lasers.webp" alt="" width="320" height="180" loading="lazy"><b>Laser-cut screens</b><small>Templates cut on our CO2 and diode lasers</small><i>See the lasers in 3D</i></button></li>
+        <li><button type="button" class="pick" data-s="uv"><img src="lab-uv.webp" alt="" width="320" height="180" loading="lazy"><b>Color print</b><small>Screen print, set on the heat press</small><i>See the color printer in 3D</i></button></li>
+        <li><button type="button" class="pick" data-s="eox"><img src="lab-eox.webp" alt="" width="320" height="180" loading="lazy"><b>Stitch on top</b><small>15-needle embroidery for raised detail</small><i>See the machine in 3D</i></button></li>
+      </ul><p class="stcap" id="stcap" aria-live="polite"></p><p class="wear">On anything wearable: tees, hoodies, hats, denim and leather jackets.</p></div>
+    </div>
+    <div class="bot1"><img src="m01-poster.webp" alt="">M-01 looks after the front desk. Real people do the making. The PooLin EOX has arrived and is next to be set up. This is a 3D model of it.</div>
+  </div>
+</section>
+
+<section class="band" id="amd">
+  <div class="wrap">
+    <h2>Why our AI runs on AMD</h2>
+    <div class="why">
+      <p>The AI side of the lab is six AMD computers. We picked them on purpose: we like having a real choice, and we want to buy from companies whose leadership we can stand behind.</p>
+      <p>There's one NVIDIA card in the house, for games and for lighting our films. As the shop earns, the plan is to swap it for AMD as well.</p>
+      <p>The same idea runs through everything here: upgraded tools go to youth maker spaces in Buffalo, and we'd rather say no than support companies that do harm.</p>
+    </div>
+    <div class="chips2"><span>6 AMD AI computers</span><span>Gaming card kept off the AI rack</span><span>Old tools go to Buffalo kids</span></div>
+  </div>
+</section>
+
+<style>
+#crew{background:var(--plum)}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.crew .box3{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#131022}
+.crew .box3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.crew model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
+.crew figcaption{margin-top:12px}
+.crew b{font-size:22px;font-stretch:112%}
+.crew small{display:block;color:var(--mute);font-size:15px}
+@media (max-width:560px){.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.crew figure:first-child{grid-column:span 2}}
+footer{padding:34px 0 calc(44px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;line-height:1.5}
+footer .wrap{display:grid;gap:6px}
+footer .buf{color:var(--ink,#efefef)}
+footer .buf b{font-weight:600}
+</style>
+<section class="band" id="crew">
+  <div class="wrap">
+    <h2>The crew is growing</h2>
+    <p class="lede">M-02 is out of the machine. Two more are waiting.</p>
+    <div class="crew">
+      <figure><div class="box3" id="viewer2"><img src="m02.jpg" loading="lazy" alt="M-02, a robot bust with a pale alien face under a glass helmet"></div><figcaption><b>M-02</b><small>In 3D now. Drag to turn him.</small></figcaption></figure>
+      <figure><div class="box3"><img src="crew3-d.jpg" loading="lazy" alt="Concept of a slim chrome robot with a ribbed chest"></div><figcaption><b>M-03</b><small>Next in line.</small></figcaption></figure>
+      <figure><div class="box3"><img src="crew4-d.jpg" loading="lazy" alt="Concept of a heavy armored chrome robot"></div><figcaption><b>M-04</b><small>After that.</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <span class="buf"><b>Made in Buffalo.</b> Local AI farm cooled by a cross-breeze of Buffalo winter wind: one window in, one window out. Zero water.</span>
+  <span class="buf">For our famously short Buffalo summers: solar's here, wind is next.</span>
+  <span>© 2026 john3D. Made at home with Hi3D, Blender and Claude.</span>
+  <span>Motion capture data from mocap.cs.cmu.edu. That database was created with funding from NSF EIA-0196217.</span>
+  <span>By introduction only.</span>
+</div></footer>
+
+<style id="big">
+/* Big desks (a 49-inch screen, a 4K monitor): everything steps up a size so the page is not an island. Loaded last so it wins. */
+@media (min-width:1900px){
+  body{font-size:21px}
+  .wrap{max-width:1660px}
+  h2{font-size:78px}
+  .lede{font-size:23px}
+  .nav a{font-size:18px;padding:12px 18px}
+  .cue{height:56px;font-size:18px;padding:0 18px 0 24px}.cue .ic{width:24px;height:24px}
+  .title .tag{font-size:40px}.title .sub{font-size:22px}
+  .viewer{max-height:min(84svh,1000px);border-radius:36px}
+  .hint{font-size:17px;padding:9px 16px 9px 12px}
+  .moves{max-width:600px;gap:14px;margin-top:32px}
+  .moves button{min-height:78px;font-size:23px;border-radius:22px;padding:0 24px}
+  .moves .ic{width:30px;height:30px}
+  .note{font-size:18px;margin-top:12px}
+  .scrub{max-width:600px;height:52px;margin-top:16px;--r:15px;--t:5px}
+  .figs{margin-top:38px}.figs dt{font-size:60px}.figs dd{font-size:17px}
+  .strip{gap:22px;margin-top:46px}
+  .shot{border-radius:24px}
+  .shot .bar{height:5px}
+  .strip b{font-size:28px}.strip b::before{font-size:32px}.strip small{font-size:18px}
+  .tiles{gap:18px;margin-top:44px}
+  .tile{min-height:214px;padding:28px 28px 30px;border-radius:26px}
+  .tile .ic{width:44px;height:44px}.tile b{font-size:28px}.tile small{font-size:18px}
+  .crew{gap:24px;margin-top:44px}
+  .crew .box3{border-radius:26px}.crew b{font-size:28px}.crew small{font-size:18px}
+  footer{font-size:16px}
+}
+@media(min-width:2800px){
+  .cue{height:68px;font-size:22px;padding:0 22px 0 30px}.cue .ic{width:28px;height:28px}
+}
+</style>
+<script>
+{
+  const SRC = { wide: 'hero.mp4', tall: 'hero-v.mp4', ultra: 'hero-uw.mp4', m01: 'm01-anim90k.glb', m02: 'm02-web.glb' };
+  const MV = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cue = document.getElementById('cue'), cueOff = () => cue.classList.toggle('gone', scrollY > 60);
+  addEventListener('scroll', cueOff, { passive: true }); cueOff();
+
+  // hero film: three cuts of the same ten seconds (16:9, 4:5 for upright screens, 32:9 for very wide ones).
+  // Each is fetched whole and played from memory. Every cut begins on the frame its still picture shows, so the swap is invisible.
+  const stage = document.querySelector('.stage'), still = stage.querySelector('img'), vid = document.getElementById('heroVid');
+  const filmBtn = document.getElementById('filmBtn');
+  const tall = matchMedia('(max-aspect-ratio: 1/1)'), ultra = matchMedia('(min-aspect-ratio: 2/1)');
+  const got = {};
+  let filmCard = () => {};   // set further down: keeps the last card of the making-of strip on the same cut as this film
+  const fetched = async (url) => {
+    if (got[url] === undefined) {
+      try {
+        const r = await fetch(url);
+        const b = r.ok ? await r.blob() : null;
+        got[url] = b && b.size > 20000 ? URL.createObjectURL(b) : null;
+      } catch (e) { got[url] = null; }
+    }
+    return got[url];
+  };
+  const onTap = (fn) => {   // runs fn once, on the next tap, click or key press anywhere
+    const kinds = ['touchend', 'click', 'keydown'];
+    const go = () => { kinds.forEach(k => removeEventListener(k, go)); fn(); };
+    kinds.forEach(k => addEventListener(k, go));
+  };
+  let showing = '', busy = false, again = false, wanted = !calm;   // with reduced motion on, the film waits for its button
+  vid.addEventListener('playing', () => vid.classList.add('on'));   // shown the moment it really plays, whoever started it
+  const dress = () => {
+    const paused = vid.paused || !showing;
+    filmBtn.hidden = false;
+    filmBtn.setAttribute('aria-label', paused ? 'Play the film' : 'Pause the film');
+    filmBtn.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+    filmBtn.querySelector('span').textContent = paused && !showing ? 'Play film' : '';
+  };
+  const film = async () => {
+    if (!wanted) return dress();
+    if (busy) { again = true; return; }
+    busy = true;
+    try {
+      for (const url of (tall.matches ? [SRC.tall, SRC.wide] : ultra.matches ? [SRC.ultra, SRC.wide] : [SRC.wide, SRC.tall])) {
+        const blob = await fetched(url);
+        if (!blob) continue;
+        if (showing !== url) {
+          const wide32 = url === SRC.ultra;
+          if (wide32) await new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'hero-uw.jpg'; });
+          vid.classList.remove('on');
+          if (wide32 !== stage.classList.contains('uw')) { still.src = wide32 ? 'hero-uw.jpg' : 'hero.jpg'; stage.classList.toggle('uw', wide32); }
+          vid.src = blob;
+          showing = url;
+          filmCard();
+        }
+        try { await vid.play(); }
+        catch (e) { if (e && e.name === 'NotAllowedError') onTap(film); }   // autoplay held back: it starts on the first tap
+        break;
+      }
+    } finally {
+      busy = false;
+      dress();
+      if (again) { again = false; film(); }
+    }
+  };
+  filmBtn.addEventListener('click', () => {
+    if (vid.paused || !showing) { wanted = true; film(); } else { wanted = false; vid.pause(); dress(); }
+  });
+  film();
+  tall.addEventListener('change', film);
+  ultra.addEventListener('change', film);
+  // the film rests while it is scrolled out of sight
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      if (!es[es.length - 1].isIntersecting) vid.pause();
+      else if (wanted && showing && vid.paused) vid.play().catch(() => {});
+    }).observe(stage);
+  }
+
+  // the 3D library is only fetched when a 3D view is about to scroll into sight
+  const viewer = document.getElementById('viewer'), hint = document.querySelector('#hint span');
+  const noGL = (() => { try { const c = document.createElement('canvas'); return !(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return true; } })();
+  const sorry = () => { hint.textContent = 'The 3D view could not load here'; };
+  let libAsked = false;
+  const lib = () => {
+    if (libAsked) return;
+    libAsked = true;
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = MV;
+    s.onerror = sorry;
+    document.head.appendChild(s);
+  };
+  const near = (el, fn) => {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '500px' });
+    io.observe(el);
+  };
+  const make = (attrs) => {
+    const mv = document.createElement('model-viewer');
+    for (const [k, v] of Object.entries(attrs)) mv.setAttribute(k, v);
+    return mv;
+  };
+
+  // M-01: the robot you can move
+  const buttons = [...document.querySelectorAll('.moves button')], scrub = document.getElementById('scrub');
+  let m01 = null, ready = false, playing = null, queued = null, seen = false, greeted = false;
+  let held = false, pick = 'Wave', turning = false;   // held: stopped by hand on the line. pick: the move the line steps through
+  const cutShort = new Set();   // moves left part-way through; they must be rewound before they play again
+  const press = (name) => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.move === name)));
+  const line = (f) => {
+    scrub.value = Math.round(f * 200);
+    scrub.style.setProperty('--f', f.toFixed(4));
+    scrub.setAttribute('aria-valuetext', pick + ', ' + Math.round(f * 100) + ' percent');
+  };
+  let following = false;
+  const follow = () => {   // while a move plays, the line fills with it
+    if (following) return;
+    following = true;
+    const step = () => {
+      if (!playing || held) { following = false; return; }
+      if (m01.duration) line(Math.min(1, m01.currentTime / m01.duration));
+      requestAnimationFrame(step);
+    };
+    step();
+  };
+  const start = async (name) => {
+    if (playing === name && !held) return;
+    if (held) {   // he was stopped by hand, so he is paused: the same move starts over, another one is switched to below
+      held = false;
+      cutShort.clear();
+      if (playing === name) { m01.currentTime = 0; m01.play({ repetitions: 1 }); follow(); return; }
+      playing = null;
+    }
+    if (playing) {
+      cutShort.add(playing);
+      // a paused switch makes model-viewer rewind every clip, at the cost of one hard cut
+      if (cutShort.has(name)) { m01.pause(); cutShort.clear(); }
+    }
+    playing = name; pick = name; press(name);
+    m01.animationName = name;
+    await m01.updateComplete;                             // the clip change lands here, looping
+    if (playing === name && !held) { m01.play({ repetitions: 1 }); follow(); }   // so the single pass is asked for after it
+  };
+  const rest = async () => {
+    playing = null; held = false; press(null); cutShort.clear(); line(0);
+    m01.animationName = 'Idle';                           // paused here, so every clip rewinds
+    await m01.updateComplete;
+    if (!calm && !playing) m01.play();
+  };
+  const hold = async () => {   // the line is being dragged: he stops on the picked move, at that point in it
+    if (!ready) return;
+    greeted = true;
+    const f = scrub.value / 200;
+    scrub.style.setProperty('--f', f.toFixed(4));
+    scrub.setAttribute('aria-valuetext', pick + ', ' + Math.round(f * 100) + ' percent');
+    if (turning) return;   // a clip change is under way; it reads the line again when it lands
+    if (!held) {
+      // Stopping must leave only this one clip in play, with nothing still fading in or out beside it.
+      // A clip change made while paused does that, so the clip is changed away and back before the next picture is drawn.
+      held = true; turning = true;
+      m01.pause();
+      cutShort.clear();
+      if (m01.animationName === pick) { m01.animationName = 'Idle'; await m01.updateComplete; }
+      playing = pick; press(pick);
+      m01.animationName = pick;
+      await m01.updateComplete;
+      turning = false;
+      if (!held || playing !== pick) return;   // a move button was pressed meanwhile
+      m01.pause();
+    }
+    m01.currentTime = (scrub.value / 200) * m01.duration;
+  };
+  scrub.addEventListener('input', hold);
+  const move = (name) => {
+    greeted = true;
+    if (!ready) { queued = name; press(name); return; }
+    start(name);
+  };
+  const greet = () => {   // the first time he is properly in view, he waves
+    if (greeted || !ready || !seen || calm || playing) return;
+    greeted = true;
+    start('Wave');
+  };
+  buttons.forEach(b => b.addEventListener('click', () => move(b.dataset.move)));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { seen = es.some(e => e.intersectionRatio >= 0.6); greet(); }, { threshold: 0.6 }).observe(viewer);
+  }
+  near(viewer, () => {
+    if (noGL) return sorry();
+    lib();
+    m01 = make({ src: SRC.m01, alt: 'M-01 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
+      'interaction-prompt': 'none', 'shadow-intensity': '1.1', 'shadow-softness': '0.9', exposure: '1', 'environment-image': 'assets/black.png', 'tone-mapping': 'commerce',
+      'camera-target': '0m 1.12m 0m', 'camera-orbit': '-20deg 82deg 5.8m', 'min-camera-orbit': 'auto 55deg auto',
+      'max-camera-orbit': 'auto 100deg auto', 'field-of-view': '30deg', 'animation-name': 'Idle', 'animation-crossfade-duration': '350' });
+    m01.addEventListener('progress', e => {
+      const p = Math.round((e.detail.totalProgress || 0) * 100);
+      if (!ready) hint.textContent = p < 100 ? 'Loading M-01… ' + p + '%' : 'Loading M-01…';
+    });
+    m01.addEventListener('load', async () => {
+      // frame him as he stands, arms down; the file's own rest pose is arms out, which would leave him small
+      try { if (m01.updateFraming) await m01.updateFraming(); m01.jumpCameraToGoal(); } catch (e) {}
+      ready = true;
+      scrub.disabled = false;
+      document.getElementById('poster').style.opacity = 0;
+      document.getElementById('hint').hidden = true;
+      if (queued) { const q = queued; queued = null; start(q); return; }
+      if (!calm) m01.play();
+      greet();
+    });
+    m01.addEventListener('finished', () => {
+      // a move that was cut short can run out while it fades; that must not stop the one on screen
+      if (playing && m01.duration - m01.currentTime > 0.05) { m01.play({ repetitions: 1 }); return; }
+      rest();
+    });
+    m01.addEventListener('error', sorry);
+    viewer.appendChild(m01);
+  });
+
+  // M-02: a slow turntable
+  const v2 = document.getElementById('viewer2');
+  near(v2, () => {
+    if (noGL) return;
+    lib();
+    const mv = make({ src: SRC.m02, alt: 'M-02 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
+      'interaction-prompt': 'none', 'shadow-intensity': '0.8', exposure: '1', 'environment-image': 'assets/black.png', 'tone-mapping': 'commerce',
+      'camera-orbit': '25deg 78deg auto', 'rotation-per-second': '16deg' });
+    if (!calm) mv.setAttribute('auto-rotate', '');
+    mv.addEventListener('load', () => { v2.querySelector('img').style.opacity = 0; });
+    v2.appendChild(mv);
+  });
+
+  // the making-of strip: its cards move one at a time, in step order, while they are in view. A tap plays one straight away.
+  const strip = document.querySelector('.strip');
+  const STILL = { [SRC.wide]: 'hero.jpg', [SRC.tall]: 'hero-v.jpg', [SRC.ultra]: 'hero-uw.jpg' };
+  const BEAT = 1800;   // how long a card with no clip holds its turn
+  const cards = [...strip.children].map((li, i) => ({ li, i, shot: li.querySelector('.shot'), v: li.querySelector('video'),
+    bar: li.querySelector('.bar'), img: li.querySelector('img'), clip: li.dataset.clip || '', dead: false }));
+  const vis = new Set();
+  let cur = null, last = -1, auto = !calm, run = 0, raf = 0, timer = 0, t0 = 0;
+  if (!auto) strip.classList.add('manual');
+  const paint = () => {
+    if (!cur) return;
+    const v = cur.v, f = v ? (v.duration ? v.currentTime / v.duration : 0) : (performance.now() - t0) / BEAT;
+    cur.bar.style.transform = 'scaleX(' + Math.min(1, f).toFixed(4) + ')';
+    raf = requestAnimationFrame(paint);
+  };
+  const halt = () => {   // whatever is playing stops and goes back to its first frame, which is its still picture
+    run++;
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    const c = cur;
+    cur = null;
+    if (!c) return;
+    c.li.classList.remove('now');
+    c.bar.style.transform = '';
+    if (c.v) { c.v.pause(); try { c.v.currentTime = 0; } catch (e) {} }
+  };
+  const next = () => {
+    if (cur || !auto || document.hidden) return;
+    for (let k = 1; k <= cards.length; k++) {
+      const c = cards[(last + k) % cards.length];
+      if (vis.has(c) && !c.dead) return show(c);
+    }
+  };
+  const dress5 = (c, url) => {   // the film card shows the same cut, and the same still, as the film at the top
+    if (c.img.getAttribute('src') === STILL[url] && !c.li.querySelector('source')) return;
+    c.li.querySelectorAll('source').forEach(el => el.remove());
+    c.img.src = STILL[url];
+  };
+  const source = async (c) => {
+    if (c.clip !== 'film') return fetched(c.clip);
+    let url = showing || (tall.matches ? SRC.tall : SRC.wide);
+    if (!(await fetched(url))) url = SRC.wide;
+    const blob = await fetched(url);
+    if (blob) dress5(c, url);
+    return blob;
+  };
+  const show = async (c) => {
+    halt();
+    const my = run;
+    cur = c; last = c.i; t0 = performance.now();
+    c.li.classList.add('now');
+    if (!c.v) { paint(); timer = setTimeout(() => { if (my === run) { halt(); next(); } }, BEAT); return; }
+    const src = await source(c);
+    if (my !== run) return;
+    if (!src) { c.dead = true; halt(); return next(); }
+    if (c.v.dataset.from !== src) {
+      c.v.dataset.from = src;
+      c.v.classList.remove('on');
+      c.v.src = src;
+    }
+    try { await c.v.play(); }
+    catch (e) {
+      if (my !== run) return;
+      halt();
+      if (e && e.name === 'NotAllowedError') { auto = false; strip.classList.add('manual'); }   // autoplay held back: the cards wait for a tap
+      else { c.dead = true; next(); }
+      return;
+    }
+    if (my !== run) return;
+    paint();
+    timer = setTimeout(() => { if (my === run) { halt(); next(); } }, ((c.v.duration || 10) + 2) * 1000);   // in case the end is never announced
+  };
+  filmCard = () => {
+    const c = cards.find(k => k.clip === 'film');
+    if (c && showing && cur !== c) { dress5(c, showing); if (c.v.dataset.from && c.v.dataset.from !== got[showing]) c.v.classList.remove('on'); }
+  };
+  cards.forEach(c => {
+    if (!c.v) return;
+    c.v.addEventListener('playing', () => c.v.classList.add('on'));
+    c.v.addEventListener('ended', () => { if (cur === c) { halt(); next(); } });
+    c.shot.addEventListener('click', () => show(c));
+    c.shot.addEventListener('pointerenter', e => { if (auto && e.pointerType === 'mouse' && cur !== c) show(c); });
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      for (const e of es) {
+        const c = cards.find(k => k.shot === e.target);
+        if (e.intersectionRatio >= 0.6) vis.add(c); else vis.delete(c);
+      }
+      if (cur && !vis.has(cur)) halt();
+      next();
+    }, { threshold: [0.6] });
+    cards.forEach(c => io.observe(c.shot));
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else next(); });
+  near(strip, () => cards.forEach(c => { if (c.v && c.clip !== 'film') fetched(c.clip); }));
+}
+</script>
+<script>
+(()=>{const S={printers:['printers-web.glb','Filament printers|Bambu H3C: on its stand, with air purifier and three AMS 2 Pro|Bambu P1S: with three AMS|Also: A1 Combo and the tall FLSun S1 Pro|Materials: engineering filaments on the enclosed printers, the most types on the H3C|Filament library: engineering, flexible, dissolvable support, lightweight and self-foaming',1,[["Bambu air purifier","https://us.store.bambulab.com/products/bambu-lab-e1-air-purifier"],["Bambu Lab H3C","https://us.store.bambulab.com/products/h3c"],["Bambu Station stand","https://us.store.bambulab.com/products/bambu-station"],["AMS 2 Pro","https://us.store.bambulab.com/products/ams-2-pro"],["Bambu Lab P1S","https://us.store.bambulab.com/products/p1s"],["AMS","https://us.store.bambulab.com/products/ams-multicolor-printing"],["Bambu Lab A1 Combo","https://us.store.bambulab.com/products/a1"],["FLSun S1 Pro","https://us.store.flsun3d.com/products/flsun-s1-pro"]],[5.09,1.63,1.08]],resin:['resin-web.glb','Resin printers|Single-color resin: Elegoo Saturn 2 and Saturn 4 Ultra, the newer one tilts to peel each layer|Resin library: clear, opaque, colored and engineering resins|Full color: Flashforge CJ270 jets colored resin, 10 million+ colors',1,[["Elegoo Saturn 2","https://us.elegoo.com/products/elegoo-saturn-2-8k-10-inches-mono-lcd-3d-printer"],["Elegoo Saturn 4 Ultra","https://us.elegoo.com/pages/elegoo-saturn-4-ultra"],["Flashforge CJ270","https://www.flashforge.com/pages/cj270-full-color-3d-printer"]],[1.7,0.57,0.9]],uv:['uv-web.glb','UV color printing|eufyMake E1: 1440 dpi, texture raised up to 5 mm|Big bed: A3 flatbed, prints up to 13 × 16.5 in|Roll-to-film: sticker film on a roll, 12 in wide, up to 33 ft|Laminator: finishes the stickers|Also: mini flatbed and rotary',1,[["eufyMake E1","https://www.eufymake.com/eufymake-uv-printer-e1"],["E1 rotary","https://www.eufymake.com/products/eufymake-e1-uv-rotary-printing-attachment"],["E1 mini flatbed","https://www.eufymake.com/products/mini-flatbed-replacement-for-eufymake-e1"],["E1 roll-to-film","https://www.eufymake.com/products/eufymake-e1-roll-to-film-attachment"],["E1 laminator","https://www.eufymake.com/products/eufymake-uv-dtf-laminating-machine"],["E1 A3 flatbed","https://www.eufymake.com/products/standard-flatbed-replacement-for-eufymake-e1"]],[2.45,0.41,1.05]],lasers:['lasers-web.glb','Three kinds of laser|Fiber: metal|Diode: everyday materials|CO2: large pieces and clear acrylic, no marking spray|Machines: xTool P2S, F1 Ultra, M1 Ultra|Each has: an air purifier and a rotary',1,[["xTool P2S","https://www.xtool.com/products/xtool-p2-55w-co2-laser-cutter"],["P2S feeder","https://www.xtool.com/products/automatic-conveyor-feeder-for-xtool-p2"],["SafetyPro AP2 purifier","https://www.xtool.com/products/xtool-safetypro-ap2"],["RA2 Pro rotary","https://www.xtool.com/products/xtool-ra2-pro"],["xTool F1 Ultra","https://www.xtool.com/products/xtool-f1-ultra-20w-fiber-diode-dual-laser-engraver"],["F1 Ultra conveyor","https://www.xtool.com/products/xtool-auto-streamline-conveyor"],["xTool M1 Ultra","https://support.xtool.com/product/35"],["Smart Air Assist pump","https://www.xtool.com/products/xtool-s1-smart-air-assist"]],[4.94,0.54,1.68]],cnc:['cnc-web.glb','Two CNC machines|Makera Carvera: auto tool changer, 36 x 24 x 14 cm, circuit boards|Shapeoko 5 Pro: 4 ft wide and any length, cut 2 ft at a time, up to 4 in deep|Wood: exotic hardwoods, thick oak, practice boards|Metal: aluminum blocks, thin to thick|Tooling: deep stock of bits and collets',1,[["Makera Carvera","https://www.makera.com/products/carvera"],["Shapeoko 5 Pro","https://shop.carbide3d.com/products/shapeoko5"],["VFD spindle kit","https://shop.carbide3d.com/products/vfd-spindle-kit"],["Jog pendant","https://shop.carbide3d.com/products/jog-pendant"]],[3.14,1.4,1.63]],eox:['eox-web.glb','15-needle embroidery|PooLin EOX: 1.59 m tall on its stand|Colors: 15 threads loaded at once',0,[],[0.78,1.59,0.81]]};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cn=navigator.connection||{},lite=!!cn.saveData||/2g|3g/.test(cn.effectiveType||''),DW=5200,warm={};
+/* the next scene's file is fetched in full while the one on screen has its turn, so the change is quick */
+const pre=u=>{if(warm[u])return;warm[u]=1;try{fetch(u).then(r=>r.blob()).catch(()=>{})}catch(e){}};
+/* One scene switcher for both 3D windows. It shows each scene in turn, with a line filling on the button whose turn it is and a slow sway of the model,
+   until the visitor taps a button or turns the model. A finger that only scrolls the page does not stop it. */
+const rotor=(mv,btns,key,onshow)=>{let i=Math.max(0,btns.findIndex(x=>x.getAttribute('aria-pressed')=='true')),t=0,seen=false,ready=mv.loaded===true,auto=!calm&&!lite,sw=[],base=mv.getAttribute('camera-orbit')||'';
+const quiet=()=>{clearTimeout(t);sw.forEach(clearTimeout);sw=[];btns.forEach(x=>x.classList.remove('run'))};
+const sway=()=>{const o=base.split(' '),th=parseFloat(o[0]);if(o.length<3||isNaN(th))return;mv.interpolationDecay=190;[[450,th+13],[2300,th-13],[4050,th]].forEach(([ms,d])=>sw.push(setTimeout(()=>{if(auto)mv.cameraOrbit=d+'deg '+o[1]+' '+o[2]},ms)))};
+const tick=()=>{quiet();if(!auto||!seen||!ready||document.hidden)return;const n=(i+1)%btns.length;pre(S[btns[n].dataset[key]][0]);void btns[i].offsetWidth;btns[i].classList.add('run');sway();t=setTimeout(()=>show(n),DW)};
+const show=n=>{quiet();i=n;const m=S[btns[n].dataset[key]],same=mv.src==m[0];btns.forEach((x,k)=>x.setAttribute('aria-pressed',k==n));if(!same){ready=false;mv.src=m[0]}mv.alt='3D model: '+m[1];onshow&&onshow(m,btns[n].dataset[key]);if(same)tick()};
+const stop=()=>{if(!auto)return;auto=false;quiet();mv.interpolationDecay=50};
+mv.addEventListener('load',()=>{ready=true;tick()});mv.addEventListener('error',()=>{ready=true;tick()});
+mv.addEventListener('camera-change',e=>{if(e.detail&&e.detail.source=='user-interaction')stop()});mv.addEventListener('keydown',stop);
+btns.forEach((x,n)=>x.addEventListener('click',()=>{stop();show(n)}));
+if('IntersectionObserver' in window)new IntersectionObserver(r=>{seen=r[0].isIntersecting;seen?tick():quiet()},{threshold:.5}).observe(mv);else seen=true;
+document.addEventListener('visibilitychange',()=>{document.hidden?quiet():tick()});
+return{show,stop,at:()=>i,base:o=>{base=o}}};
+/* first window: our machines, to scale */
+const mv=document.getElementById('labmv'),mk=document.getElementById('labmk'),nm=document.getElementById('labname'),sc=document.getElementById('labscale'),cb=[...document.querySelectorAll('.mtiles button')],go=[...document.querySelectorAll('.tile[data-go]')];
+const G={printers:['printers','resin','uv'],lasers:['lasers'],cnc:['cnc'],eox:['eox']};
+const links=a=>{mk.hidden=!a.length;if(!a.length){mk.replaceChildren();return}const d=document.createElement('div');d.append(...a.map(([t,u])=>Object.assign(document.createElement('a'),{textContent:t,href:u,target:'_blank',rel:'noopener'})));mk.replaceChildren(Object.assign(document.createElement('span'),{textContent:'Makers\' pages, left to right:'}),d)};
+let R=null,op='',cur=cb[0].dataset.m;const orbit=()=>{const m=S[cur],d=m[4],a=mv.clientWidth/Math.max(1,mv.clientHeight);let o='-24deg 76deg auto';if(m[2]){let r='auto';if(d&&a>1.15){const D=Math.hypot(d[0],d[1],d[2]),W=d[0]*.914+d[2]*.407,H=d[1]*.914+(d[2]*.914+d[0]*.407)*.407,k=Math.min(a*D/(W*1.14),D/(H*1.22));r=Math.round(Math.max(55,Math.min(105,105/k)))+'%'}o='-24deg 66deg '+r}if(o!=op){op=o;mv.cameraOrbit=o;R&&R.base(o)}};
+const lit=k=>go.forEach(x=>x.setAttribute('aria-pressed',G[x.dataset.go].includes(k)));
+const capx=t=>{const[h,...r]=t.split('|');nm.textContent=h;const p=document.getElementById('labpts');p.replaceChildren(...r.map(x=>{const i=x.indexOf(': '),e=document.createElement('span');e.className='pt';if(i>0){e.append(Object.assign(document.createElement('b'),{textContent:x.slice(0,i)}),' '+x.slice(i+2))}else e.textContent=x;return e}))};R=rotor(mv,cb,'m',(m,k)=>{cur=k;mv.dataset.k=k;capx(m[1]);sc.hidden=!m[2];links(m[3]);op='';orbit();lit(k)});
+mv.dataset.k=cur;links(S[cur][3]);orbit();lit(cur);addEventListener('resize',orbit,{passive:true});
+/* the six lab tiles: the ones with a 3D scene show it in the window right under them; a second tap shows the other scene of that group */
+go.forEach(x=>x.addEventListener('click',()=>{const g=G[x.dataset.go],k=g[(g.indexOf(cur)+1)%g.length];R.stop();R.show(cb.findIndex(c=>c.dataset.m==k));mv.parentNode.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})}));
+/* second window: print first, then stitch */
+const ev=document.getElementById('eoxmv'),pk=[...document.querySelectorAll('.pick')],cap=document.getElementById('stcap');
+pk.forEach(x=>x.setAttribute('aria-pressed',x.dataset.s=='eox'));
+const say=x=>{cap.textContent=x.querySelector('b').textContent+': '+x.querySelector('small').textContent};say(pk.find(x=>x.dataset.s=='eox'));
+rotor(ev,pk,'s',(m,k)=>say(pk.find(x=>x.dataset.s==k)));
+})();
+</script>
+</body>
+</html>
