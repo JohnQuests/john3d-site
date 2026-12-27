@@ -4,26 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>john3D · Makers</title>
-<meta name="description" content="john3D: 3D, AI and motion from a home lab near Buffalo, NY. Meet M-01, a robot you can turn and move, made from one sentence.">
+<meta name="description" content="john3D: 3D, AI and motion from a home lab near Buffalo, NY. Every machine in 3D, to true scale, with a friendly robot guide.">
 <link rel="canonical" href="https://john3d.com/makers.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0e1216">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://john3d.com/">
 <meta property="og:title" content="john3D: magician of technology">
-<meta property="og:description" content="3D, AI and motion from a home lab. Meet M-01, a robot you can turn and move.">
-<meta property="og:image" content="https://john3d.com/hero.jpg">
+<meta property="og:description" content="3D, AI and motion from a home lab. Every machine in 3D, with a friendly robot guide.">
+<meta property="og:image" content="https://john3d.com/og-robots.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
 <style>
-/* Plan: every color is taken from the robot or his filament rings. Gunmetal ground, armor-white type, chest-core cyan for the one live control.
-   One bold thing: he moves. The film up top, and the same robot under your thumb below it. Everything else stays quiet. */
 :root{color-scheme:dark;--bg:#0e1216;--ink:#eef3f6;--mute:#a3b2bd;--core:#62d2ff;--steel:#152430;--plum:#1c1730;--line:#ffffff24;
   --orange:#ff7a2f;--pink:#ff3d8b;--teal:#22d6b4;--sun:#ffd23c;--blue:#5b8cff;--pad:clamp(16px,4vw,40px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:26px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Saira",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,figure,ol,dl,dd{margin:0}
 h1,h2{font-stretch:122%;font-weight:780;line-height:1;letter-spacing:-.012em}
@@ -56,78 +54,9 @@ img{display:block;max-width:100%}
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
 </svg>
 
-<style>
-/* The film is never cropped top or bottom. On a screen wider than the film, a blurred copy of it glows out to the edges. */
-.hero{background:#06080b}
-.stage{--H:max(540px,min(100svh,1040px));--W:min(100%,calc(var(--H)*16/9));position:relative;height:var(--H);overflow:hidden;isolation:isolate;container-type:size}
-.stage::before{content:"";position:absolute;inset:-72px;z-index:-1;background:url(hero.jpg) center/cover;filter:blur(56px) brightness(.5) saturate(1.2)}
-.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.box{position:absolute;inset:0;margin:0 auto;width:var(--W)}
-.box img,.box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.box video{opacity:0;transition:opacity 1.2s}
-.box video.on{opacity:1}
-@container (min-aspect-ratio:16/9){
-  .stage:not(.uw) .box img,.stage:not(.uw) .box video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-}
-/* Very wide screens get a 32:9 cut of the film. Its box may grow to 32:9; anything narrower just trims its sides. */
-@media (min-aspect-ratio:2/1){.stage{--H:max(540px,min(100svh,1300px))}}
-.stage.uw{--W:min(100%,calc(var(--H)*32/9))}
-@container (min-aspect-ratio:32/9){
-  .stage.uw .box img,.stage.uw .box video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-}
-.nav{position:absolute;top:14px;right:var(--pad);z-index:3;display:flex;gap:4px}
-.nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px;background:#0e121699}
-.nav a:hover{background:#ffffff26}
-.filmbtn{position:absolute;right:var(--pad);bottom:clamp(26px,6vh,68px);z-index:3;display:flex;align-items:center;gap:8px;min-width:48px;height:48px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0e121699;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
-.filmbtn:hover{background:#ffffff26}
-.filmbtn[hidden]{display:none}
-.filmbtn span:empty{display:none}
-/* On a wide screen the film fills the window, so say plainly that the page goes on below. It leaves once you scroll. */
-.cue{position:absolute;left:50%;bottom:clamp(14px,3.4vh,34px);z-index:3;translate:-50% 0;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px 0 18px;border-radius:999px;border:1px solid var(--line);background:#0e121699;font-size:15px;font-weight:500;text-decoration:none;transition:opacity .4s}
-.cue:hover{background:#ffffff26}
-.cue.gone{opacity:0;pointer-events:none}
-.cue .ic{width:20px;height:20px;color:var(--core);animation:nudge 2.4s ease-in-out 2s infinite}
-@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateY(5px)}}
-.title{position:absolute;inset:auto 0 0 0;margin:0 auto;width:var(--W);z-index:2;padding:0 var(--pad) clamp(26px,6vh,68px)}
-.title h1{font-size:clamp(56px,min(9.2vw,calc(var(--H)*.1636)),176px);font-stretch:125%;font-weight:800;line-height:.86;letter-spacing:-.025em;margin-left:-.04em}
-.title .tag{font-size:clamp(21px,2.5vw,32px);font-weight:300;font-stretch:108%;margin-top:clamp(10px,1.4vw,18px)}
-.title .sub{color:var(--mute);margin-top:4px}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.title h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
-.title .tag,.title .sub{animation:rise .9s cubic-bezier(.2,.7,.2,1) .4s both}
-@media (max-aspect-ratio:1/1){
-  .stage{height:auto;overflow:visible;container-type:normal}
-  .stage::before,.stage::after{display:none}
-  .box{position:relative;width:100%;aspect-ratio:4/5}
-  .box::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-  .title{position:relative;width:auto;margin-top:-56px;padding-bottom:8px}
-  .title h1{font-size:clamp(56px,15vw,124px)}
-  .nav{display:none}
-  .filmbtn{bottom:auto;top:14px;right:14px}
-  .cue{display:none}
-}
-</style>
-<style>.hero{display:none}.topbar{display:flex;align-items:center;gap:14px;padding:14px var(--pad);position:sticky;top:0;z-index:20;background:#0e1216e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.topbar a{color:var(--ink);text-decoration:none;font-weight:700;font-stretch:118%;font-size:20px}.topbar span{color:var(--mute);font-size:15px}.topbar nav{margin-left:auto;display:flex;gap:6px}.topbar nav a{font-size:15px;font-weight:600;font-stretch:100%;padding:7px 12px;border-radius:999px;background:#ffffff12}@media(max-width:560px){.topbar nav a{padding:6px 9px;font-size:14px}.topbar span{display:none}}</style>
-<div class="topbar"><a href="./" aria-label="Back to the john3D home page">‹ john3D</a><span>Makers</span><nav aria-label="Sections"><a href="#lab">Lab</a><a href="#m01">M-01</a><a href="#made">How</a><a href="#crew">Crew</a></nav></div>
-<header class="hero" id="top">
-  <div class="stage">
-    <div class="box">
-      <picture>
-        <source media="(max-aspect-ratio: 1/1)" srcset="hero-v.jpg">
-        <img src="hero.jpg" alt="M-01, a white and steel-blue robot, waves from inside a portal of glowing filament rings">
-      </picture>
-      <video id="heroVid" muted loop playsinline aria-hidden="true"></video>
-      <button class="filmbtn" id="filmBtn" type="button" hidden><svg class="ic"><use href="#i-pause"/></svg><span></span></button>
-      <nav class="nav" aria-label="Sections"><a href="#m01">M-01</a><a href="#made">How</a><a href="#lab">Lab</a><a href="#crew">Crew</a></nav>
-    </div>
-    <div class="title">
-      <h1>john3D</h1>
-      <p class="tag">Magician of technology.</p>
-      <p class="sub">3D, AI and motion from a home lab.</p>
-    </div>
-    <a class="cue" id="cue" href="#m01"><span>Scroll down</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
-  </div>
-</header>
+<style>.topbar{display:flex;align-items:center;gap:14px;padding:14px var(--pad);position:sticky;top:0;z-index:20;background:#0e1216e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.topbar a{color:var(--ink);text-decoration:none;font-weight:700;font-stretch:118%;font-size:20px}.topbar span{color:var(--mute);font-size:15px}.topbar nav{margin-left:auto;display:flex;gap:6px}.topbar nav a{font-size:15px;font-weight:600;font-stretch:100%;padding:7px 12px;border-radius:999px;background:#ffffff12}@media(max-width:560px){.topbar nav a{padding:6px 9px;font-size:14px}.topbar span{display:none}}</style>
+<div class="topbar"><a href="./" aria-label="Back to the john3D home page">‹ john3D</a><span>Makers</span><nav aria-label="Sections"><a href="#lab">Lab</a><a href="#m02">M-02</a><a href="#crew">Crew</a></nav></div>
+
 
 <style>
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"viewer intro" "viewer ctl";column-gap:clamp(24px,4vw,64px)}
@@ -157,6 +86,7 @@ img{display:block;max-width:100%}
 .scrub:focus-visible{outline:none}
 .scrub:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--core)}
 .scrub:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--core)}
+.toshop{display:inline-flex;align-items:center;min-height:52px;margin-top:24px;padding:0 24px;border-radius:999px;background:#8dd435;color:#0b1a06;font-weight:750;text-decoration:none}
 .figs{display:flex;flex-wrap:wrap;gap:14px clamp(20px,4vw,44px);margin-top:30px}
 .figs dt{font-size:clamp(30px,4.4vw,46px);font-stretch:84%;font-weight:800;line-height:1;color:var(--core)}
 .figs dd{color:var(--mute);font-size:14px;line-height:1.35;margin-top:6px;max-width:15ch}
@@ -168,77 +98,20 @@ img{display:block;max-width:100%}
 @media (max-width:860px) and (min-width:520px){.moves{grid-template-columns:repeat(4,minmax(0,1fr))}.moves button{padding:0 12px;justify-content:center}}
 </style>
 <main>
-<section class="band" id="m01">
+<section class="band" id="m02">
   <div class="wrap duo">
     <div class="intro">
-      <h2>Meet M-01</h2>
-      <p class="lede">A lab helper, built to assist. Drag to walk around him. Pick a move and he does it.</p>
+      <h2>Meet M-02</h2>
+      <p class="lede">He knows his way around the shop.</p>
     </div>
     <div class="viewer" id="viewer">
-      <img src="m01-poster.webp" alt="M-01 raising his right hand" id="poster">
-      <p class="hint" id="hint"><svg class="ic"><use href="#i-turn"/></svg><span>Loading M-01…</span></p>
+      <img src="robot-m02.webp" width="760" height="1004" alt="M-02, a friendly white and green robot in a leather apron, thumbs up" id="poster">
     </div>
-    <div class="ctl">
-      <div class="moves" role="group" aria-label="Make M-01 move">
-        <button type="button" data-move="Wave" aria-pressed="false"><svg class="ic"><use href="#i-wave"/></svg>Wave</button>
-        <button type="button" data-move="Ta-da" aria-pressed="false"><svg class="ic"><use href="#i-tada"/></svg>Ta-da</button>
-        <button type="button" data-move="Twist" aria-pressed="false"><svg class="ic"><use href="#i-twist"/></svg>Twist</button>
-        <button type="button" data-move="Shrug" aria-pressed="false"><svg class="ic"><use href="#i-shrug"/></svg>Shrug</button>
-      </div>
-      <input class="scrub" id="scrub" type="range" min="0" max="200" step="1" value="0" disabled aria-label="Step through the move by hand">
-      <p class="note">Every move was made by a real person first. Drag the line to stop him mid-move, then walk around him.</p>
-      <dl class="figs">
-        <div><dt>5M</dt><dd>faces in the master model</dd></div>
-        <div><dt>17</dt><dd>joints, like an action figure</dd></div>
-        <div><dt>0</dt><dd>frames animated by hand</dd></div>
-      </dl>
-    </div>
+    <div class="ctl"><a class="toshop" href="#lab">See the machines</a></div>
   </div>
 </section>
 
-<style>
-#made{background:var(--steel)}
-.strip{list-style:none;padding:0 var(--pad) 14px;margin:36px calc(-1*var(--pad)) 0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(204px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);counter-reset:s;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
-.strip li{counter-increment:s;scroll-snap-align:start}
-.stripw{position:relative}
-.more{position:absolute;right:calc(10px - var(--pad));top:120px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff3d;background:#0b1116d9;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2;box-shadow:0 6px 18px #0008;-webkit-tap-highlight-color:transparent}
-.more[hidden]{display:none}
-.more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:no-preference){.more svg{animation:nudge 1.5s ease-in-out infinite}}
-@keyframes nudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
-.shot{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;isolation:isolate;background:#0b1116;color:inherit;font:inherit}
-button.shot{cursor:pointer}
-.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot video{opacity:0;transition:opacity .3s}
-.shot video.on{opacity:1}
-/* the card whose turn it is shows a line filling along its foot */
-.shot .bar{position:absolute;inset:auto 0 0 0;height:4px;background:var(--core);transform:scaleX(0);transform-origin:0 50%}
-.shot .go{position:absolute;right:10px;bottom:12px;width:40px;height:40px;border-radius:50%;display:none;place-items:center;background:#0e1216cc}
-.shot .go .ic{width:18px;height:18px}
-.strip.manual .go{display:grid}
-.strip.manual .now .go{display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.strip figcaption{margin-top:14px}
-.strip b{display:flex;align-items:baseline;gap:10px;font-size:22px;font-stretch:112%;font-weight:700}
-.strip b::before{content:counter(s);color:var(--core);font-stretch:80%;font-size:26px;font-weight:800}
-.strip small{display:block;color:var(--mute);font-size:15px;line-height:1.4;margin-top:4px}
-</style>
-<section class="band" id="made">
-  <div class="wrap">
-    <h2>From one sentence to a film</h2>
-    <div class="stripw"><ol class="strip" tabindex="0" aria-label="How M-01 was made, five steps">
-      <li><figure><div class="shot"><img src="idea-d.jpg" loading="lazy" alt="Concept picture of a white and blue helper robot"><i class="bar"></i></div><figcaption><b>Idea</b><small>One sentence became this picture.</small></figcaption></figure></li>
-      <li data-clip="model.mp4"><figure><button type="button" class="shot"><img src="model.jpg" loading="lazy" alt="The same robot as a plain gray 3D model, arms out, turning on the spot."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Model</b><small>Hi3D grew it into five million faces.</small></figcaption></figure></li>
-      <li data-clip="joints.mp4"><figure><button type="button" class="shot"><img src="joints.jpg" loading="lazy" alt="The robot waving, with each moving part in its own bright color."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Joints</b><small>17 parts that turn like an action figure.</small></figcaption></figure></li>
-      <li data-clip="motion.mp4"><figure><button type="button" class="shot"><img src="motion.jpg" loading="lazy" alt="A stick figure of a waving person beside the robot, who waves the same way."><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Motion</b><small>A real person's wave, played on the robot.</small></figcaption></figure></li>
-      <li data-clip="film"><figure><button type="button" class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="hero-v.jpg"><img src="hero.jpg" loading="lazy" alt="The finished robot waving inside glowing rings."></picture><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="bar"></i><span class="go"><svg class="ic"><use href="#i-play"/></svg></span><span class="sr">Play the clip.</span></button><figcaption><b>Film</b><small>Blender lights every frame on an RTX 4090 at home.</small></figcaption></figure></li>
-    </ol><button type="button" class="more" aria-label="Show the next step" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  </div>
-</section>
-<script>(function(){var st=document.querySelector('#made .strip'),b=document.querySelector('#made .more');if(!st||!b)return;
-function upd(){var s=st.querySelector('.shot');if(s)b.style.top=(st.offsetTop+s.offsetHeight/2-22)+'px';b.hidden=st.scrollWidth-st.clientWidth-st.scrollLeft<24;}
-st.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);
-b.addEventListener('click',function(){var li=st.querySelector('li');st.scrollBy({left:li?li.offsetWidth+16:220,behavior:'smooth'});});upd();})();</script>
+
 
 <style>
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
@@ -260,7 +133,7 @@ b.addEventListener('click',function(){var li=st.querySelector('li');st.scrollBy(
       <button type="button" class="tile" data-go="cnc" aria-pressed="false" style="--c:#e0a05a"><svg class="ic"><use href="#i-cnc"/></svg><b>CNC</b><small>Wood, aluminum and circuit boards</small><i>See it in 3D</i></button>
       <a class="tile" href="#amd" style="--c:var(--teal)"><svg class="ic"><use href="#i-ai"/></svg><b>Local AI</b><small>Models running at home</small><i>Why it runs on AMD</i></a>
       <div class="tile soon" style="--c:var(--sun)"><svg class="ic"><use href="#i-rig"/></svg><b>Motion, VR and AR</b><small>Building AR since 2009 and VR since the DK1. A D-BOX rig and many headsets</small><i>In 3D soon</i></div>
-      <a class="tile" href="#m01" style="--c:var(--blue)"><svg class="ic"><use href="#i-film"/></svg><b>Film and animation</b><small>Blender, drones and 3D video</small><i>Meet M-01 in 3D</i></a>
+      <a class="tile" href="#m02" style="--c:var(--blue)"><svg class="ic"><use href="#i-film"/></svg><b>Film and animation</b><small>Blender, drones and 3D video</small><i>Meet M-02 in 3D</i></a>
       <button type="button" class="tile" data-go="eox" aria-pressed="false" style="--c:#8dd435"><svg class="ic"><use href="#i-stitch"/></svg><b>Embroidery</b><small>15 needles, on hats, tees and jackets</small><i>See it in 3D</i></button>
     </div>
     <div class="labv" id="machines">
@@ -401,7 +274,7 @@ button.tile:focus-visible,a.tile:focus-visible{outline:3px solid var(--c);outlin
     <h2>Full color, straight off the printer</h2>
     <p class="lede">A photo becomes a 3D model, and our CJ270 prints it in full color. No hand painting. Drag to spin.</p>
     <div class="c3">
-      <div class="stand"><model-viewer id="c3mv" src="m01-anim90k.glb" alt="M-01 robot as a full-color 3D model on a display stand" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="30deg 80deg auto"></model-viewer></div>
+      <div class="stand"><img src="robot-m01.webp" alt="M-01, a friendly white and teal robot, as a full-color figure on a display stand" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px"></div>
       <ul>
         <li><b>📸 Photo to model</b><small>Any picture or logo becomes a printable 3D shape</small></li>
         <li><b>🎨 Painted by the printer</b><small>Millions of colors, printed in one go</small></li>
@@ -423,7 +296,7 @@ button.tile:focus-visible,a.tile:focus-visible{outline:3px solid var(--c);outlin
         <li><button type="button" class="pick" data-s="eox"><img src="lab-eox.webp" alt="" width="320" height="180" loading="lazy"><b>Stitch on top</b><small>15-needle embroidery for raised detail</small><i>See the machine in 3D</i></button></li>
       </ul><p class="stcap" id="stcap" aria-live="polite"></p><p class="wear">On anything wearable: tees, hoodies, hats, denim and leather jackets.</p></div>
     </div>
-    <div class="bot1"><img src="m01-poster.webp" alt="">M-01 looks after the front desk. Real people do the making. The PooLin EOX has arrived and is next to be set up. This is a 3D model of it.</div>
+    <div class="bot1"><img src="robot-m02.webp" alt="">M-02 looks after the front desk. Real people do the making. The PooLin EOX has arrived and is next to be set up. This is a 3D model of it.</div>
   </div>
 </section>
 
@@ -443,7 +316,7 @@ button.tile:focus-visible,a.tile:focus-visible{outline:3px solid var(--c);outlin
 #crew{background:var(--plum)}
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
 .crew .box3{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#131022}
-.crew .box3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.crew .box3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8% 4% 0;transition:opacity .5s}
 .crew model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
 .crew figcaption{margin-top:12px}
 .crew b{font-size:22px;font-stretch:112%}
@@ -457,11 +330,9 @@ footer .buf b{font-weight:600}
 <section class="band" id="crew">
   <div class="wrap">
     <h2>The crew is growing</h2>
-    <p class="lede">M-02 is out of the machine. Two more are waiting.</p>
     <div class="crew">
-      <figure><div class="box3" id="viewer2"><img src="m02.jpg" loading="lazy" alt="M-02, a robot bust with a pale alien face under a glass helmet"></div><figcaption><b>M-02</b><small>In 3D now. Drag to turn him.</small></figcaption></figure>
-      <figure><div class="box3"><img src="crew3-d.jpg" loading="lazy" alt="Concept of a slim chrome robot with a ribbed chest"></div><figcaption><b>M-03</b><small>Next in line.</small></figcaption></figure>
-      <figure><div class="box3"><img src="crew4-d.jpg" loading="lazy" alt="Concept of a heavy armored chrome robot"></div><figcaption><b>M-04</b><small>After that.</small></figcaption></figure>
+      <figure><div class="box3"><img src="robot-m01.webp" loading="lazy" alt="M-01, a friendly white and teal robot with big round glasses"></div><figcaption><b>M-01</b></figcaption></figure>
+      <figure><div class="box3"><img src="robot-m02.webp" loading="lazy" alt="M-02, a friendly white and green robot in a leather apron"></div><figcaption><b>M-02</b></figcaption></figure>
     </div>
   </div>
 </section>
@@ -470,7 +341,6 @@ footer .buf b{font-weight:600}
   <span class="buf"><b>Made in Buffalo.</b> Local AI farm cooled by a cross-breeze of Buffalo winter wind: one window in, one window out. Zero water.</span>
   <span class="buf">For our famously short Buffalo summers: solar's here, wind is next.</span>
   <span>© 2026 john3D. Made at home with Hi3D, Blender and Claude.</span>
-  <span>Motion capture data from mocap.cs.cmu.edu. That database was created with funding from NSF EIA-0196217.</span>
   <span>By introduction only.</span>
 </div></footer>
 
@@ -507,337 +377,6 @@ footer .buf b{font-weight:600}
   .cue{height:68px;font-size:22px;padding:0 22px 0 30px}.cue .ic{width:28px;height:28px}
 }
 </style>
-<script>
-{
-  const SRC = { wide: 'hero.mp4', tall: 'hero-v.mp4', ultra: 'hero-uw.mp4', m01: 'm01-anim90k.glb', m02: 'm02-web.glb' };
-  const MV = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cue = document.getElementById('cue'), cueOff = () => cue.classList.toggle('gone', scrollY > 60);
-  addEventListener('scroll', cueOff, { passive: true }); cueOff();
-
-  // hero film: three cuts of the same ten seconds (16:9, 4:5 for upright screens, 32:9 for very wide ones).
-  // Each is fetched whole and played from memory. Every cut begins on the frame its still picture shows, so the swap is invisible.
-  const stage = document.querySelector('.stage'), still = stage.querySelector('img'), vid = document.getElementById('heroVid');
-  const filmBtn = document.getElementById('filmBtn');
-  const tall = matchMedia('(max-aspect-ratio: 1/1)'), ultra = matchMedia('(min-aspect-ratio: 2/1)');
-  const got = {};
-  let filmCard = () => {};   // set further down: keeps the last card of the making-of strip on the same cut as this film
-  const fetched = async (url) => {
-    if (got[url] === undefined) {
-      try {
-        const r = await fetch(url);
-        const b = r.ok ? await r.blob() : null;
-        got[url] = b && b.size > 20000 ? URL.createObjectURL(b) : null;
-      } catch (e) { got[url] = null; }
-    }
-    return got[url];
-  };
-  const onTap = (fn) => {   // runs fn once, on the next tap, click or key press anywhere
-    const kinds = ['touchend', 'click', 'keydown'];
-    const go = () => { kinds.forEach(k => removeEventListener(k, go)); fn(); };
-    kinds.forEach(k => addEventListener(k, go));
-  };
-  let showing = '', busy = false, again = false, wanted = !calm;   // with reduced motion on, the film waits for its button
-  vid.addEventListener('playing', () => vid.classList.add('on'));   // shown the moment it really plays, whoever started it
-  const dress = () => {
-    const paused = vid.paused || !showing;
-    filmBtn.hidden = false;
-    filmBtn.setAttribute('aria-label', paused ? 'Play the film' : 'Pause the film');
-    filmBtn.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
-    filmBtn.querySelector('span').textContent = paused && !showing ? 'Play film' : '';
-  };
-  const film = async () => {
-    if (!wanted) return dress();
-    if (busy) { again = true; return; }
-    busy = true;
-    try {
-      for (const url of (tall.matches ? [SRC.tall, SRC.wide] : ultra.matches ? [SRC.ultra, SRC.wide] : [SRC.wide, SRC.tall])) {
-        const blob = await fetched(url);
-        if (!blob) continue;
-        if (showing !== url) {
-          const wide32 = url === SRC.ultra;
-          if (wide32) await new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'hero-uw.jpg'; });
-          vid.classList.remove('on');
-          if (wide32 !== stage.classList.contains('uw')) { still.src = wide32 ? 'hero-uw.jpg' : 'hero.jpg'; stage.classList.toggle('uw', wide32); }
-          vid.src = blob;
-          showing = url;
-          filmCard();
-        }
-        try { await vid.play(); }
-        catch (e) { if (e && e.name === 'NotAllowedError') onTap(film); }   // autoplay held back: it starts on the first tap
-        break;
-      }
-    } finally {
-      busy = false;
-      dress();
-      if (again) { again = false; film(); }
-    }
-  };
-  filmBtn.addEventListener('click', () => {
-    if (vid.paused || !showing) { wanted = true; film(); } else { wanted = false; vid.pause(); dress(); }
-  });
-  film();
-  tall.addEventListener('change', film);
-  ultra.addEventListener('change', film);
-  // the film rests while it is scrolled out of sight
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => {
-      if (!es[es.length - 1].isIntersecting) vid.pause();
-      else if (wanted && showing && vid.paused) vid.play().catch(() => {});
-    }).observe(stage);
-  }
-
-  // the 3D library is only fetched when a 3D view is about to scroll into sight
-  const viewer = document.getElementById('viewer'), hint = document.querySelector('#hint span');
-  const noGL = (() => { try { const c = document.createElement('canvas'); return !(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return true; } })();
-  const sorry = () => { hint.textContent = 'The 3D view could not load here'; };
-  let libAsked = false;
-  const lib = () => {
-    if (libAsked) return;
-    libAsked = true;
-    const s = document.createElement('script');
-    s.type = 'module';
-    s.src = MV;
-    s.onerror = sorry;
-    document.head.appendChild(s);
-  };
-  const near = (el, fn) => {
-    if (!('IntersectionObserver' in window)) return fn();
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '500px' });
-    io.observe(el);
-  };
-  const make = (attrs) => {
-    const mv = document.createElement('model-viewer');
-    for (const [k, v] of Object.entries(attrs)) mv.setAttribute(k, v);
-    return mv;
-  };
-
-  // M-01: the robot you can move
-  const buttons = [...document.querySelectorAll('.moves button')], scrub = document.getElementById('scrub');
-  let m01 = null, ready = false, playing = null, queued = null, seen = false, greeted = false;
-  let held = false, pick = 'Wave', turning = false;   // held: stopped by hand on the line. pick: the move the line steps through
-  const cutShort = new Set();   // moves left part-way through; they must be rewound before they play again
-  const press = (name) => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.move === name)));
-  const line = (f) => {
-    scrub.value = Math.round(f * 200);
-    scrub.style.setProperty('--f', f.toFixed(4));
-    scrub.setAttribute('aria-valuetext', pick + ', ' + Math.round(f * 100) + ' percent');
-  };
-  let following = false;
-  const follow = () => {   // while a move plays, the line fills with it
-    if (following) return;
-    following = true;
-    const step = () => {
-      if (!playing || held) { following = false; return; }
-      if (m01.duration) line(Math.min(1, m01.currentTime / m01.duration));
-      requestAnimationFrame(step);
-    };
-    step();
-  };
-  const start = async (name) => {
-    if (playing === name && !held) return;
-    if (held) {   // he was stopped by hand, so he is paused: the same move starts over, another one is switched to below
-      held = false;
-      cutShort.clear();
-      if (playing === name) { m01.currentTime = 0; m01.play({ repetitions: 1 }); follow(); return; }
-      playing = null;
-    }
-    if (playing) {
-      cutShort.add(playing);
-      // a paused switch makes model-viewer rewind every clip, at the cost of one hard cut
-      if (cutShort.has(name)) { m01.pause(); cutShort.clear(); }
-    }
-    playing = name; pick = name; press(name);
-    m01.animationName = name;
-    await m01.updateComplete;                             // the clip change lands here, looping
-    if (playing === name && !held) { m01.play({ repetitions: 1 }); follow(); }   // so the single pass is asked for after it
-  };
-  const rest = async () => {
-    playing = null; held = false; press(null); cutShort.clear(); line(0);
-    m01.animationName = 'Idle';                           // paused here, so every clip rewinds
-    await m01.updateComplete;
-    if (!calm && !playing) m01.play();
-  };
-  const hold = async () => {   // the line is being dragged: he stops on the picked move, at that point in it
-    if (!ready) return;
-    greeted = true;
-    const f = scrub.value / 200;
-    scrub.style.setProperty('--f', f.toFixed(4));
-    scrub.setAttribute('aria-valuetext', pick + ', ' + Math.round(f * 100) + ' percent');
-    if (turning) return;   // a clip change is under way; it reads the line again when it lands
-    if (!held) {
-      // Stopping must leave only this one clip in play, with nothing still fading in or out beside it.
-      // A clip change made while paused does that, so the clip is changed away and back before the next picture is drawn.
-      held = true; turning = true;
-      m01.pause();
-      cutShort.clear();
-      if (m01.animationName === pick) { m01.animationName = 'Idle'; await m01.updateComplete; }
-      playing = pick; press(pick);
-      m01.animationName = pick;
-      await m01.updateComplete;
-      turning = false;
-      if (!held || playing !== pick) return;   // a move button was pressed meanwhile
-      m01.pause();
-    }
-    m01.currentTime = (scrub.value / 200) * m01.duration;
-  };
-  scrub.addEventListener('input', hold);
-  const move = (name) => {
-    greeted = true;
-    if (!ready) { queued = name; press(name); return; }
-    start(name);
-  };
-  const greet = () => {   // the first time he is properly in view, he waves
-    if (greeted || !ready || !seen || calm || playing) return;
-    greeted = true;
-    start('Wave');
-  };
-  buttons.forEach(b => b.addEventListener('click', () => move(b.dataset.move)));
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => { seen = es.some(e => e.intersectionRatio >= 0.6); greet(); }, { threshold: 0.6 }).observe(viewer);
-  }
-  near(viewer, () => {
-    if (noGL) return sorry();
-    lib();
-    m01 = make({ src: SRC.m01, alt: 'M-01 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
-      'interaction-prompt': 'none', 'shadow-intensity': '1.1', 'shadow-softness': '0.9', exposure: '1', 'environment-image': 'assets/black.png', 'tone-mapping': 'commerce',
-      'camera-target': '0m 1.12m 0m', 'camera-orbit': '-20deg 82deg 5.8m', 'min-camera-orbit': 'auto 55deg auto',
-      'max-camera-orbit': 'auto 100deg auto', 'field-of-view': '30deg', 'animation-name': 'Idle', 'animation-crossfade-duration': '350' });
-    m01.addEventListener('progress', e => {
-      const p = Math.round((e.detail.totalProgress || 0) * 100);
-      if (!ready) hint.textContent = p < 100 ? 'Loading M-01… ' + p + '%' : 'Loading M-01…';
-    });
-    m01.addEventListener('load', async () => {
-      // frame him as he stands, arms down; the file's own rest pose is arms out, which would leave him small
-      try { if (m01.updateFraming) await m01.updateFraming(); m01.jumpCameraToGoal(); } catch (e) {}
-      ready = true;
-      scrub.disabled = false;
-      document.getElementById('poster').style.opacity = 0;
-      document.getElementById('hint').hidden = true;
-      if (queued) { const q = queued; queued = null; start(q); return; }
-      if (!calm) m01.play();
-      greet();
-    });
-    m01.addEventListener('finished', () => {
-      // a move that was cut short can run out while it fades; that must not stop the one on screen
-      if (playing && m01.duration - m01.currentTime > 0.05) { m01.play({ repetitions: 1 }); return; }
-      rest();
-    });
-    m01.addEventListener('error', sorry);
-    viewer.appendChild(m01);
-  });
-
-  // M-02: a slow turntable
-  const v2 = document.getElementById('viewer2');
-  near(v2, () => {
-    if (noGL) return;
-    lib();
-    const mv = make({ src: SRC.m02, alt: 'M-02 in 3D. Drag to turn him around.', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
-      'interaction-prompt': 'none', 'shadow-intensity': '0.8', exposure: '1', 'environment-image': 'assets/black.png', 'tone-mapping': 'commerce',
-      'camera-orbit': '25deg 78deg auto', 'rotation-per-second': '16deg' });
-    if (!calm) mv.setAttribute('auto-rotate', '');
-    mv.addEventListener('load', () => { v2.querySelector('img').style.opacity = 0; });
-    v2.appendChild(mv);
-  });
-
-  // the making-of strip: its cards move one at a time, in step order, while they are in view. A tap plays one straight away.
-  const strip = document.querySelector('.strip');
-  const STILL = { [SRC.wide]: 'hero.jpg', [SRC.tall]: 'hero-v.jpg', [SRC.ultra]: 'hero-uw.jpg' };
-  const BEAT = 1800;   // how long a card with no clip holds its turn
-  const cards = [...strip.children].map((li, i) => ({ li, i, shot: li.querySelector('.shot'), v: li.querySelector('video'),
-    bar: li.querySelector('.bar'), img: li.querySelector('img'), clip: li.dataset.clip || '', dead: false }));
-  const vis = new Set();
-  let cur = null, last = -1, auto = !calm, run = 0, raf = 0, timer = 0, t0 = 0;
-  if (!auto) strip.classList.add('manual');
-  const paint = () => {
-    if (!cur) return;
-    const v = cur.v, f = v ? (v.duration ? v.currentTime / v.duration : 0) : (performance.now() - t0) / BEAT;
-    cur.bar.style.transform = 'scaleX(' + Math.min(1, f).toFixed(4) + ')';
-    raf = requestAnimationFrame(paint);
-  };
-  const halt = () => {   // whatever is playing stops and goes back to its first frame, which is its still picture
-    run++;
-    cancelAnimationFrame(raf);
-    clearTimeout(timer);
-    const c = cur;
-    cur = null;
-    if (!c) return;
-    c.li.classList.remove('now');
-    c.bar.style.transform = '';
-    if (c.v) { c.v.pause(); try { c.v.currentTime = 0; } catch (e) {} }
-  };
-  const next = () => {
-    if (cur || !auto || document.hidden) return;
-    for (let k = 1; k <= cards.length; k++) {
-      const c = cards[(last + k) % cards.length];
-      if (vis.has(c) && !c.dead) return show(c);
-    }
-  };
-  const dress5 = (c, url) => {   // the film card shows the same cut, and the same still, as the film at the top
-    if (c.img.getAttribute('src') === STILL[url] && !c.li.querySelector('source')) return;
-    c.li.querySelectorAll('source').forEach(el => el.remove());
-    c.img.src = STILL[url];
-  };
-  const source = async (c) => {
-    if (c.clip !== 'film') return fetched(c.clip);
-    let url = showing || (tall.matches ? SRC.tall : SRC.wide);
-    if (!(await fetched(url))) url = SRC.wide;
-    const blob = await fetched(url);
-    if (blob) dress5(c, url);
-    return blob;
-  };
-  const show = async (c) => {
-    halt();
-    const my = run;
-    cur = c; last = c.i; t0 = performance.now();
-    c.li.classList.add('now');
-    if (!c.v) { paint(); timer = setTimeout(() => { if (my === run) { halt(); next(); } }, BEAT); return; }
-    const src = await source(c);
-    if (my !== run) return;
-    if (!src) { c.dead = true; halt(); return next(); }
-    if (c.v.dataset.from !== src) {
-      c.v.dataset.from = src;
-      c.v.classList.remove('on');
-      c.v.src = src;
-    }
-    try { await c.v.play(); }
-    catch (e) {
-      if (my !== run) return;
-      halt();
-      if (e && e.name === 'NotAllowedError') { auto = false; strip.classList.add('manual'); }   // autoplay held back: the cards wait for a tap
-      else { c.dead = true; next(); }
-      return;
-    }
-    if (my !== run) return;
-    paint();
-    timer = setTimeout(() => { if (my === run) { halt(); next(); } }, ((c.v.duration || 10) + 2) * 1000);   // in case the end is never announced
-  };
-  filmCard = () => {
-    const c = cards.find(k => k.clip === 'film');
-    if (c && showing && cur !== c) { dress5(c, showing); if (c.v.dataset.from && c.v.dataset.from !== got[showing]) c.v.classList.remove('on'); }
-  };
-  cards.forEach(c => {
-    if (!c.v) return;
-    c.v.addEventListener('playing', () => c.v.classList.add('on'));
-    c.v.addEventListener('ended', () => { if (cur === c) { halt(); next(); } });
-    c.shot.addEventListener('click', () => show(c));
-    c.shot.addEventListener('pointerenter', e => { if (auto && e.pointerType === 'mouse' && cur !== c) show(c); });
-  });
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => {
-      for (const e of es) {
-        const c = cards.find(k => k.shot === e.target);
-        if (e.intersectionRatio >= 0.6) vis.add(c); else vis.delete(c);
-      }
-      if (cur && !vis.has(cur)) halt();
-      next();
-    }, { threshold: [0.6] });
-    cards.forEach(c => io.observe(c.shot));
-  }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else next(); });
-  near(strip, () => cards.forEach(c => { if (c.v && c.clip !== 'film') fetched(c.clip); }));
-}
-</script>
 <script>
 (()=>{const S={printers:['printers-web.glb','Filament printers|Bambu H3C: on its stand, with air purifier and three AMS 2 Pro|Bambu P1S: with three AMS|Also: A1 Combo and the tall FLSun S1 Pro|Materials: engineering filaments on the enclosed printers, the most types on the H3C|Filament library: engineering, flexible, dissolvable support, lightweight and self-foaming',1,[["Bambu air purifier","https://us.store.bambulab.com/products/bambu-lab-e1-air-purifier"],["Bambu Lab H3C","https://us.store.bambulab.com/products/h3c"],["Bambu Station stand","https://us.store.bambulab.com/products/bambu-station"],["AMS 2 Pro","https://us.store.bambulab.com/products/ams-2-pro"],["Bambu Lab P1S","https://us.store.bambulab.com/products/p1s"],["AMS","https://us.store.bambulab.com/products/ams-multicolor-printing"],["Bambu Lab A1 Combo","https://us.store.bambulab.com/products/a1"],["FLSun S1 Pro","https://us.store.flsun3d.com/products/flsun-s1-pro"]],[3.06,1.62,1.68],[[-0.076,0.685,0.065,6.87],[-0.085,0.699,0.055,5.98]]],resin:['resin-web.glb','Resin printers|Single-color resin: Elegoo Saturn 2 and Saturn 4 Ultra, the newer one tilts to peel each layer|Resin library: clear, opaque, colored and engineering resins|Full color: Flashforge CJ270 jets colored resin, 10 million+ colors',1,[["Elegoo Saturn 2","https://us.elegoo.com/products/elegoo-saturn-2-8k-10-inches-mono-lcd-3d-printer"],["Elegoo Saturn 4 Ultra","https://us.elegoo.com/pages/elegoo-saturn-4-ultra"],["Flashforge CJ270","https://www.flashforge.com/pages/cj270-full-color-3d-printer"]],[1.6,0.57,0.94],[[-0.208,0.196,0.244,2.78],[-0.196,0.286,0.206,2.5]]],uv:['uv-web.glb','UV color printing|eufyMake E1: 1440 dpi, texture raised up to 5 mm|Big bed: A3 flatbed, prints up to 13 × 16.5 in|Roll-to-film: sticker film on a roll, 12 in wide, up to 33 ft|Laminator: finishes the stickers|Also: mini flatbed and rotary',1,[["eufyMake E1","https://www.eufymake.com/eufymake-uv-printer-e1"],["E1 roll-to-film","https://www.eufymake.com/products/eufymake-e1-roll-to-film-attachment"],["E1 laminator","https://www.eufymake.com/products/eufymake-uv-dtf-laminating-machine"],["E1 rotary","https://www.eufymake.com/products/eufymake-e1-uv-rotary-printing-attachment"],["E1 mini flatbed","https://www.eufymake.com/products/mini-flatbed-replacement-for-eufymake-e1"],["E1 A3 flatbed","https://www.eufymake.com/products/standard-flatbed-replacement-for-eufymake-e1"]],[1.72,0.41,1.4],[[-0.048,-0.046,0.434,3.2],[0.042,0.027,0.438,2.81]]],lasers:['lasers-web.glb','Three kinds of laser|Fiber: metal|Diode: everyday materials|CO2: large pieces and clear acrylic, no marking spray|Machines: xTool P2S, F1 Ultra, M1 Ultra|Each one has: its own air purifier, RA2 rotary and fire safety set|Next to them: screen printer and heat press, for shirts and bags',1,[["xTool P2S","https://www.xtool.com/products/xtool-p2-55w-co2-laser-cutter"],["P2S feeder","https://www.xtool.com/products/automatic-conveyor-feeder-for-xtool-p2"],["SafetyPro AP2 purifier","https://www.xtool.com/products/xtool-safetypro-ap2"],["Fire safety set","https://www.xtool.com/products/fire-safety-set"],["RA2 Pro rotary","https://www.xtool.com/products/xtool-ra2-pro"],["xTool F1 Ultra","https://www.xtool.com/products/xtool-f1-ultra-20w-fiber-diode-dual-laser-engraver"],["F1 Ultra conveyor","https://www.xtool.com/products/xtool-auto-streamline-conveyor"],["xTool M1 Ultra","https://support.xtool.com/product/35"],["Screen printer","https://www.xtool.com/products/xtool-screen-printer-1st-screen-printing-solution-with-laser"],["Heat press","https://www.xtool.com/products/xtool-heat-press"],["Smart Air Assist pump","https://www.xtool.com/products/xtool-s1-smart-air-assist"]],[3.74,0.71,2.72],[[-0.225,0.169,0.25,7.2],[-0.231,0.324,0.172,6.1]]],cnc:['cnc-web.glb','Two CNC machines|Makera Carvera: auto tool changer, 36 x 24 x 14 cm, circuit boards|Shapeoko 5 Pro: 4 ft wide and any length, cut 2 ft at a time, up to 4 in deep|Wood: exotic hardwoods, thick oak, practice boards|Metal: aluminum blocks, thin to thick|Tooling: deep stock of bits and collets',1,[["Makera Carvera","https://www.makera.com/products/carvera"],["Shapeoko 5 Pro","https://shop.carbide3d.com/products/shapeoko5"],["VFD spindle kit","https://shop.carbide3d.com/products/vfd-spindle-kit"],["Jog pendant","https://shop.carbide3d.com/products/jog-pendant"]],[3.3,1.45,1.59],[[-0.197,0.574,0.065,7],[-0.183,0.658,0.03,6.41]]],eox:['eox-web.glb','15-needle embroidery|PooLin EOX: 1.59 m tall on its stand|Colors: 15 threads loaded at once',0,[],[0.78,1.59,0.81]]};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cn=navigator.connection||{},lite=!!cn.saveData||/2g|3g/.test(cn.effectiveType||''),DW=5200,warm={};
