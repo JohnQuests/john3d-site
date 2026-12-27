@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://john3d.com/">
 <meta property="og:title" content="john3D: magician of technology">
 <meta property="og:description" content="3D, AI and motion from a home lab. Every machine in 3D, with a friendly robot guide.">
-<meta property="og:image" content="https://john3d.com/og-robots.jpg">
+<meta property="og:image" content="https://john3d.com/og-crew.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +64,7 @@ img{display:block;max-width:100%}
 .ctl{grid-area:ctl;align-self:start}
 .viewer{grid-area:viewer;position:relative;aspect-ratio:4/5;max-height:min(82svh,780px);width:100%;border-radius:28px;background:radial-gradient(62% 52% at 50% 60%,#213a49,#0b1116 74%);overflow:hidden}
 .viewer>img{position:absolute;inset:6% 0 4% 0;width:100%;height:90%;object-fit:contain;transition:opacity .5s}
+.bot3 .dragtip{left:auto;right:10px;bottom:10px;transform:none;padding:6px 9px}.bot3 .dragtip span{display:none}model-viewer.bot3 img[slot=poster]{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0;pointer-events:none}
 .viewer model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
 .hint{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);background:#0b1116cc;padding:7px 13px 7px 10px;border-radius:999px;pointer-events:none}
 .hint .ic{width:18px;height:18px;color:var(--core)}
@@ -105,7 +106,7 @@ img{display:block;max-width:100%}
       <p class="lede">He knows his way around the shop.</p>
     </div>
     <div class="viewer" id="viewer">
-      <img src="robot-m02.webp" width="760" height="1004" alt="M-02, a friendly white and green robot in a leather apron, thumbs up" id="poster">
+      <model-viewer class="bot3" data-src="robot-m02.glb" alt="M-02, a friendly white and green robot in a leather apron, thumbs up, in 3D" camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-14deg 84deg auto" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 100deg auto"><img slot="poster" src="robot-m02-3d.webp" width="880" height="1100" alt=""></model-viewer>
     </div>
     <div class="ctl"><a class="toshop" href="#lab">See the machines</a></div>
   </div>
@@ -257,7 +258,7 @@ button.tile:focus-visible,a.tile:focus-visible{outline:3px solid var(--c);outlin
   /* Every 3D view gets a small moving hand that says drag to rotate. It goes away for good once the visitor has turned any model. */
   var learned=false,TIPSVG='<svg viewBox="0 0 60 30" aria-hidden="true"><path class="ch cl" d="M10 9l-6 6 6 6"/><path class="ch cr" d="M50 9l6 6-6 6"/><g class="hd"><path d="M27.5 16V7a2 2 0 0 1 4 0v6"/><path d="M31.5 12.6a2 2 0 0 1 4 0V15"/><path d="M35.5 14.2a2 2 0 0 1 4 0V20c0 4.6-3 8-7.6 8h-1.1c-2.6 0-4.4-1-5.9-3l-4.2-5.7a1.9 1.9 0 0 1 3-2.4l2.3 2.6"/></g></svg><span>Drag to rotate</span>';
   function tip(mv){
-    if(mv.__tip||learned)return;
+    if(mv.__tip||learned||mv.hasAttribute('data-quiet'))return;
     var d=document.createElement('div');d.className='dragtip'+(mv.clientWidth<260?' mini':'');d.setAttribute('aria-hidden','true');d.innerHTML=TIPSVG;mv.appendChild(d);mv.__tip=d;
     mv.addEventListener('camera-change',function(e){
       if(learned||!e.detail||e.detail.source!=='user-interaction')return;
@@ -274,7 +275,7 @@ button.tile:focus-visible,a.tile:focus-visible{outline:3px solid var(--c);outlin
     <h2>Full color, straight off the printer</h2>
     <p class="lede">A photo becomes a 3D model, and our CJ270 prints it in full color. No hand painting. Drag to spin.</p>
     <div class="c3">
-      <div class="stand"><img src="robot-m01.webp" alt="M-01, a friendly white and teal robot, as a full-color figure on a display stand" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px"></div>
+      <div class="stand"><model-viewer class="bot3" data-src="robot-m01.glb" data-quiet alt="M-01, a friendly white and teal robot with big round glasses, a pointer and a tablet, in 3D" camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-14deg 84deg auto" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 100deg auto"><img slot="poster" src="robot-m01-3d.webp" width="900" height="900" alt=""></model-viewer></div>
       <ul>
         <li><b>📸 Photo to model</b><small>Any picture or logo becomes a printable 3D shape</small></li>
         <li><b>🎨 Painted by the printer</b><small>Millions of colors, printed in one go</small></li>
@@ -331,9 +332,9 @@ footer .buf b{font-weight:600}
   <div class="wrap">
     <h2>The crew is growing</h2>
     <div class="crew">
-      <figure><div class="box3" style="--g:#4a1d1a"><img src="robot-m03.webp" width="622" height="962" loading="lazy" alt="M-03, a friendly white and red robot with a red beret, a big paintbrush and a paint palette"></div><figcaption><b>M-03</b></figcaption></figure>
-      <figure><div class="box3" style="--g:#33205a"><img src="robot-m04.webp" width="630" height="806" loading="lazy" alt="M-04, a friendly white and violet robot whose belly is a spool of thread, winking, with a needle and a big button"></div><figcaption><b>M-04</b></figcaption></figure>
-      <figure><div class="box3" style="--g:#4a3a12"><img src="robot-m05.webp" width="650" height="1040" loading="lazy" alt="M-05, a friendly white and yellow robot with a sun hat, a camera, a telescope and a small drone on the shoulder"></div><figcaption><b>M-05</b></figcaption></figure>
+      <figure><div class="box3" style="--g:#4a1d1a"><model-viewer class="bot3" data-src="robot-m03.glb" alt="M-03, a friendly white and red robot with a red beret, a big paintbrush and a paint palette, in 3D" camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-14deg 84deg auto" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 100deg auto"><img slot="poster" src="robot-m03-3d.webp" width="900" height="900" alt=""></model-viewer></div><figcaption><b>M-03</b></figcaption></figure>
+      <figure><div class="box3" style="--g:#33205a"><model-viewer class="bot3" data-src="robot-m04.glb" data-quiet alt="M-04, a friendly white and violet robot whose belly is a spool of thread, winking, with a needle and a big button, in 3D" camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-14deg 84deg auto" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 100deg auto"><img slot="poster" src="robot-m04-3d.webp" width="900" height="900" alt=""></model-viewer></div><figcaption><b>M-04</b></figcaption></figure>
+      <figure><div class="box3" style="--g:#4a3a12"><model-viewer class="bot3" data-src="robot-m05.glb" data-quiet alt="M-05, a friendly white and yellow robot with a sun hat, a camera, a telescope and a small drone on the shoulder, in 3D" camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="assets/black.png" tone-mapping="commerce" camera-orbit="-14deg 84deg auto" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 100deg auto"><img slot="poster" src="robot-m05-3d.webp" width="900" height="900" alt=""></model-viewer></div><figcaption><b>M-05</b></figcaption></figure>
     </div>
   </div>
 </section>
@@ -344,6 +345,7 @@ footer .buf b{font-weight:600}
   <span>© 2026 john3D. Made at home with Hi3D, Blender and Claude.</span>
   <span>By introduction only.</span>
 </div></footer>
+<script defer src="bots.js"></script>
 
 <style id="big">
 /* Big desks (a 49-inch screen, a 4K monitor): everything steps up a size so the page is not an island. Loaded last so it wins. */
