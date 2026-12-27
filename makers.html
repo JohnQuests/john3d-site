@@ -315,8 +315,8 @@ button.tile:focus-visible,a.tile:focus-visible{outline:3px solid var(--c);outlin
 <style>
 #crew{background:var(--plum)}
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.crew .box3{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#131022}
-.crew .box3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8% 4% 0;transition:opacity .5s}
+.crew .box3{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:radial-gradient(62% 56% at 50% 62%,var(--g,#241c40),#131022 80%)}
+.crew .box3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6% 4% 4%;transition:opacity .5s}
 .crew model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
 .crew figcaption{margin-top:12px}
 .crew b{font-size:22px;font-stretch:112%}
@@ -331,8 +331,9 @@ footer .buf b{font-weight:600}
   <div class="wrap">
     <h2>The crew is growing</h2>
     <div class="crew">
-      <figure><div class="box3"><img src="robot-m01.webp" loading="lazy" alt="M-01, a friendly white and teal robot with big round glasses"></div><figcaption><b>M-01</b></figcaption></figure>
-      <figure><div class="box3"><img src="robot-m02.webp" loading="lazy" alt="M-02, a friendly white and green robot in a leather apron"></div><figcaption><b>M-02</b></figcaption></figure>
+      <figure><div class="box3" style="--g:#4a1d1a"><img src="robot-m03.webp" width="622" height="962" loading="lazy" alt="M-03, a friendly white and red robot with a red beret, a big paintbrush and a paint palette"></div><figcaption><b>M-03</b></figcaption></figure>
+      <figure><div class="box3" style="--g:#33205a"><img src="robot-m04.webp" width="630" height="806" loading="lazy" alt="M-04, a friendly white and violet robot whose belly is a spool of thread, winking, with a needle and a big button"></div><figcaption><b>M-04</b></figcaption></figure>
+      <figure><div class="box3" style="--g:#4a3a12"><img src="robot-m05.webp" width="650" height="1040" loading="lazy" alt="M-05, a friendly white and yellow robot with a sun hat, a camera, a telescope and a small drone on the shoulder"></div><figcaption><b>M-05</b></figcaption></figure>
     </div>
   </div>
 </section>
