@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src 'self' blob: data:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>Closed</title><link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b151a;color:#f3f8fa;font:500 18px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0}main{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center}
+main .lock{width:92px;height:92px;color:#2fd3b4}main h1{margin:0;font-size:27px;line-height:1.15}main p{margin:0;color:#a9bfca;max-width:21em}
+main button{font:inherit;font-weight:700;border:0;border-radius:18px;min-height:58px;padding:0 26px;background:#ffc83d;color:#15110a;cursor:pointer}main button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main code{display:block;width:min(100%,22em);font:600 15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#12222a;border-radius:14px;padding:14px;word-break:break-all;user-select:all;-webkit-user-select:all}
+main .ld0{width:220px;height:8px;border-radius:4px;background:#1b303a;overflow:hidden}main .ld0 i{display:block;height:100%;width:var(--l,3%);background:#2fd3b4;transition:width .2s}main[hidden],main [hidden]{display:none!important}
+</style></head><body><div id="app"></div>
+<main id="m"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.200v2.200"/></svg>
+<h1 id="h">This room is closed</h1><p id="t">It is not open for visitors yet.</p><div class="ld0" id="b" hidden><i></i></div><code id="c" hidden></code><button id="go">Is this your device?</button></main>
+<script>
+{const $=i=>document.getElementById(i),S=crypto.subtle,b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+// the device's own key pair. The secret half can be used here but never read or copied.
+const db=()=>new Promise((a,b)=>{const r=indexedDB.open('room',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+const idb=async(m,f)=>{const d=await db();return new Promise((a,b)=>{const t=d.transaction('k',m),r=f(t.objectStore('k'));t.oncomplete=()=>a(r.result);t.onerror=()=>b(t.error)})};
+const mine=()=>idb('readonly',s=>s.get('me')).catch(()=>null);
+const make=async()=>{const k=await S.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']),p=await S.exportKey('raw',k.publicKey);const v={priv:k.privateKey,pub:b64(p)};await idb('readwrite',s=>s.put(v,'me'));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}return v};
+const idOf=async p=>b64((await S.digest('SHA-256',un(p))).slice(0,12));
+async function contentKey(me,K){const id=await idOf(me.pub),e=K.list.find(x=>x.id===id);if(!e)return null;const eph=await S.importKey('raw',un(e.e),{name:'ECDH',namedCurve:'P-256'},false,[]),sh=await S.deriveBits({name:'ECDH',public:eph},me.priv,256),h=await S.importKey('raw',sh,'HKDF',false,['deriveKey']),w=await S.deriveKey({name:'HKDF',hash:'SHA-256',salt:un(e.s),info:new TextEncoder().encode('room '+K.v)},h,{name:'AES-GCM',length:256},false,['decrypt']);const raw=await S.decrypt({name:'AES-GCM',iv:un(e.iv)},w,un(e.ct));return S.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
+async function file(key,f,v,on){const r=await fetch(f.f+'?v='+v,{cache:'force-cache'});if(!r.ok)throw new Error('file '+r.status);const a=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await a.read();if(done)break;p.push(value);n+=value.length;on&&on(n/f.n*f.s)}const o=new Uint8Array(n);let i=0;for(const c of p){o.set(c,i);i+=c.length}const d=await S.decrypt({name:'AES-GCM',iv:o.subarray(0,12),additionalData:new TextEncoder().encode(f.f+v)},key,o.subarray(12));return f.z?new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():d}
+async function open(){const me=await mine();if(!me)return false;const K=await(await fetch('keys.json',{cache:'no-store'})).json(),key=await contentKey(me,K).catch(()=>null);if(!key)return false;
+ $('h').textContent='Welcome';$('t').textContent='Waking up the robot';$('go').hidden=$('c').hidden=true;$('b').hidden=false;document.title='Class';
+ const got={},tot=Object.values(K.files).reduce((a,f)=>a+f.s,0),pr=(k,n)=>{got[k]=n;$('b').firstElementChild.style.setProperty('--l',Math.round(3+97*Object.values(got).reduce((a,b)=>a+b,0)/tot)+'%')};
+ const js=await file(key,K.files.app,K.v,n=>pr('app',n));await new Promise((a,b)=>{const s=document.createElement('script');s.src=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));s.onload=a;s.onerror=()=>b(new Error('script'));document.head.append(s)});
+ $('m').hidden=true;window.L=await startLesson($('app'),(k,on)=>file(key,K.files[k],K.v,on),{});return true}
+const code=async()=>{const me=await mine()||await make();$('h').textContent='This device’s code';$('t').textContent='Send it to Claude. It is a lock, not a key: it opens nothing by itself.';$('c').textContent='M01.'+me.pub;$('c').hidden=false;const g=$('go');g.textContent='Copy the code';g.onclick=async()=>{try{await navigator.clipboard.writeText($('c').textContent);g.textContent='Copied'}catch(e){getSelection().selectAllChildren($('c'));g.textContent='Press and hold to copy'}}};
+$('go').onclick=()=>code().catch(e=>{$('t').textContent='This browser cannot keep a key. Open the page in Safari.'});
+if(!S||!window.indexedDB||!window.DecompressionStream){$('t').textContent='This browser is too old for this room.'}else open().then(async ok=>{if(!ok&&await mine())code()}).catch(e=>{$('h').textContent='The room did not open';$('t').textContent='Check your connection, then open this page again.';$('b').hidden=true;window.ROOMERR=String(e&&e.stack||e);console.error(e)});}
+</script></body></html>
