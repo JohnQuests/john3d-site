@@ -35,6 +35,7 @@ footer{border-top:1px solid var(--line);margin:0 var(--pad);padding:18px 0 34px;
 </head>
 <body>
 <div class="topbar"><a href="teachers.html" aria-label="Back to the teachers page">‹ Teachers</a><h1>One star, six machines</h1></div>
+<script>(()=>{let c=/[?&]from=class/.test(location.search);try{if(c)sessionStorage.setItem('fc','1');c=c||sessionStorage.getItem('fc')==='1'}catch(e){}if(c){const a=document.querySelector('.topbar a');a.href='class/';a.textContent='‹ Classroom';a.setAttribute('aria-label','Back to the classroom')}})()</script>
 <nav id="pick" aria-label="Machines"></nav>
 <main><div><div id="stage"><canvas id="cv" aria-label="A machine making a star in 3D. Drag to turn it."></canvas><div id="mname"></div></div>
 <div class="ctl"><button id="again" aria-label="Play it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 3.5v5h5"/></svg></button><label class="sl"><span><span>Start</span><span>Drag to make it</span><span>Done</span></span><input id="bar" type="range" min="0" max="1000" value="0" aria-label="How far the star is made"></label></div></div>
