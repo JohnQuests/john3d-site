@@ -20,7 +20,7 @@ class Face{
     const an='star heart spiral bars dots batt round open'.includes(this.k)||this.m==='open'?Math.round(t/33):0,o=Math.max(.06,sq*(this.k==='oval'||this.k==='round'?bl:1));
     const sig=[this.k,this.m,this.b,this.x,this.lx.toFixed(2),this.ly.toFixed(2),o.toFixed(2),an].join();if(sig===this.sig)return;this.sig=sig;this.draw(t,o)}
   draw(t,o){const c=this.c,cv=this.cv,g=this.g;if(!g)return;const e=(t-(this.k0||0))/1000,k=this.k,dx=this.lx*(g.nm?11:15),dy=this.ly*(g.nm?9:12);
-    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.translate(cv.width/2,cv.height/2);c.rotate(g.a);c.scale(this.u*this.d,this.u*this.d);
+    c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,cv.width,cv.height);c.translate(cv.width/2,cv.height/2);c.rotate(g.a);c.scale(this.u*this.d,this.u*this.d);
     c.lineCap=c.lineJoin='round';c.fillStyle=c.strokeStyle='#ffe277';c.shadowColor='rgba(255,164,38,.85)';c.shadowBlur=15*this.u*this.d;
     const eye=(x,s)=>{c.save();c.translate(x+dx,dy);
       if(k==='oval'){c.beginPath();c.ellipse(0,0,28-(1-o)*-4,42*o,0,0,7);if(this.b>0){c.save();c.beginPath();c.moveTo(-60,s*-10-24);c.lineTo(60,s*10-24);c.lineTo(60,70);c.lineTo(-60,70);c.closePath();c.clip();c.beginPath();c.ellipse(0,0,29,40*o,0,0,7);c.fill();c.restore()}else c.fill()}
