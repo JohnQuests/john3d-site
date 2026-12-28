@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>john3D · Picture lessons</title>
+<meta name="description" content="One star, six machines. Drag the bar and watch each machine make it. Free for any classroom.">
+<link rel="canonical" href="https://john3d.com/lessons.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e1216">
+<meta property="og:type" content="website"><meta property="og:url" content="https://john3d.com/lessons.html"><meta property="og:title" content="john3D · Picture lessons"><meta property="og:description" content="One star, six machines. Drag the bar and watch each machine make it. Free for any classroom."><meta property="og:image" content="https://john3d.com/og-crew.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1216;--ink:#eef3f6;--mute:#a9b7c1;--line:#ffffff24;--teal:#22d6b4;--pad:clamp(14px,3.4vw,36px)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Saira",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}h1,h2,p,ul{margin:0;padding:0}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.topbar{display:flex;align-items:center;gap:14px;padding:12px var(--pad);border-bottom:1px solid var(--line)}.topbar a{text-decoration:none;font-weight:700;font-stretch:118%;font-size:20px;color:inherit;padding:4px 0}.topbar h1{font-size:15px;font-weight:500;color:var(--mute)}
+#pick{display:flex;gap:8px;overflow-x:auto;padding:12px var(--pad);scrollbar-width:none}#pick::-webkit-scrollbar{display:none}#pick button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600;white-space:nowrap}#pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0b1014}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:clamp(14px,2.4vw,32px);padding:4px var(--pad) 24px;max-width:1700px;margin:0 auto}
+#stage{position:relative;border-radius:26px;overflow:hidden;background:#1a2630;height:clamp(300px,calc(100svh - 250px),860px)}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#mname{position:absolute;left:22px;bottom:16px;font-size:clamp(22px,2.4vw,34px);font-weight:750;font-stretch:116%;line-height:1.1;color:var(--c);pointer-events:none}
+.ctl{display:flex;align-items:center;gap:14px;padding:14px 4px 0}#again{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center}#again svg{width:24px;height:24px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sl{flex:1}.sl span{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+#bar{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;touch-action:pan-y;cursor:grab;display:block}#bar::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c,#22d6b4) var(--p,0%),#33424d var(--p,0%))}#bar::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c,#22d6b4) var(--p,0%),#33424d var(--p,0%))}#bar::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0009}#bar::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:0}
+#card{display:flex;flex-direction:column;justify-content:center;gap:22px}.tag{color:var(--c);font-weight:700;font-size:20px}#txt h2{font-size:clamp(27px,2.7vw,42px);line-height:1.08;font-weight:760;font-stretch:112%;margin:4px 0 12px;text-wrap:balance}#txt>p:not(.tag){font-size:clamp(18px,1.4vw,22px);color:#d5dfe6;max-width:40ch}
+#txt ul{list-style:none;display:grid;gap:14px;margin-top:20px}#txt li{display:flex;gap:12px;align-items:flex-start}#txt li svg{flex:none;width:28px;height:28px;color:var(--c);margin-top:3px}#txt li b{display:block}#txt li span{color:#d5dfe6}#txt li b{color:#fff}
+#next{align-self:flex-start;min-height:52px;padding:0 24px;border-radius:26px;border:0;background:var(--c);color:#0b1014;font-weight:750;font-size:19px}
+.opts{display:grid;gap:10px;margin:6px 0 14px}.opts button{min-height:54px;padding:0 18px;border-radius:16px;border:2px solid #ffffff3d;background:#18222a;text-align:left;font-weight:650;font-size:20px}.opts .yes{background:#22d6b4;border-color:#22d6b4;color:#0b1014}.opts .no{opacity:.45;text-decoration:line-through}#why{min-height:2.9em}
+#stage.what::before{content:"?";position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:clamp(90px,15vw,220px);line-height:1;font-weight:800;color:#fff;pointer-events:none}.quiz .ctl{visibility:hidden}.no3d::after{content:"This picture needs 3D graphics. The words still tell the story.";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--mute)}
+footer{border-top:1px solid var(--line);margin:0 var(--pad);padding:18px 0 34px;color:var(--mute);font-size:16px}footer b{color:var(--ink)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:14px}#stage{height:clamp(230px,43svh,420px);border-radius:20px}#pick{padding-block:10px}.ctl{padding-top:4px}#card{gap:18px}#mname{left:14px;bottom:10px}.quiz #stage{height:clamp(190px,31svh,320px)}.quiz .ctl{display:none}#txt ul{margin-top:16px}#next{align-self:stretch}}
+@media(min-width:1500px){body{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="teachers.html" aria-label="Back to the teachers page">‹ Teachers</a><h1>One star, six machines</h1></div>
+<nav id="pick" aria-label="Machines"></nav>
+<main><div><div id="stage"><canvas id="cv" aria-label="A machine making a star in 3D. Drag to turn it."></canvas><div id="mname"></div></div>
+<div class="ctl"><button id="again" aria-label="Play it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 3.5v5h5"/></svg></button><label class="sl"><span><span>Start</span><span>Drag to make it</span><span>Done</span></span><input id="bar" type="range" min="0" max="1000" value="0" aria-label="How far the star is made"></label></div></div>
+<section id="card"><div id="txt" aria-live="polite"></div><button id="next"></button></section></main>
+<footer><b>Free for any classroom.</b> No sign-up, no ads, nothing to install.</footer>
+<script src="lessons.js?v=1"></script>
+</body></html>
