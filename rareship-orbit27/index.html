@@ -163,15 +163,18 @@ h1,h2,h3,p{margin:0}svg.i{width:1em;height:1em;fill:currentColor;display:block;f
 @keyframes propbob{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @media (max-height:640px){#prop{width:60px;height:60px;margin:-30px 0 0 -30px}#prop .i{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){#prop.on{animation:none}.tint{clip-path:none!important}}
+#vplay .card:has(#ask2:not([hidden])) .tools{display:none}
+@media (max-height:640px){.ask h2{font-size:20px}#efact{display:none}#vend .btn{font-size:16px!important;padding:8px 10px}}
+@media (max-height:480px) and (min-width:560px){#next,#vend .tools{position:sticky;bottom:0;z-index:2}#vend .tools{background:#130f3c;padding:6px 0;border-radius:18px}#bub{max-width:150px}}
 </style>
 <button id="prop" type="button" aria-label="Poke the picture"></button>
 <div id="sheet" role="dialog" aria-label="My space passport" hidden></div>
 
-<script src="words.js?v=2"></script>
-<script src="icons.js?v=2"></script>
-<script src="sound.js?v=2"></script>
-<script src="robot.js?v=2"></script>
-<script src="game.js?v=2"></script>
-<script src="facts.js?v=2" async></script>
+<script src="words.js?v=3"></script>
+<script src="icons.js?v=3"></script>
+<script src="sound.js?v=3"></script>
+<script src="robot.js?v=3"></script>
+<script src="game.js?v=3"></script>
+<script src="facts.js?v=3" async></script>
 </body>
 </html>
