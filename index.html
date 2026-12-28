@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>john3D</title>
-<meta name="description" content="john3D: a home lab near Buffalo, NY. 3D, AI and making, for teachers and makers.">
+<meta name="description" content="john3D: a home lab near Buffalo, NY. 3D, AI and making, for teachers, makers and players.">
 <link rel="canonical" href="https://john3d.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0e1216">
-<meta property="og:type" content="website"><meta property="og:url" content="https://john3d.com/"><meta property="og:title" content="john3D"><meta property="og:description" content="john3D: a home lab near Buffalo, NY. 3D, AI and making, for teachers and makers."><meta property="og:image" content="https://john3d.com/og-crew.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://john3d.com/"><meta property="og:title" content="john3D"><meta property="og:description" content="john3D: a home lab near Buffalo, NY. 3D, AI and making, for teachers, makers and players."><meta property="og:image" content="https://john3d.com/og-crew.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,7 @@ html,body{height:100%}
 body{display:grid;grid-template-rows:auto 1fr auto;height:100svh;overflow:hidden}
 .top{padding:clamp(14px,3svh,30px) var(--pad) 0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .top h1{font-size:clamp(34px,6.5svh,72px)}.top p{color:var(--mute);font-size:clamp(15px,2.2svh,20px)}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1180px;width:100%;margin:0 auto;gap:clamp(10px,1.6vw,22px);padding:clamp(12px,2.4svh,26px) var(--pad);min-height:0}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1380px;width:100%;margin:0 auto;gap:clamp(10px,1.6vw,22px);padding:clamp(12px,2.4svh,26px) var(--pad);min-height:0}
 .door{--c:var(--teal);position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(6px,1.2svh,12px);padding:clamp(16px,2.6vw,34px);border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,#0e1216) 0%,#121a21 62%);text-decoration:none;overflow:hidden;min-height:0;transition:transform .18s,border-color .18s}
 .door:hover,.door:focus-visible{transform:translateY(-4px);border-color:var(--c);outline:none}
 .door .big{width:clamp(30px,5svh,48px);height:clamp(30px,5svh,48px)}.door .bot{flex:1 1 0;min-height:0;margin:clamp(6px,1.4svh,16px) calc(-1*clamp(16px,2.6vw,34px)) calc(-1*clamp(16px,2.6vw,34px));border-radius:0 0 27px 27px;overflow:hidden;background:radial-gradient(60% 55% at 50% 62%,color-mix(in srgb,var(--c) 24%,transparent),transparent 78%)}.door .bot img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;padding:clamp(6px,1.4svh,16px) 0 0}
@@ -27,10 +27,12 @@ body{display:grid;grid-template-rows:auto 1fr auto;height:100svh;overflow:hidden
 .door h2{font-size:clamp(26px,3.6vw,54px)}.door p{color:var(--mute);font-size:clamp(14px,1.25vw,19px);max-width:30ch}
 .door ul{list-style:none;padding:0;display:grid;gap:3px;font-size:clamp(13px,1.1vw,17px)}.door li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:middle}
 .door .go{margin-top:clamp(2px,.6svh,8px);align-self:flex-start;padding:9px 18px;border-radius:999px;background:var(--c);color:#06161c;font-weight:700;font-size:clamp(14px,1.2vw,18px)}
-.t{--c:var(--teal)}.m{--c:var(--green)}.c{--c:var(--blue)}
+.t{--c:var(--teal)}.m{--c:var(--green)}.g{--c:#ffb52e}
 footer{padding:0 var(--pad) clamp(10px,2svh,20px);color:var(--mute);font-size:13px;display:flex;gap:8px 18px;flex-wrap:wrap}
-@media(max-width:760px){.doors{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.door{justify-content:center;align-items:flex-start;padding:12px 46% 12px 18px;border-radius:22px;gap:6px}.door .big,.door ul{display:none}.door .bot{position:absolute;top:0;right:0;bottom:0;width:46%;margin:0;border-radius:0 21px 21px 0;background:radial-gradient(70% 52% at 50% 62%,color-mix(in srgb,var(--c) 26%,transparent),transparent 76%)}.door .bot img{padding:10px 8px 8px 0}.door h2{font-size:clamp(24px,7vw,34px)}.door p{font-size:14px;line-height:1.4}.door .go{margin:4px 0 0;padding:7px 16px;font-size:14px}footer span:nth-child(n+2){display:none}}
+@media(max-width:760px){.doors{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}.door{justify-content:center;align-items:flex-start;padding:12px 46% 12px 18px;border-radius:22px;gap:6px}.door .big,.door ul{display:none}.door .bot{position:absolute;top:0;right:0;bottom:0;width:46%;margin:0;border-radius:0 21px 21px 0;background:radial-gradient(70% 52% at 50% 62%,color-mix(in srgb,var(--c) 26%,transparent),transparent 76%)}.door .bot img{padding:10px 8px 8px 0}.door h2{font-size:clamp(24px,7vw,34px)}.door p{font-size:14px;line-height:1.4}.door .go{margin:4px 0 0;padding:7px 16px;font-size:14px}footer span:nth-child(n+2){display:none}}
 @media(max-height:560px){.door ul{display:none}}
+@media(max-width:760px) and (max-height:640px){.top{padding-top:10px}.door{padding-block:6px;gap:3px}.door h2{font-size:23px}.door p{font-size:13px;line-height:1.28}.door .go{padding:4px 14px;font-size:13px;margin-top:2px}}
+@media(max-height:480px) and (orientation:landscape){.top h1{font-size:28px}.top p{font-size:14px}.doors{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}.door{justify-content:center;padding:10px 44% 10px 14px;gap:6px}.door .big,.door ul{display:none}.door h2{font-size:clamp(19px,2.9vw,26px)}.door p{font-size:13px;line-height:1.3}.door .go{padding:5px 14px;font-size:13px;margin:0}.door .bot{position:absolute;top:0;right:0;bottom:0;width:44%;margin:0;border-radius:0 21px 21px 0}.door .bot img{padding:8px 6px 6px 0}}
 </style>
 </head>
 <body>
@@ -38,6 +40,7 @@ footer{padding:0 var(--pad) clamp(10px,2svh,20px);color:var(--mute);font-size:13
 <main class="doors">
 <a class="door t" href="teachers.html"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/><path d="M21 9v6"/></svg></span><h2>Teachers</h2><p>See how things get made, in 3D your class can turn.</p><ul><li>Machines to scale</li><li>Short picture lessons</li><li>A robot guide you can turn</li></ul><span class="go">Open</span><span class="bot"><img src="robot-m01.webp" width="684" height="963" alt="M-01, a friendly white and teal robot with big round glasses, waving hello"></span></a>
 <a class="door m" href="makers.html"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5.2 5.2L3 17l4 4 6.3-6.3a4 4 0 0 0 5.2-5.2l-2.7 2.7-2.6-.7-.7-2.6z"/></svg></span><h2>Makers</h2><p>Every machine in the shop and what each one does best.</p><ul><li>3D printing, lasers, CNC</li><li>UV color and embroidery</li><li>Robots made in the lab</li></ul><span class="go">Open</span><span class="bot"><img src="robot-m02.webp" width="760" height="1004" alt="M-02, a friendly white and green robot in a leather apron, thumbs up"></span></a>
+<a class="door g" href="games.html"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a5 5 0 0 1 4.9 6l-.8 3.6a2.3 2.3 0 0 1-4 1L14.8 15.500H9.200L7.400 17.600a2.300 2.300 0 0 1-4-1L2.600 13a5 5 0 0 1 4.900-6z"/><path d="M8 9.500v3.500M6.250 11.250h3.500M15.300 10h.01M17.600 12.300h.01"/></svg></span><h2>Games</h2><p>Little games with the robots, for all ages.</p><ul><li>Play on a phone or computer</li><li>Alone or together</li><li>No ads, no sign-up</li></ul><span class="go">Play</span><span class="bot"><img src="robot-m05.webp" width="650" height="1040" alt="M-05, a friendly explorer robot with a yellow hat, a camera and a backpack"></span></a>
 </main>
 <footer><span>Made in Buffalo.</span><span>© 2026 john3D</span><span>By introduction only.</span></footer>
 </body></html>
