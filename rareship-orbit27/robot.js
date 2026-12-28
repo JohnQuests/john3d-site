@@ -12,7 +12,7 @@ class Face{
   look(x,y,ms=900){this.tx=Math.max(-1,Math.min(1,x));this.ty=Math.max(-1,Math.min(1,y));this.nl=performance.now()+ms}
   tick(t){
     if(this.until&&t>this.until&&this.sw<0){this.until=0;this.nx=this.base.slice();this.sw=t}
-    let sq=1;if(this.sw>=0){const e=t-this.sw;if(e<70)sq=1-e/70;else{if(this.nx){[this.k,this.m,this.b,this.x]=this.nx;this.k0=t;this.nx=null}sq=Math.min(1,(e-70)/110);if(sq>=1)this.sw=-1}}
+    let sq=1;if(this.sw>=0){const e=t-this.sw;if(e<70)sq=1-Math.max(0,e)/70;else{if(this.nx){[this.k,this.m,this.b,this.x]=this.nx;this.k0=t;this.nx=null}sq=Math.min(1,(e-70)/110);if(sq>=1)this.sw=-1}}
     if(t>this.nb&&this.bs<0){this.bs=t;this.nb=t+1700+Math.random()*3600+(Math.random()<.16?-1500:0)}
     let bl=1;if(this.bs>=0){const e=(t-this.bs)/150;if(e>=1)this.bs=-1;else bl=Math.abs(Math.cos(e*Math.PI))}
     if(t>this.nl){const c=Math.random()<.35;this.tx=c?0:Math.random()*2-1;this.ty=c?0:Math.random()*1.5-.75;this.nl=t+900+Math.random()*2600}

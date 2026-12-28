@@ -48,5 +48,5 @@ function game(o){G=o;document.title=o.name+' · john3D';
  const sh=()=>H<520?82:H<600&&W<400?104:144;homeBot=new Bot(o.bot,sh(),q('#khome .kstage'));endBot=new Bot(o.bot,sh(),q('#kend .kstage'));
  q('#kmute').onclick=()=>{SND.mute=!SND.mute;mem.set('mute',SND.mute);muteIc();SND.play('ting')};q('#kback').onclick=()=>{if(st==='home')location.href=KIT.root+'games.html';else{SND.play('lift');home()}};q('#kgo').onclick=q('#kagain').onclick=start;q('#kshare').onclick=share;
  addEventListener('resize',()=>{size();homeBot.size(o.bot,sh());endBot.size(o.bot,sh())});document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>last=0);
- size();home();requestAnimationFrame(function f(t){const dt=last?Math.min(.05,(t-last)/1000):.016;last=t;tk+=dt;G.frame&&G.frame(dt,tk,run);for(const b of bots)b.f.tick(t);sparks(dt);requestAnimationFrame(f)})}
+ size();home();requestAnimationFrame(function f(t){requestAnimationFrame(f);const dt=last?Math.min(.05,(t-last)/1000):.016;last=t;tk+=dt;G.frame&&G.frame(dt,tk,run);for(const b of bots)b.f.tick(t);sparks(dt)})}
 return{root:'../../',game,start,end,home,toast,score:setScore,burst,confetti,say,add,Bot,mem,ic,el,q,rnd,any,clamp,calm,pic,get state(){return st},get running(){return run},stop(){run=false},get W(){return W},get H(){return H},get D(){return D}}})();
