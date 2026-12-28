@@ -26,7 +26,7 @@ const sing=k=>{const o=[k];if(k.length>3){if(k.endsWith('ies'))o.push(k.slice(0,
 const TAIL={cheese:'cheese',icecream:'icecream',dogs:'dog',flowers:'flower',birds:'bird',color:'color',dino:'dinosaur',spice:'powder',shape:'shape',weather:'weather'};
 const Q={},idx={};QUESTIONS.forEach(q=>Q[q.i]=q);
 /* New questions arrive while the page stays open: a tiny version file is checked, and the word lists are loaded again when it changes. */
-const CODE=4;let qv=window.QVER||'',chk=0;
+const CODE=5;let qv=window.QVER||'',chk=0;
 const inject=(src,ok)=>{const e=document.createElement('script');e.src=src;e.onload=()=>{ok&&ok();e.remove()};e.onerror=()=>e.remove();document.head.appendChild(e)};
 function fresher(){const now=Date.now();if(now-chk<45e3||!/^https?:/.test(location.protocol))return;chk=now;
   try{fetch('ver.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():0).then(v=>{if(!v)return;
