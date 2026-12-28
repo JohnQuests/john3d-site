@@ -1,0 +1,6 @@
+#tb{position:fixed;z-index:4;display:flex;align-items:flex-end;justify-content:center;gap:16px;pointer-events:none;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px)}
+#tb .bs{position:relative;width:64px;height:88px;flex:none;pointer-events:auto}#tb .bs .bot{bottom:0;left:0}
+#tb button{pointer-events:auto;display:flex;align-items:center;gap:9px;min-height:52px;padding:8px 18px;border:0;border-radius:17px;background:rgba(30,14,5,.72);color:#fff3e2;font-weight:600;font-size:16px}#tb button svg{font-size:22px}#tb button:active{background:#6b4021}#tb button:disabled{opacity:.4}#tb b{font-weight:800}
+#ktoast{top:auto;bottom:112px;font-size:clamp(20px,5.6vw,28px)}
+@media(max-height:600px) and (min-height:521px){#tb .bs{height:68px;width:50px}#ktoast{bottom:88px}}
+@media(max-height:520px){#tb{left:auto;right:12px;top:58px;bottom:10px;width:104px;flex-direction:column;align-items:center;justify-content:space-evenly}#tb button{padding:8px 11px;font-size:15px;min-height:46px}#tb .bs{height:76px;width:56px}#ktoast{bottom:12px}}
