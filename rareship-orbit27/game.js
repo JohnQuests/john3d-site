@@ -26,7 +26,7 @@ const sing=k=>{const o=[k];if(k.length>3){if(k.endsWith('ies'))o.push(k.slice(0,
 const TAIL={cheese:'cheese',icecream:'icecream',dogs:'dog',flowers:'flower',birds:'bird',color:'color',dino:'dinosaur',spice:'powder',shape:'shape',weather:'weather'};
 const Q={},idx={};QUESTIONS.forEach(q=>Q[q.i]=q);
 /* New questions arrive while the page stays open: a tiny version file is checked, and the word lists are loaded again when it changes. */
-const CODE=5;let qv=window.QVER||'',chk=0;
+const CODE=7;let qv=window.QVER||'',chk=0;
 const inject=(src,ok)=>{const e=document.createElement('script');e.src=src;e.onload=()=>{ok&&ok();e.remove()};e.onerror=()=>e.remove();document.head.appendChild(e)};
 function fresher(){const now=Date.now();if(now-chk<45e3||!/^https?:/.test(location.protocol))return;chk=now;
   try{fetch('ver.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():0).then(v=>{if(!v)return;
@@ -253,7 +253,7 @@ function show(v){views.forEach(x=>$(x).hidden=x!==v);const c=$(v).querySelector(
 let topY=0;
 function seat(){const top=1-(RH+128)/H,over=id=>{const r=$(id).getBoundingClientRect();topY=r.top;return(H-r.top+20)/H};
   if(low()&&S.screen!=='fly'){sxT=.76;syT=S.screen==='end'&&S.pilots.length>1?1.3:.1;return}
-  if(S.screen==='home'){sxT=.5;syT=Math.min(over('foot'),1-(RH+140)/H)}else if(S.screen==='lobby'){sxT=.5;syT=Math.min(over('vlob'),1-(RH+100)/H)}else if(S.screen==='play'){sxT=.46;syT=.07}else if(S.screen==='fly')syT=.13;else if(S.screen==='res'){sxT=.5;syT=Math.min(over('vres'),Math.max(top,.3))}else if(S.screen==='end'){sxT=.5;syT=S.pilots.length>1?1.35:Math.min(over('vend'),Math.max(top,.3))}}
+  if(S.screen==='home'){sxT=.5;syT=Math.min(over('foot'),1-(RH+158)/H)}else if(S.screen==='lobby'){sxT=.5;syT=Math.min(over('vlob'),1-(RH+100)/H)}else if(S.screen==='play'){sxT=.46;syT=.07}else if(S.screen==='fly')syT=.13;else if(S.screen==='res'){sxT=.5;syT=Math.min(over('vres'),Math.max(top,.3))}else if(S.screen==='end'){sxT=.5;syT=S.pilots.length>1?1.35:Math.min(over('vend'),Math.max(top,.3))}}
 function paint(id){const r=rob(id),s=document.documentElement.style;s.setProperty('--c',r[2]);s.setProperty('--on',r[3]);if(R.id!==id||!img.dataset.id){R.id=S.look=id;img.dataset.id=id;img.src=id+'b.webp';face.fit(id,RH);if(img.decode)img.decode().then(fitBot,()=>{})}}
 const badge=()=>{const n=C.neu;$('pass').innerHTML=ic('_stamp')+(n?`<em>${n}</em>`:'')};
 function hud(){$('dots').innerHTML=[...Array(S.n)].map((_,i)=>`<i class="${i<S.q?'d':i===S.q?'n':''}"></i>`).join('');$('score').innerHTML=ic('_star');$('score').append(String(S.tot[cur()]))}
