@@ -15,7 +15,7 @@
 :root{color-scheme:dark;--bg:#0e1216;--ink:#eef3f6;--mute:#a9b7c1;--line:#ffffff24;--teal:#22d6b4;--pad:clamp(14px,3.4vw,36px)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Saira",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}h1,h2,p,ul{margin:0;padding:0}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.topbar{display:flex;align-items:center;gap:14px;padding:12px var(--pad);border-bottom:1px solid var(--line)}.topbar a{text-decoration:none;font-weight:700;font-stretch:118%;font-size:20px;color:inherit;padding:4px 0}.topbar h1{font-size:15px;font-weight:500;color:var(--mute)}
+.topbar{display:flex;align-items:center;gap:14px;padding:9px var(--pad);border-bottom:1px solid var(--line)}.topbar a{text-decoration:none;font-weight:700;font-stretch:112%;font-size:18px;color:inherit;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px 0 13px;margin-left:-6px;border-radius:99px;background:#ffffff14;border:1px solid var(--line)}.topbar h1{font-size:15px;font-weight:500;color:var(--mute)}
 #pick{display:flex;gap:8px;overflow-x:auto;padding:12px var(--pad);scrollbar-width:none}#pick::-webkit-scrollbar{display:none}#pick button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600;white-space:nowrap}#pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0b1014}
 main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:clamp(14px,2.4vw,32px);padding:4px var(--pad) 24px;max-width:1700px;margin:0 auto}
 #stage{position:relative;border-radius:26px;overflow:hidden;background:#1a2630;height:clamp(300px,calc(100svh - 250px),860px)}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
@@ -34,8 +34,8 @@ footer{border-top:1px solid var(--line);margin:0 var(--pad);padding:18px 0 34px;
 </style>
 </head>
 <body>
-<div class="topbar"><a href="teachers.html" aria-label="Back to the teachers page">‹ Teachers</a><h1>One star, six machines</h1></div>
-<script>(()=>{let c=/[?&]from=class/.test(location.search);try{if(c)sessionStorage.setItem('fc','1');c=c||sessionStorage.getItem('fc')==='1'}catch(e){}if(c){const a=document.querySelector('.topbar a');a.href='class/';a.textContent='‹ Classroom';a.setAttribute('aria-label','Back to the classroom')}})()</script>
+<div class="topbar"><a href="teachers.html" aria-label="Back to the teachers page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Teachers</a><h1>One star, six machines</h1></div>
+<script>(()=>{let c=/[?&]from=class/.test(location.search);try{if(c)sessionStorage.setItem('fc','1');c=c||sessionStorage.getItem('fc')==='1'}catch(e){}if(c){const a=document.querySelector('.topbar a');a.href='class/';a.innerHTML=a.querySelector('svg').outerHTML+'Classroom';a.setAttribute('aria-label','Back to the classroom')}})()</script>
 <nav id="pick" aria-label="Machines"></nav>
 <main><div><div id="stage"><canvas id="cv" aria-label="A machine making a star in 3D. Drag to turn it."></canvas><div id="mname"></div></div>
 <div class="ctl"><button id="again" aria-label="Play it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 3.5v5h5"/></svg></button><label class="sl"><span><span>Start</span><span>Drag to make it</span><span>Done</span></span><input id="bar" type="range" min="0" max="1000" value="0" aria-label="How far the star is made"></label></div></div>
